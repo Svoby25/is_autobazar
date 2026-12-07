@@ -38,7 +38,7 @@ Seznam vznikl vyhledáním všech výskytů pojmů *rezervace*, *podržení* a *
 | Artefakt | Rozsah zásahu | Co se v něm mění |
 | --- | --- | --- |
 | [zadani-v1.0.md](../02-zadani/zadani-v1.0.md) | **střední** | Kap. 3 nový řádek oprávnění, kap. 4.3 požadavky F30–F34 a úprava F13, kap. 9 nové otevřené body. Verze 1.0 → 1.1. |
-| [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) | **střední** | Kap. 2.3 pět nových požadavků, kap. 5.3 sedmnáct nových akceptačních kritérií, kap. 6 osm nových otevřených otázek. Verze 0.4 → 0.5. |
+| [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) | **střední** | Kap. 2.3 pět nových požadavků, kap. 5.3 sedmnáct nových akceptačních kritérií, kap. 6 osm nových otevřených otázek. Verze 0.5 → 0.7 (tabulka verzí katalogu byla mezitím srovnána podle #58). |
 | [slovnik-pojmu.md](../03-pozadavky/slovnik-pojmu.md) | **malý** | Nové pojmy *Rezervace k dořešení*, *Nevypořádaná záloha*, *Vypořádání zálohy*, *Rozhodnutí o vypršelé rezervaci*; úprava pojmů *Záloha* a *Rezervace*. Verze 0.2 → 0.3. |
 | [vymezeni-rozsahu.md](../03-pozadavky/vymezeni-rozsahu.md) | **malý** | Rozsah modulu „Zájemci a rezervace“ se rozšiřuje o F30–F34. |
 | [pripady-uziti.md](../04-pripady-uziti/pripady-uziti.md) | **malý** | Dva nové UC v seznamu, odkaz na specifikaci UC12. Verze 0.2 → 0.3. |

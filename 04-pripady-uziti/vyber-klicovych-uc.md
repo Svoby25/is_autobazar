@@ -1,5 +1,11 @@
 # Výběr klíčových případů užití pro M1
 
+| Verze | Datum | Autor | Změna |
+| --- | --- | --- | --- |
+| 0.1 | 5. 11. 2026 | Jan Svoboda | Výběr pěti klíčových UC pro podrobnou analýzu se zdůvodněním a s tím, co do výběru nepatří ([#10](https://github.com/Svoby25/is_autobazar/issues/10)). Připraveno s pomocí AI, výběr ověřen proti potřebě majitele ze [zadání v1.0](../02-zadani/zadani-v1.0.md) a proti [přehledu UC](pripady-uziti.md). |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Doplněno, co s výběrem dělá změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): UC12 dostal vlastní specifikaci, i když mezi pěti klíčovými UC pro M1 nebyl ([#25](https://github.com/Svoby25/is_autobazar/issues/25)). Výběr pěti UC se nemění. |
+| 0.3 | 7. 12. 2026 | Jan Svoboda | Doplněna tabulka verzí — nález N5 z [kontroly před M1](../01-rizeni/kontrola-pred-m1.md) ([#58](https://github.com/Svoby25/is_autobazar/issues/58)). Text dokumentu se nemění. |
+
 ## 1. Rozhodnutí o rozsahu podrobné analýzy
 
 Pro podrobnou specifikaci a navazující modelování vybíráme **UC05 Změnit stav vozidla, UC09 Zaevidovat zájemce a domluvu, UC10 Podržet vozidlo pro zájemce, UC19 Prodat vozidlo a UC23 Předat vozidlo**.

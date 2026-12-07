@@ -1,5 +1,10 @@
 # Plán semestru a backlog
 
+| Verze | Datum | Autor | Změna |
+| --- | --- | --- | --- |
+| 0.1 | 8. 10. 2026 | Jan Svoboda | První verze plánu a backlogu na celý semestr, odvozená z plánu cvičení NNPSW. Připraveno s pomocí AI, termíny ověřeny proti harmonogramu předmětu. |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Doplněna tabulka verzí — nález N11 z [kontroly před M1](kontrola-pred-m1.md) ([#58](https://github.com/Svoby25/is_autobazar/issues/58)). Obsah plánu se touto verzí nemění. |
+
 Vychází z plánu cvičení NNPSW. Termíny počítají s cvičením každý čtvrtek, týden 3 = 8. 10. 2026. Plán se může posunout asi o týden.
 
 | Týden | Termín | Úkol | Štítek | Role |

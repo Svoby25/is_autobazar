@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Doplněna kapitola 7 se stavem oprav k 7. 12. Nálezy v kapitolách 3 až 5 se **nemění** — jsou záznamem o stavu ke dni kontroly. Čísla verzí katalogu uvedená u nálezů (např. „v0.4“ u N2) platí pro tehdejší číslování; opravou N6 se tabulka verzí katalogu přečíslovala a z tehdejší v0.4 je dnešní v0.5. |
 | 0.1 | 12. 11. 2026 | Jan Svoboda | První verze (#19). Prověřeno 16 dokumentů a 4 diagramy proti šesti bodům definice „hotovo“ z [README](../README.md). Mechanické kontroly (odkazy, tabulky verzí, osobní údaje, soulad ID) provedeny skriptem, obsahové posouzení ručně s pomocí AI. |
 
 ## 1. Co se kontrolovalo
@@ -158,6 +159,20 @@ Do M1 se nic z toho opravit nestihlo — kontrola proběhla v den milníku. Na v
 | [#60](https://github.com/Svoby25/is_autobazar/issues/60) Dodatečná kontrola tří artefaktů | N7 | kdokoli kromě autora | Potřebuje druhého člověka, ne opravu textu. |
 
 Nejvyšší prioritu mají **N1 a N2**. Obojí je nepravdivé tvrzení v dokumentu, na který se při obhajobě ukazuje, a obojí je otázka patnácti minut.
+
+## 7. Stav oprav k 7. 12. 2026
+
+Doplněno po uzavření oprav, před M2. Nálezy výše se nemění.
+
+| Issue | Nálezy | Stav | Kde se to projevilo |
+| --- | --- | --- | --- |
+| [#57](https://github.com/Svoby25/is_autobazar/issues/57) | N1 | opraveno | Souhrnná tabulka v kap. 7 [katalogu](../03-pozadavky/katalog-pozadavku.md) přepočítána na 53 požadavků a doplněna o to, které požadavky nejsou potvrzené. |
+| [#56](https://github.com/Svoby25/is_autobazar/issues/56) | N2, N3, N4, N10 | opraveno | Poznámky v [přehledu UC](../04-pripady-uziti/pripady-uziti.md), kap. 2.1 a 2.8 katalogu a riziko R2 v [registru](registr-rizik.md) srovnány se stavy otázek v kap. 6 katalogu. |
+| [#58](https://github.com/Svoby25/is_autobazar/issues/58) | N5, N6, N11 | opraveno | Tabulka verzí katalogu přečíslována (dvě verze 0.2 → 0.1 až 0.8), tabulky verzí doplněny do [výběru klíčových UC](../04-pripady-uziti/vyber-klicovych-uc.md) a [plánu semestru](plan-semestru.md). |
+| [#59](https://github.com/Svoby25/is_autobazar/issues/59) | N8, N9, N12 | opraveno | Do [slovníku](../03-pozadavky/slovnik-pojmu.md) přibyl pojem *Klient* a u *Obchodníka* poznámka o zákazníkově „obchodním zástupci“; v [zadání v1.0](../02-zadani/zadani-v1.0.md) kap. 4.1 a u F12 je místo *auto* pojem *vozidlo*. |
+| [#60](https://github.com/Svoby25/is_autobazar/issues/60) | N7 | **neuzavřeno** | Chybějící kontrola dalším členem týmu u [slovníku](../03-pozadavky/slovnik-pojmu.md), [vymezení rozsahu](../03-pozadavky/vymezeni-rozsahu.md), [aktérů](../04-pripady-uziti/akteri.md) a [přehledu UC](../04-pripady-uziti/pripady-uziti.md). Nelze opravit textem — potřebuje druhého člověka. Blokuje bod 6 definice „hotovo“ u čtyř artefaktů. |
+
+**Jediný otevřený nález je N7.** Zbytek je opravený a dohledatelný v tabulkách verzí dotčených dokumentů.
 
 ## 6. Co kontrola nepokrývá
 
