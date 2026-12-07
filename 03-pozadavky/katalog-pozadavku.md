@@ -10,6 +10,7 @@
 | 0.6 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): nové požadavky F30–F34 v kap. 2.3, sedmnáct nových akceptačních kritérií v kap. 5.3, zúžení F13 a osm nových otevřených otázek OT15–OT22 v kap. 6. U OT12 doplněno, co z CR-01 plyne a co dál zůstává otevřené. **Zákazník o zapracování změny zatím nerozhodl** (viz [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md)). Připraveno s pomocí AI, každý požadavek i kritérium odvozeno z konkrétní věty dopisu zákazníka. |
 | 0.7 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). Zodpovězeno OT15–OT22; **OT12 je tím uzavřena** — podržení je rezervace bez zaplacené zálohy. Přibyl požadavek F35 (lhůta 30 dní, týdenní připomínka, propadnutí) a legislativní L9 (právní opora propadnutí, stav *otevřeno*). Upřesněny F13, F33 a F34, doplněno šest akceptačních kritérií a zapsány nové otázky OT23–OT26. Připraveno s pomocí AI, každá změna odvozena z konkrétní odpovědi zákazníka. |
 | 0.8 | 7. 12. 2026 | Jan Svoboda | Opraveny nálezy z [kontroly před M1](../01-rizeni/kontrola-pred-m1.md): přepočítána a znovu zavedena souhrnná tabulka v kap. 7 ([#57](https://github.com/Svoby25/is_autobazar/issues/57)), srovnána tabulka verzí — čísla 0.2 byla dvě ([#58](https://github.com/Svoby25/is_autobazar/issues/58)) — a srovnána zastaralá tvrzení o otevřených otázkách u OT2 a u kap. 2.2 ([#56](https://github.com/Svoby25/is_autobazar/issues/56)). Požadavky ani kritéria se nemění. |
+| 0.9 | 7. 12. 2026 | Jan Svoboda | Opraven jmenný seznam v kap. 7: uváděl F33 a N5, zatímco ve stavu *částečně* jsou podle sloupce *Stav* v kap. 2 až 4 požadavky **F16 a N9**. Počty v souhrnné tabulce byly správné, chybná byla jen jména. Nalezeno při přípravě [prezentace pro M2](../07-prezentace/m2-zmena-a-konzistence.md) ([#29](https://github.com/Svoby25/is_autobazar/issues/29)); seznam je nově ověřený skriptem proti sloupci *Stav*, stejně jako počty. |
 
 ## 1. Účel a pravidla
 
@@ -440,8 +441,8 @@ Sloupec *předpoklad* z dřívější verze tabulky zmizel, protože po odpověd
 | Stav | Požadavek | Co chybí |
 | --- | --- | --- |
 | částečně | F24 | Rozpor ve způsobech platby (OT3 proti O26) |
-| částečně | F33 | Zda se u vypořádání zálohy eviduje důvod (OT25) a zda majitel vrácení provede, nebo jen schválí (OT26) |
-| částečně | N5 | Hranice „do 5 minut“ je potvrzená, měřitelné kritérium pro tablet a telefon ne (OT10) |
+| částečně | F16 | Označení rezervovaných vozidel ve veřejné nabídce navrhl tým, zákazník ho nepotvrdil |
+| částečně | N9 | Rychlé zakládání vozidel při přechodu ze současné tabulky doplnil tým |
 | částečně | L5 | Délka záruční lhůty — zákazník uvádí 2 měsíce, zákon 24, u použitého zboží lze zkrátit na 12 (OT5) |
 | **otevřeno** | **L9** | Právní opora propadnutí zálohy (OT24). Dokud se nevyjasní, podle L9 se nenavrhuje. |
 
