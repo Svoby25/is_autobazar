@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Srovnán stav artefaktů v kap. 11.2 a 11.3 po opravě [#73](https://github.com/Svoby25/is_autobazar/issues/73): doménový model je v0.5, matice trasovatelnosti v0.2 a je bez mezer. Zbytek dokumentu se nemění. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze ([#31](https://github.com/Svoby25/is_autobazar/issues/31)). Průvodce celou analýzou pro odevzdání na M3; pořadí kapitol 2 až 10 sleduje části [osnovy závěrečné prezentace](osnova-zaverecne-prezentace.md), viz kap. 1.3. Připraveno s pomocí AI. **Ověřeno takto:** každé číslo v textu je převzaté z tabulky v konkrétním dokumentu a je u něj uveden zdroj (požadavky z kap. 7 [katalogu](../03-pozadavky/katalog-pozadavku.md), otevřené otázky z kap. 6 katalogu, počty UC a tříd z kap. 6 [matice trasovatelnosti](../06-zmeny/matice-trasovatelnosti.md), odhad z kap. 7 [odhadu UCP](../01-rizeni/odhad-ucp.md)) — nic není spočítáno znovu ani z paměti. Všechny odkazy ověřeny skriptem proti souborům v repozitáři, žádný nevede do prázdna. Verze artefaktů v kap. 11 jsou odečtené z jejich tabulek verzí, ne odhadnuté. Dokument je psaný proti stavu `main` po sloučení pull requestů #66 až #76, tedy včetně [katalogu](../03-pozadavky/katalog-pozadavku.md) v0.9, který opravil jmenný seznam požadavků ve stavu *částečně*. |
 
 ## 1. Co se odevzdává a jak to číst
@@ -453,14 +454,14 @@ Sloupec *Kontrola* říká, zda artefakt prošel kontrolou dalšího člena tým
 | [04-pripady-uziti/uc10-podrzet-vozidlo.md](../04-pripady-uziti/uc10-podrzet-vozidlo.md) | 0.3 | ano | Kap. 8 drží otevřené otázky a předpoklady, dotýká se L9. Pracovní. |
 | [04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) | 0.3 | ano | Stojí přímo na blokujících OT23 a OT24. Pracovní. |
 | [04-pripady-uziti/uc19-uc23-prodej-a-predani.md](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) | 0.1 | ano | Kap. 9 drží otevřené otázky, mimo jiné záruku (OT5). Pracovní. |
-| [05-modely/domenovy-model.md](../05-modely/domenovy-model.md) | 0.4 | ano | Otevřené otázky Q1–Q5 a dvě chybějící vazby ([#73](https://github.com/Svoby25/is_autobazar/issues/73)). Pracovní. |
+| [05-modely/domenovy-model.md](../05-modely/domenovy-model.md) | 0.5 | ano | Otevřené otázky Q1–Q5. Pracovní. |
 | [05-modely/trid-konsolidovany.md](../05-modely/trid-konsolidovany.md) | 0.2 | ano | Šest nových otevřených bodů K1–K6. Pracovní. |
 | [05-modely/stavova-skica.md](../05-modely/stavova-skica.md) | 0.1 | **ne** | Kap. 6 drží nepotvrzené přechody a kontrola dalšího člena čeká. Pracovní. |
 | [06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) | 0.1 | **ne** | Kontrola analytikem čeká; zákazník o zapracování změny nerozhodl. Pracovní. |
 | [06-zmeny/analyza-dopadu-cr-01.md](../06-zmeny/analyza-dopadu-cr-01.md) | 0.1 | **ne** | Změna není schválena a odhad drží rozpětí kvůli OT23 a OT24. Pracovní. |
 | [06-zmeny/odpoved-zakaznikovi-cr-01.md](../06-zmeny/odpoved-zakaznikovi-cr-01.md) | **1.0** | ano | **Zvýšeno.** Odeslaný dopis, na který zákazník odpověděl. Je to doklad toho, co mu bylo předloženo; obsah se nemění. |
 | [06-zmeny/odpovedi-zakaznika-k-cr-01.md](../06-zmeny/odpovedi-zakaznika-k-cr-01.md) | **1.0** | ano | Uzavřený záznam toho, co zákazník řekl. Nemění se. |
-| [06-zmeny/matice-trasovatelnosti.md](../06-zmeny/matice-trasovatelnosti.md) | 0.1 | **ne** | Kontrola dalšího člena čeká a matice sama hlásí dvě mezery. Pracovní. |
+| [06-zmeny/matice-trasovatelnosti.md](../06-zmeny/matice-trasovatelnosti.md) | 0.2 | **ne** | Kontrola dalšího člena čeká. Mezery, které matice hlásila ve verzi 0.1, jsou opravené. Pracovní. |
 | [07-prezentace/m2-zmena-a-konzistence.md](m2-zmena-a-konzistence.md) | 0.2 | **ne** | Podklad pro obhajobu M2, který proběhne 10. 12. Kontrola dalšího člena čeká. Pracovní. |
 | [07-prezentace/osnova-zaverecne-prezentace.md](osnova-zaverecne-prezentace.md) | 0.2 | **ne** | Rozdělení částí na role je návrh ke schválení a rozpočet času není ověřený zkouškou. Pracovní. |
 | [07-prezentace/zaznam-predani.md](zaznam-predani.md) | 0.1 | **ne** | Šablona k vyplnění během konzultace. Vyplní se až na M3. |
@@ -473,7 +474,7 @@ Sloupec *Kontrola* říká, zda artefakt prošel kontrolou dalšího člena tým
 
 1. **Nález N7 — chybějící kontrola dalšího člena u čtyř artefaktů** ([#60](https://github.com/Svoby25/is_autobazar/issues/60)). Týká se slovníku, vymezení rozsahu, aktérů a přehledu UC. **Nejde to opravit textem a nejde to udělat autorem** — potřebuje to druhého člověka. Dokud se nestane, tyhle čtyři artefakty nemohou na v1.0, i kdyby byly obsahově hotové. Je to jediný otevřený nález z kontroly před M1 a zároveň jediný důvod, proč nejsou všechny dokumenty ve v1.0.
 2. **Kontrola dalším členem týmu u artefaktů z posledních dvou týdnů.** Stavová skica, konsolidovaný model, matice trasovatelnosti, odhad UCP, podklad pro M2, osnova prezentace a tenhle dokument vznikly těsně před milníkem a kontrolu dalšího člena zatím nemají. Není to nález N7 — ten je o artefaktech sloučených bez schválení v době, kdy `main` nebyla chráněná — ale bodu 6 definice „hotovo“ to nevyhovuje stejně. Odkazy na ně se rozsvítí po sloučení; proto jsou v tomto dokumentu uvedené jménem, ne odkazem.
-3. **Oprava dvou chybějících vazeb v doménovém modelu** (F14 a F17 u třídy Domluva), [#73](https://github.com/Svoby25/is_autobazar/issues/73).
+3. **Kontrola matice po opravě [#73](https://github.com/Svoby25/is_autobazar/issues/73).** F14 a F17 mají nově doloženou vazbu na třídu Domluva a matice je po přegenerování bez mezer. Zbývá, aby to po někom z týmu přečetl druhý člověk — platí pro ni bod 2 výše.
 4. **Označení odevzdaného stavu tagem `M3`** podle pravidel verzování v [README](../README.md), až budou všechny pull requesty sloučené.
 
 ## 12. Vazby na ostatní artefakty
