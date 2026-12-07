@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Rozhodnuta otázka U3: **hlavní variantou ECF je dodavatel** (0,905), ne náš tým. Přepočítány kapitoly 6 až 9 — UCP klesá z 400,7 na **273,7** a odhad z 1 002 na **684 člověkodnů**. Volba 20 h/UCP tím přestává být sporná: pravidlo Schneidera a Winterse dává na dodavatelských hodnotách stejné pásmo jako Karner. Varianta s naším týmem zůstává jako kontrola v kap. 6.2 a v citlivosti. Dílčí odhad CR-01 klesá z 65 na 45 člověkodnů, rozchod s analýzou dopadu se zmenšil z 2,3–3,8násobku na 1,6–2,6násobek, ale nezmizel. Přibyla otevřená otázka U5 (sedm z osmi hodnot ECF jsou nedoložené předpoklady o dodavateli). Rozhodnutí je volba týmu, ne údaj ze zadání. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze odhadu podle metody Use Case Points. Vstupy převzaty z [aktérů](../04-pripady-uziti/akteri.md), [seznamu případů užití](../04-pripady-uziti/pripady-uziti.md), pěti specifikací klíčových UC a nefunkčních požadavků N1–N9 v [katalogu](../03-pozadavky/katalog-pozadavku.md). Připraveno s pomocí AI; **ověřeno tak, že každé číslo v tabulkách níže má uvedený zdroj** — u UC se skutečnou specifikací je to počet kroků hlavního scénáře, který si lze přepočítat v odkazovaném dokumentu, u ostatních UC je zařazení označeno jako **odhad**. Hodnoty faktorů prostředí (ECF) se doložit nedají a jsou vedeny jako odhad týmu. Dokument zatím nekontroloval další člen týmu. |
 
 ## 1. K čemu tenhle dokument je a k čemu není
@@ -165,23 +166,54 @@ Technické prostředí tedy odhad prakticky nemění (0,985 ≈ 1). Dává smysl
 
 Vzorec: **ECF = 1,40 − 0,03 × Σ(hodnota × váha)**. Záporné váhy u E7 a E8 jsou součástí metody. Čím nepříznivější prostředí, tím vyšší ECF a tím vyšší odhad.
 
-**Upozornění, které platí pro celou kapitolu:** tyto faktory popisují **tým, který by systém realizoval**. Žádný takový tým neexistuje — zakázka není zadaná a dodavatel není vybraný. Hodnoty níže tedy popisují **náš studentský tým**, protože jiný k dispozici není. Je to největší slabina celého odhadu a kapitola 8 ukazuje, o kolik se výsledek změní, kdyby systém stavěl zkušený dodavatel.
+Tyto faktory popisují **tým, který by systém realizoval**. Takový tým neexistuje — zakázka není zadaná a dodavatel není vybraný. Nabízejí se dvě varianty, obě tým počítá:
+
+| Varianta | Co popisuje | Kde je |
+| --- | --- | --- |
+| **Dodavatel** — hlavní | Běžný dodavatel podnikového informačního systému, který by zakázku dostal. | kap. 6.1 |
+| Náš tým — kontrolní | Náš studentský tým, jediný, který na projektu skutečně pracuje. | kap. 6.2 a kap. 8 |
+
+**Tým zvolil 7. 12. 2026 jako hlavní variantu dodavatele** (otázka U3 v kap. 10). Důvod: odhad má odpovědět na otázku „co by stálo tenhle systém postavit“, ne „co by stálo, kdybychom ho stavěli my“. Zákazník si dodavatele vybere a náš tým mezi kandidáty není. Varianta s naším týmem zůstává v dokumentu jako kontrola a je z ní vidět, jak velký kus odhadu na téhle volbě visí.
+
+**Je to volba týmu, ne údaj ze zadání**, a je to zároveň nejslabší místo celého výpočtu: z osmi faktorů je **doložený jediný** (E6), zbývajících sedm jsou předpoklady o dodavateli, kterého nikdo nevybral.
+
+### 6.1 Hlavní varianta — dodavatel
 
 | ID | Faktor | Váha | Hodnota | Součin | Odkud hodnota je |
 | --- | --- | --- | --- | --- | --- |
-| E1 | Znalost použitého vývojového procesu | 1,5 | 1 | 1,5 | **Odhad týmu.** Tým se metodu učí v tomto semestru, je to jeho první projekt tohoto druhu. Doložit to ničím ze zadání nelze. |
-| E2 | Zkušenost s danou aplikační doménou | 0,5 | 1 | 0,5 | **Odhad týmu.** Nikdo z týmu v autobazaru nepracoval; vše o doméně víme z [původního zadání](../02-zadani/zadani-puvodni.md) a [odpovědí zákazníka](../02-zadani/otazky-a-odpovedi.md). |
-| E3 | Zkušenost s objektovým přístupem | 1,0 | 2 | 2,0 | **Odhad týmu.** Objektová analýza a UML jsou obsahem předmětu, tedy základní úroveň. |
-| E4 | Schopnost vedoucího analytika | 0,5 | 3 | 1,5 | **Částečně doloženo:** [README](../README.md) přiděluje roli analytika a vedoucí týmu jmenovitě a artefakty mezi sebou drží trasovatelnost. Samotná **hodnota 3 je odhad týmu** — nemáme s čím srovnávat. |
-| E5 | Motivace týmu | 1,0 | 3 | 3,0 | **Odhad týmu.** Hodnocený semestrální projekt, tým pracuje průběžně podle [plánu semestru](plan-semestru.md). Nadprůměrnou motivaci si tvrdit nemůžeme. |
-| E6 | Stabilita požadavků | 2,0 | 1 | 2,0 | **Toto je jediný doložený faktor.** V [katalogu](../03-pozadavky/katalog-pozadavku.md) je evidováno 26 otevřených otázek OT1–OT26, z nichž pět dosud nemá odpověď (OT14 a OT23–OT26); OT23 a OT24 jsou podle [analýzy dopadu](../06-zmeny/analyza-dopadu-cr-01.md) blokující. Změna [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) přišla v týdnu 11 a **zákazník o jejím zapracování dosud nerozhodl**. Požadavky stabilní nejsou. |
-| E7 | Podíl lidí na částečný úvazek | −1,0 | 5 | −5,0 | **Částečně doloženo:** [README](../README.md) připouští nejvýše 2 rozpracované úkoly na člena a jednu schůzku týdně — nikdo nepracuje na plný úvazek. Hodnota 5 (všichni částečně) je odhad týmu. |
-| E8 | Obtížnost programovacího jazyka | −1,0 | 3 | −3,0 | **Odhad týmu.** Technologie **není zvolena** — zadání v N1 žádá jen webovou aplikaci. Střední hodnota je zástupná, dokud technologii nikdo neurčí. |
+| E1 | Znalost použitého vývojového procesu | 1,5 | 4 | 6,0 | **Předpoklad týmu.** Dodavatel podnikových IS má zavedený vývojový proces. Doložit nelze, dodavatel není vybraný. |
+| E2 | Zkušenost s danou aplikační doménou | 0,5 | 3 | 1,5 | **Předpoklad týmu.** Evidenční a prodejní agendy jsou běžné, autobazar jako doména běžný není. Proto 3, ne 4. |
+| E3 | Zkušenost s objektovým přístupem | 1,0 | 4 | 4,0 | **Předpoklad týmu.** U dodavatele webových informačních systémů běžná praxe. |
+| E4 | Schopnost vedoucího analytika | 0,5 | 4 | 2,0 | **Předpoklad týmu.** Profesionální analytik se zkušeností z více zakázek. |
+| E5 | Motivace týmu | 1,0 | 4 | 4,0 | **Předpoklad týmu.** Placená zakázka. Ne 5 — nic nenasvědčuje, že by šlo o prestižní projekt. |
+| E6 | Stabilita požadavků | 2,0 | 1 | 2,0 | **Jediný doložený faktor, a proti variantě s naším týmem se nemění** — nestabilita je na straně zákazníka, výběrem dodavatele nezmizí. V [katalogu](../03-pozadavky/katalog-pozadavku.md) je evidováno 26 otevřených otázek OT1–OT26, z nichž pět dosud nemá odpověď (OT14 a OT23–OT26); OT23 a OT24 jsou podle [analýzy dopadu](../06-zmeny/analyza-dopadu-cr-01.md) blokující. Změna [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) přišla v týdnu 11 a **zákazník o jejím zapracování dosud nerozhodl**. |
+| E7 | Podíl lidí na částečný úvazek | −1,0 | 1 | −1,0 | **Předpoklad týmu.** Dodavatelský tým pracuje na zakázce na plný úvazek. |
+| E8 | Obtížnost programovacího jazyka | −1,0 | 2 | −2,0 | **Předpoklad týmu.** Technologie **není zvolena** — N1 žádá jen webovou aplikaci. Předpokládáme běžný webový zásobník, se kterým dodavatel umí. |
+| | **Σ (EFactor)** | | | **16,5** | |
+
+**ECF = 1,40 − 0,03 × 16,5 = 0,905**
+
+Prostředí odhad snižuje o 9,5 %. Příznivé faktory (zkušenost, plný úvazek) převažují nad jediným nepříznivým, kterým je nestabilita požadavků.
+
+### 6.2 Kontrolní varianta — náš tým
+
+Stejné faktory, hodnoty popisující náš studentský tým. Z osmi je doložený jeden (E6), dva částečně (E4 podle rolí v [README](../README.md), E7 podle pravidla nejvýše 2 rozpracovaných úkolů na člena) a pět je čistý odhad týmu.
+
+| ID | Faktor | Váha | Hodnota | Součin | Proč tato hodnota |
+| --- | --- | --- | --- | --- | --- |
+| E1 | Znalost použitého vývojového procesu | 1,5 | 1 | 1,5 | Tým se metodu učí v tomto semestru, je to jeho první projekt tohoto druhu. |
+| E2 | Zkušenost s danou aplikační doménou | 0,5 | 1 | 0,5 | Nikdo z týmu v autobazaru nepracoval. |
+| E3 | Zkušenost s objektovým přístupem | 1,0 | 2 | 2,0 | Objektová analýza a UML jsou obsahem předmětu, tedy základní úroveň. |
+| E4 | Schopnost vedoucího analytika | 0,5 | 3 | 1,5 | Role analytika a vedoucí týmu jsou přidělené jmenovitě; hodnota je odhad, nemáme s čím srovnávat. |
+| E5 | Motivace týmu | 1,0 | 3 | 3,0 | Hodnocený semestrální projekt, tým pracuje průběžně. Nadprůměrnou motivaci si tvrdit nemůžeme. |
+| E6 | Stabilita požadavků | 2,0 | 1 | 2,0 | Beze změny, viz kap. 6.1. |
+| E7 | Podíl lidí na částečný úvazek | −1,0 | 5 | −5,0 | Nikdo nepracuje na plný úvazek. |
+| E8 | Obtížnost programovacího jazyka | −1,0 | 3 | −3,0 | Technologie není zvolena, střední hodnota je zástupná. |
 | | **Σ (EFactor)** | | | **2,5** | |
 
 **ECF = 1,40 − 0,03 × 2,5 = 1,325**
 
-Z osmi faktorů je **doložený jeden** (E6), dva částečně (E4, E7) a pět je čistý odhad týmu. ECF 1,325 odhad zvyšuje o třetinu, a stojí skoro celý na nedoložených hodnotách.
+Rozdíl mezi variantami je **0,905 proti 1,325**, tedy 46 % na výsledném odhadu. Dopad je v kapitole 8.
 
 ## 7. UCP a přepočet na člověkohodiny
 
@@ -191,7 +223,7 @@ Z osmi faktorů je **doložený jeden** (E6), dva částečně (E4, E7) a pět j
 | --- | --- | --- |
 | UUCP | 22 + 285 | 307 |
 | × TCF | 307 × 0,985 | 302,4 |
-| × ECF | 302,4 × 1,325 | **400,7 UCP** |
+| × ECF (dodavatel) | 302,4 × 0,905 | **273,7 UCP** |
 
 ### 7.2 Kolik hodin na jeden UCP
 
@@ -200,11 +232,11 @@ Metoda nabízí dvě vodítka:
 - **Karner (původní):** 20 hodin na UCP.
 - **Schneider a Winters:** spočítá se, kolik faktorů E1–E6 má hodnotu pod 3 a kolik faktorů E7–E8 má hodnotu nad 3. Součet do 2 → 20 h/UCP, 3–4 → 28 h/UCP, 5 a více → projekt je rizikový, 36 h/UCP a doporučení přeplánovat.
 
-Náš případ: pod 3 jsou **E1 (1), E2 (1), E3 (2), E6 (1)** = 4 faktory; nad 3 je **E7 (5)** = 1 faktor. **Celkem 5**, tedy podle tohoto pravidla pásmo 36 h/UCP a zároveň varování, že takhle složený tým by měl projekt přeplánovat.
+Při hodnotách dodavatele z kapitoly 6.1 je pod 3 jediný faktor — **E6 (1)**, nestabilita požadavků. Nad 3 není žádný. **Součet 1**, tedy pásmo **20 h/UCP**.
 
-**Volba týmu: počítáme základní variantu s 20 h/UCP** a 28 a 36 h/UCP uvádíme jako horní odhady. Důvod: pravidlo Schneidera a Winterse hodnotí tým, který zakázku dělá, a ten zde není vybraný — hodnoty E1–E8 popisují studentský tým, ne dodavatele. Použít kvůli tomu nejvyšší pásmo by znamenalo počítat cenu systému podle toho, že ho staví studenti.
+**Obě vodítka dávají stejné číslo, 20 h/UCP.** Tím volba normativu přestává být sporná; u varianty s naším týmem jí sporná byla (viz kap. 8). Pásmo 28 h/UCP uvádíme v kapitole 7.3 jen jako rezervu pro případ, že se potvrdí horší hodnoty E1–E5, než předpokládáme.
 
-**Toto je volba týmu, ne údaj ze zadání.** Zákazník žádný normativ ani sazbu neuvedl.
+**Sazbu ani normativ zákazník neuvedl**, 20 h/UCP je hodnota z metody, ne ze zadání.
 
 ### 7.3 Výsledek
 
@@ -212,29 +244,26 @@ Náš případ: pod 3 jsou **E1 (1), E2 (1), E3 (2), E6 (1)** = 4 faktory; nad 3
 
 | Varianta | h/UCP | Hodiny | Člověkodny | Člověkoměsíce |
 | --- | --- | --- | --- | --- |
-| **Základní (volba týmu)** | 20 | **8 014** | **1 002** | **50** |
-| Horní, pásmo 28 | 28 | 11 220 | 1 402 | 70 |
-| Horní, pásmo 36 (Schneider–Winters) | 36 | 14 425 | 1 803 | 90 |
+| **Hlavní — dodavatel, obě vodítka** | 20 | **5 473** | **684** | **34** |
+| Rezerva, kdyby zkušenost dodavatele byla nižší | 28 | 7 663 | 958 | 48 |
 
 ### 7.4 Kontrola zdravým rozumem
 
-Zadání v kapitole 8 slibuje náhledovou verzi do 6 měsíců a kompletní systém do 12 měsíců. Při 250 pracovních dnech v roce odpovídá **1 002 člověkodnů zhruba čtyřčlennému týmu pracujícímu rok**. To je pro systém tohoto rozsahu věrohodné a s harmonogramem zadání to sedí.
-
-Varianta 36 h/UCP by znamenala sedmičlenný tým na rok. To s harmonogramem zadání nesedí — další důvod, proč tým základní variantu volí jako hlavní.
+Zadání v kapitole 8 slibuje náhledovou verzi do 6 měsíců a kompletní systém do 12 měsíců. Při 250 pracovních dnech v roce odpovídá **684 člověkodnů zhruba tříčlennému týmu pracujícímu rok**, případně čtyřčlennému s rezervou. To je pro systém tohoto rozsahu věrohodné a s harmonogramem zadání to sedí.
 
 ## 8. Co by s odhadem udělalo, kdyby se vstupy ukázaly jinak
 
-Řazeno podle velikosti dopadu.
+Řazeno podle velikosti dopadu. Všechna porovnání jsou proti hlavní variantě **273,7 UCP / 684 člověkodnů**.
 
 | Nejistý vstup | Kdyby se ukázalo jinak | Dopad na odhad |
 | --- | --- | --- |
-| **ECF popisuje studentský tým, ne dodavatele** (kap. 6) | Zkušený dodavatelský tým na plný úvazek: E1=4, E2=3, E3=4, E4=4, E5=4, E7=1, E8=2 (E6=1 zůstává, nestabilita požadavků je na straně zákazníka). Σ = 16,5 → ECF = 0,905. | UCP klesne z 400,7 na **273,7**, tedy **5 474 hodin ≈ 684 člověkodnů**. Odhad se sníží o **32 %**. Toto je největší jediná nejistota celého dokumentu. |
-| **180 z 285 bodů UUCW je odhadnutých** (kap. 4.2) | Kdyby se po napsání specifikací ukázalo, že průměrný nespecifikovaný UC je o kategorii složitější, přibude 22 × 5 = 110 bodů. | UUCP 417 → UCP **544**, tedy **+36 %**. Opačným směrem (o kategorii jednodušší) by to bylo −110 bodů, UCP **257**. Odhad je na tomto vstupu velmi citlivý. |
-| **OT23 — kdo provede propadnutí zálohy** | Varianta A (systém po 30 dnech propadnutí provede sám): přibývá časem řízený proces. Jako aktér se podle [akteri.md](../04-pripady-uziti/akteri.md) *Čas* nezavádí, takže by se zvedly nejvýš technické faktory T4 a T10 o stupeň. Varianta B (propadnutí zaznamená seniorní obchodník): je to krok 3 v UC30, který už je započítaný. | Rozdíl mezi variantami je **pod 2 % UCP** (zhruba 8 UCP, tedy ~160 hodin při 20 h/UCP). **UCP tenhle rozdíl v podstatě nevidí** — a to je samo o sobě nález, protože [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md) na témž bodě drží rozpětí 2 dnů. Viz kapitola 9. |
+| **180 z 285 bodů UUCW je odhadnutých** (kap. 4.2) | Kdyby se po napsání specifikací ukázalo, že průměrný nespecifikovaný UC je o kategorii složitější, přibude 22 × 5 = 110 bodů. | UUCP 417 → UCP **371,7**, tedy **+36 %**. Opačným směrem (o kategorii jednodušší) by to bylo −110 bodů, UCP **175,6**. Po volbě dodavatelského ECF je to **největší jediná nejistota dokumentu**. |
+| **ECF popisuje dodavatele, kterého nikdo nevybral** (kap. 6) | Kdyby systém stavěl tým srovnatelný s naším (kap. 6.2), ECF = 1,325. | UCP vzroste na **400,7**, tedy **8 013 hodin ≈ 1 002 člověkodnů** a **+46 %**. A pravidlo Schneidera a Winterse by u takového týmu dalo pásmo 36 h/UCP a doporučení přeplánovat — při důsledném uplatnění **14 424 hodin ≈ 1 803 člověkodnů**, tedy 2,6násobek hlavní varianty. Sedm z osmi hodnot ECF je předpoklad, takže tohle rozpětí je reálné riziko, ne řečnické cvičení. |
+| **OT23 — kdo provede propadnutí zálohy** | Varianta A (systém po 30 dnech propadnutí provede sám): přibývá časem řízený proces. Jako aktér se podle [akteri.md](../04-pripady-uziti/akteri.md) *Čas* nezavádí, takže by se zvedly nejvýš technické faktory T4 a T10 o stupeň. Varianta B (propadnutí zaznamená seniorní obchodník): je to krok 3 v UC30, který už je započítaný. | Rozdíl mezi variantami je **zhruba 2 % UCP** (5,5 UCP, tedy ~110 hodin). **UCP tenhle rozdíl v podstatě nevidí** — a to je samo o sobě nález, protože [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md) na témž bodě drží rozpětí 2 dnů. Viz kapitola 9. |
 | **OT24 — právní opora propadnutí zálohy** | Kdyby propadnutí vyžadovalo doložený souhlas zájemce (L9), přibude krok do UC10 (co zájemce při sjednání zálohy odsouhlasí) a doklad k tisku. | Zvedne UC10 už tak složitý a přidá spíš práci na dokumentech než nový UC. V UCP **beze změny kategorie**, odhad se nezmění. Další místo, kde je metoda hrubší než skutečnost. |
-| **OT1 — role účetní a pracovník přípravy** | Kdyby se zákazník rozhodl, že tyto role do systému nevstupují, ubydou dva složití aktéři a UC28 by se zjednodušil. | UAW 22 → 16, UUCW −5. UCP klesne na **386,4**, tedy **−3,6 %**. |
-| **OT6 — způsob napojení na Pohodu** | Kdyby šlo o publikované rozhraní, aktér je jednoduchý (1) místo středního (2). | UAW 22 → 21. UCP klesne o 1,3, tedy **pod 0,5 %**. Zanedbatelné. |
-| **Pravidlo počítání kroků** (kap. 4) | Kdyby se do transakcí počítaly i alternativní a chybové scénáře, UC05 by byl složitý místo středního a zřejmě i několik odhadnutých UC. | Jen u UC05 je to +5 bodů → UCP +6,5. Při přepočtu všech UC by to byl posun v řádu desítek procent nahoru. |
+| **OT1 — role účetní a pracovník přípravy** | Kdyby se zákazník rozhodl, že tyto role do systému nevstupují, ubydou dva složití aktéři a UC28 by se zjednodušil. | UAW 22 → 16, UUCW −5. UCP klesne na **263,9**, tedy **−3,6 %**. |
+| **Pravidlo počítání kroků** (kap. 4) | Kdyby se do transakcí počítaly i alternativní a chybové scénáře, UC05 by byl složitý místo středního a zřejmě i několik odhadnutých UC. | Jen u UC05 je to +5 bodů → UCP +4,5. Při přepočtu všech UC by to byl posun v řádu desítek procent nahoru. |
+| **OT6 — způsob napojení na Pohodu** | Kdyby šlo o publikované rozhraní, aktér je jednoduchý (1) místo středního (2). | UAW 22 → 21. UCP klesne o 0,9, tedy **pod 0,5 %**. Zanedbatelné. |
 
 ## 9. Srovnání s odhadem pracnosti změny CR-01
 
@@ -253,25 +282,27 @@ Noví aktéři nepřibývají: UC29 i UC30 spouští seniorní obchodník, pří
 | ΔUAW | 0 | Žádný nový aktér (kap. 3) |
 | **ΔUUCP** | **20** | |
 | × TCF 0,985 | 19,7 | |
-| × ECF 1,325 | **26,1 UCP** | |
-| × 20 h/UCP | **522 hodin** | |
-| **Přepočet na člověkodny (8 h)** | **65 člověkodnů** | |
+| × ECF 0,905 | **17,8 UCP** | |
+| × 20 h/UCP | **357 hodin** | |
+| **Přepočet na člověkodny (8 h)** | **45 člověkodnů** | |
 
-Ve variantě se zkušeným dodavatelem (ECF 0,905) vyjde 17,8 UCP = 357 hodin = **45 člověkodnů**.
+V kontrolní variantě s naším týmem (ECF 1,325) vyjde 26,1 UCP = 522 hodin = **65 člověkodnů**.
 
 ### 9.2 Rozchod
 
 | Zdroj odhadu | Pracnost CR-01 |
 | --- | --- |
 | [Analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md) kap. 4, po oblastech práce | **17–28 člověkodnů** |
-| UCP za UC29 + UC30, naše ECF | **65 člověkodnů** |
-| UCP za UC29 + UC30, ECF dodavatele | **45 člověkodnů** |
+| **UCP za UC29 + UC30, hlavní varianta (dodavatel)** | **45 člověkodnů** |
+| UCP za UC29 + UC30, kontrolní varianta (náš tým) | 65 člověkodnů |
 
-**Rozcházejí se zhruba 2 až 4násobně.** UCP dává víc. Rozdíl je 17 až 48 člověkodnů podle toho, které krajní hodnoty se porovnávají.
+**Hlavní varianta dává 1,6 až 2,6násobek** odhadu po oblastech, podle toho, se kterou krajní hodnotou se porovnává. V absolutních číslech je rozdíl **17 až 28 člověkodnů**. Kontrolní varianta rozchod zvětšuje na 2,3 až 3,8násobek.
+
+Volba dodavatelského ECF rozchod zmenšila, ale **neodstranila** — i při nejpříznivějších předpokladech o dodavateli vychází UCP výš.
 
 ### 9.3 Proč si myslíme, že to tak je
 
-Šest důvodů, seřazených podle váhy. Prvních pět vysvětluje, proč UCP dává víc; šestý jde proti nim.
+Pět důvodů, seřazených podle váhy. První čtyři vysvětlují, proč UCP dává víc; pátý jde proti nim.
 
 1. **Váha UC v metodě není cena té jedné obrazovky.** Je to *průměrný podíl* případu užití na celém projektu — včetně analýzy, návrhu, integrace, testů a režie. Když se do existujícího systému přidá jeden UC, většinu té režie už nese to, co je hotové. UCP neumí rozlišit „první UC v projektu“ a „třicátý první“.
 
@@ -279,27 +310,29 @@ Ve variantě se zkušeným dodavatelem (ECF 0,905) vyjde 17,8 UCP = 357 hodin = 
 
 3. **Odhad v analýze dopadu je přírůstkový, dílčí UCP není.** Analýza dopadu počítá, co se v již navrženém řešení *změní*. Dílčí UCP implicitně počítá cenu dvou případů užití postavených od nuly včetně jejich podílu na infrastruktuře.
 
-4. **ECF se na změnu aplikuje celý.** Nestabilita požadavků, nezkušenost týmu a práce na částečný úvazek zvedají dílčí UCP o třetinu, i když u dvou dobře popsaných UC je zrovna nestabilita menší než jinde — zákazník na OT15–OT22 odpověděl.
+4. **Oba dílčí UC jsou zařazené jako střední (10), ač mají jen 6 kroků.** Při 4–7 krocích je to korektní, ale jsou spíš u spodní hranice kategorie. Metoda nemá jemnější dělení.
 
-5. **Oba dílčí UC jsou zařazené jako střední (10), ač mají jen 6 kroků.** Při 4–7 krocích je to korektní, ale jsou spíš u spodní hranice kategorie. Metoda nemá jemnější dělení.
+5. **Proti tomu: dílčí UCP naopak rozsah CR-01 podceňuje.** Změna není jen UC29 a UC30. Mění i UC12 (F30, F31, F34, F35), UC05, UC10, UC24 a UC25, přidává dvě třídy do modelu a slučuje třídu Podržení do Rezervace — viz kapitola 3 analýzy dopadu. Kdyby se UC12 započítal jako nový složitý UC (vlastní specifikaci dostal až kvůli CR-01), byla by Δ 35 bodů → 31,2 UCP → **78 člověkodnů**, tedy rozchod ještě větší. **Dvě chyby jdou tedy proti sobě:** váha za UC je nadhodnocená, ale záběr změny podhodnocený.
 
-6. **Proti tomu: dílčí UCP naopak rozsah CR-01 podceňuje.** Změna není jen UC29 a UC30. Mění i UC12 (F30, F31, F34, F35), UC05, UC10, UC24 a UC25, přidává dvě třídy do modelu a slučuje třídu Podržení do Rezervace — viz kapitola 3 analýzy dopadu. Kdyby se UC12 započítal jako nový složitý UC (vlastní specifikaci dostal až kvůli CR-01), byla by Δ 35 bodů → 45,7 UCP → **114 člověkodnů**, tedy rozchod ještě větší. **Dvě chyby jdou tedy proti sobě:** váha za UC je nadhodnocená, ale záběr změny podhodnocený.
+Pátý důvod z verze 0.1 — že se ECF aplikuje na změnu celý včetně nepříznivých faktorů — po přechodu na dodavatelské ECF odpadl. Dodavatelské ECF 0,905 dílčí odhad naopak snižuje, a rozchod přesto zůstává.
 
 ### 9.4 Co z rozchodu plyne pro obhajobu
 
 - **Odhad po oblastech práce bereme pro CR-01 jako platný**, protože zná konkrétní dotčené artefakty a ví, co už je hotové. UCP bereme jako **kontrolu řádu u celého systému**, ne jako nástroj na ocenění jedné změny.
 - Rozchod není chyba v jednom ani druhém odhadu. Je to vlastnost metod: **UCP odhaduje projekt na zelené louce, odhad po oblastech odhaduje přírůstek k rozpracovanému řešení.** Použít UCP na přírůstek znamená zaplatit režii, která už je zaplacená.
+- **Volba ECF rozchod nevysvětluje.** Přechod na příznivější dodavatelské hodnoty ho zmenšil z 2,3–3,8násobku na 1,6–2,6násobek, ale nezrušil. Zbytek jde na vrub tomu, jak metoda rozpočítává režii.
 - Kdyby zákazník CR-01 **zařadil až do kompletní verze** (měsíce 7–11, jedna z možností v kap. 4 analýzy dopadu), byly by si odhady blíž — protože v tu chvíli by šlo o práci navíc nad hotovou první verzí, jen s tím, že by se přepisovala už napsaná logika vypršení.
-- Nejvíc nás překvapilo, že **UCP nerozliší OT23** (kapitola 8). Odhad po oblastech na tom bodě drží rozpětí 2 dnů u F35, UCP se o to změní o méně než 2 %. Pro obhajobu je to konkrétní ukázka, kde je metoda hrubší než ruční rozbor.
+- Nejvíc nás překvapilo, že **UCP nerozliší OT23** (kapitola 8). Odhad po oblastech na tom bodě drží rozpětí 2 dnů u F35, UCP se o to změní o zhruba 2 %. Pro obhajobu je to konkrétní ukázka, kde je metoda hrubší než ruční rozbor.
 
 ## 10. Otevřené otázky k tomuto odhadu
 
-| ID | Otázka | Dopad |
-| --- | --- | --- |
-| U1 | Jakou sazbu za člověkohodinu má tým použít, aby z odhadu vznikla cena? Zákazník neuvedl ani rozpočet, ani sazbu. | Celá kap. 7, převod na cenu |
-| U2 | Počítat do transakcí jen hlavní scénář, nebo i alternativní a chybové scénáře? Tým zvolil první variantu; metoda jednoznačná není. | Kap. 4, UC05 a UC12 |
-| U3 | Má se ECF počítat podle našeho týmu, nebo podle hypotetického dodavatele? Dokument počítá obojí (kap. 6, 8), hlavní variantu je ale potřeba zvolit. | Kap. 7, rozdíl 32 % |
-| U4 | Platí odhad i pro požadavky priority S (F19, F20, F28)? Dokument je započítává, protože jsou v seznamu UC. Kdyby se podle kap. 8 zadání vypustily kvůli rozpočtu, ubude UC16, UC17 a UC26 = 25 bodů → UCP **368,0**, tedy −8 %. | Kap. 4, rozsah první verze |
+| ID | Otázka | Stav | Dopad |
+| --- | --- | --- | --- |
+| U1 | Jakou sazbu za člověkohodinu má tým použít, aby z odhadu vznikla cena? Zákazník neuvedl ani rozpočet, ani sazbu. | otevřeno | Celá kap. 7, převod na cenu |
+| U2 | Počítat do transakcí jen hlavní scénář, nebo i alternativní a chybové scénáře? Tým zvolil první variantu; metoda jednoznačná není. | otevřeno | Kap. 4, UC05 a UC12 |
+| U3 | ~~Má se ECF počítat podle našeho týmu, nebo podle hypotetického dodavatele?~~ | **rozhodnuto 7. 12. 2026** — hlavní variantou je **dodavatel** (ECF 0,905). Varianta s naším týmem zůstává jako kontrola v kap. 6.2 a 8. Je to rozhodnutí týmu, ne údaj ze zadání. | Kap. 6, 7, 8, 9 |
+| U4 | Platí odhad i pro požadavky priority S (F19, F20, F28)? Dokument je započítává, protože jsou v seznamu UC. Kdyby se podle kap. 8 zadání vypustily kvůli rozpočtu, ubude UC16, UC17 a UC26 = 25 bodů → UCP **251,4**, tedy −8 %. | otevřeno | Kap. 4, rozsah první verze |
+| U5 | Odpovídají předpoklady o dodavateli (E1–E5, E7, E8) tomu, koho by zákazník vybral? Sedm z osmi hodnot ECF je nedoložených. | otevřeno | Kap. 6.1, rozpětí 684–1 002 člověkodnů |
 
 ## 11. Vazby na ostatní artefakty
 
