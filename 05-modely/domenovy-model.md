@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.5 | 7. 12. 2026 | Jan Svoboda | Opraven nález [#73](https://github.com/Svoby25/is_autobazar/issues/73) z [matice trasovatelnosti](../06-zmeny/matice-trasovatelnosti.md), kap. 5.3: třída **Domluva** věcně pokrývá prohlídku i zkušební jízdu, ale ve sloupci *Zdroj* měla uvedené jen F10. Doplněno **F14 a F17** v kap. 2.2 a v kap. 4. Odpovědnost třídy ani struktura modelu se nemění — chyběl jen zápis zdroje. |
 | 0.4 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Třída Podržení se slučuje do třídy Rezervace** — zákazník potvrdil, že podržení je rezervace bez zaplacené zálohy (CR-01/8). Tím je **OT12 uzavřena** a z modelu mizí poslední tečkovaný vztah u příslibů. Doplněny atributy podle odpovědí (zálohová faktura u Zálohy, propadnutí u Vypořádání). Připraveno s pomocí AI, sloučení odvozeno z jediné věty zákazníka a je nejvýraznější strukturální změnou modelu — patří proto do kontroly jako první. |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): dvě nové třídy (Vypořádání zálohy, Rozhodnutí o rezervaci), stav u Rezervace a Zálohy a **plná asociace Záloha — Rezervace** místo dosavadního tečkovaného vztahu „účinek neurčen“. Tím se uzavírá jedna ze dvou vazeb otevřené otázky OT12; vztah Podržení — Rezervace zůstává tečkovaný (OT22). Připraveno s pomocí AI, každá nová odpovědnost ověřena proti konkrétní větě dopisu zákazníka. **Zákazník o zapracování CR-01 zatím nerozhodl.** |
 | 0.2 | 23. 11. 2026 | Jan Svoboda | Vypořádány nálezy ze sekvenčních diagramů (#22): doplněna kapitola 8, omezení unikátnosti VIN u atributu a vědomé vynechání upozornění v kapitole 3. Struktura tříd ani vazby se nemění. |
@@ -37,7 +38,7 @@ Každá třída má jednu až dvě věty o tom, za co v systému odpovídá, a z
 | Třída | Za co odpovídá | Zdroj |
 | --- | --- | --- |
 | **Zájemce** | Zastupuje člověka, který projevil zájem o konkrétní vozidlo, ale zatím nekoupil. Umožňuje dohledat, komu se co slíbilo, i když obchodník chybí. | F10, F12, O6, O7 |
-| **Domluva** | Zaznamenává jednotlivou dohodu se zájemcem — prohlídku, zkušební jízdu, podržení, zálohu, podpis — včetně toho, kdo ji sjednal a kdy. Je to paměť firmy místo paměti obchodníka. | F10, O6, [UC09](../04-pripady-uziti/uc09-zaevidovat-zajemce-a-domluvu.md) |
+| **Domluva** | Zaznamenává jednotlivou dohodu se zájemcem — prohlídku, zkušební jízdu, podržení, zálohu, podpis — včetně toho, kdo ji sjednal a kdy. Je to paměť firmy místo paměti obchodníka. Pokrývá tedy i **termín prohlídky** (F17) a **zkušební jízdu** (F14); [konsolidovaný model](trid-konsolidovany.md) z ní pro zkušební jízdu odvozuje potomka (rozdíl D3). | F10, F14, F17, O6, [UC09](../04-pripady-uziti/uc09-zaevidovat-zajemce-a-domluvu.md) |
 | **Rezervace** | Jediný závazek vůči zájemci: že vozidlo je drženo právě pro něj po **individuálně sjednanou dobu**, a v jakém je ten závazek stavu — *platná*, *k dořešení*, *ukončená*. Zodpovídá za pravidlo, že platná rezervace je u vozidla nejvýše jedna; rezervace *k dořešení* blokuje stejně jako platná. Bez zaplacené zálohy se jí v provozu říká **podržení**. | F11, F12, F30, O6, O7, CR-01, CR-01/8, [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md) |
 | **Rozhodnutí o rezervaci** | Zaznamenává, že majitel nebo seniorní obchodník rozhodl o prodloužení nebo zrušení vypršelé rezervace se zaplacenou zálohou — co rozhodl, kdo a kdy. Existuje proto, že zákazník takové rozhodnutí vědomě odebral obchodníkovi. | F32, CR-01, [UC29](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) |
 | **Pořadí zájemců** | Udržuje frontu dalších zájemců u jednoho vozidla, aby po zániku závazku bylo komu vozidlo nabídnout. Pořadí patří vozidlu, ne zájemci. | F12, F13, O7 |
@@ -83,7 +84,7 @@ Atributy jsou jen ty, které vyplývají ze zadání nebo ze scénářů.
 | Náklady | druh výdaje, částka | F4, O2 |
 | Komisní prodej | minimální prodejní cena, marže | F8, O3, O5 |
 | Protiúčet | cena protiúčtu | F9 |
-| Domluva | druh domluvy, obsah domluvy, sjednáno kdy | F10, O6 |
+| Domluva | druh domluvy, obsah domluvy, sjednáno kdy | F10, F14, F17, O6 — *druh domluvy* rozlišuje mimo jiné prohlídku (F17) a zkušební jízdu (F14) |
 | Rezervace | platnost do | F11, F12, O6 — po sloučení s Podržením (CR-01/8) |
 | Kupní smlouva | podepsána | F22, O12 |
 | Předávací protokol | technický stav, tachometr, odkaz na doklad STK | L6 |
