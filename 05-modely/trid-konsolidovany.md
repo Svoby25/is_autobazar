@@ -2,7 +2,8 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
-| 0.1 | 7. 12. 2026 | Jan Svoboda | První verze (#23). Doprovodný text ke [konsolidovanému diagramu tříd](../diagrams/trid-konsolidovany.svg). Vychází z [doménového modelu](domenovy-model.md) v0.4 po změně zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a převádí ho do plné UML notace: typy atributů, operace, výčtové typy, viditelnosti, názvy rolí a typy vazeb. Z pull requestu [#63](https://github.com/Svoby25/is_autobazar/pull/63) (Martin Špaňúr) převzat způsob zápisu násobností, pojmenovaných rolí a kompozic — pojmosloví a struktura převzaty nejsou, viz kapitola 8. Připraveno s pomocí AI; **každý typ vazby, každý atribut navíc oproti doménovému modelu a každá přidaná třída jsou v kapitolách 3 až 5 dohledatelné ke konkrétnímu požadavku, scénáři nebo odpovědi zákazníka.** Co se ověřit nedalo, je vedeno jako otevřený bod v kapitole 7. |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Doplněna kapitola 6 s odpovědnostmi osmi nejdůležitějších tříd na úrovni konsolidovaného modelu — co třída umí a proč je operace zrovna u ní ([#24](https://github.com/Svoby25/is_autobazar/issues/24)). Doménový model popisuje odpovědnosti pojmů, tahle kapitola chování. Následující kapitoly přečíslovány o jedna. Ověřeno proti `diagrams/trid-konsolidovany.puml`: každá uvedená operace a odvozený atribut v diagramu skutečně jsou. |
+| 0.1 | 7. 12. 2026 | Jan Svoboda | První verze (#23). Doprovodný text ke [konsolidovanému diagramu tříd](../diagrams/trid-konsolidovany.svg). Vychází z [doménového modelu](domenovy-model.md) v0.4 po změně zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a převádí ho do plné UML notace: typy atributů, operace, výčtové typy, viditelnosti, názvy rolí a typy vazeb. Z pull requestu [#63](https://github.com/Svoby25/is_autobazar/pull/63) (Martin Špaňúr) převzat způsob zápisu násobností, pojmenovaných rolí a kompozic — pojmosloví a struktura převzaty nejsou, viz kapitola 9. Připraveno s pomocí AI; **každý typ vazby, každý atribut navíc oproti doménovému modelu a každá přidaná třída jsou v kapitolách 3 až 5 dohledatelné ke konkrétnímu požadavku, scénáři nebo odpovědi zákazníka.** Co se ověřit nedalo, je vedeno jako otevřený bod v kapitole 8. |
 
 ## 1. K čemu model slouží a jak navazuje
 
@@ -116,9 +117,36 @@ U obou dokladů je navíc otevřené, **k čemu vlastně patří** — k vozidlu
 | **Stav vozidla jako hierarchie tříd** | Stav je atribut typu `StavVozidla`; přechody popisuje [UC05](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md), ne struktura tříd. | Kap. 3 doménového modelu. |
 | **Evidence vozidel jako třída** | Jednoznačnost VIN je omezení `{jednoznačný}` na atributu (F1/2). Kolekce vozidel není doménový pojem; třída „Evidence vozidel“ by byla návrh úložiště. | Nález **S4** v kap. 8 doménového modelu. |
 
-## 6. Ověření proti klíčovým scénářům a sekvencím
+## 6. Odpovědnosti nejdůležitějších tříd
 
-### 6.1 Specifikace případů užití
+Kapitola 2 [doménového modelu](domenovy-model.md) popisuje odpovědnost všech 20 tříd na doménové úrovni — čím pojem v problému je. Tady jde o něco jiného: **co třída v konsolidovaném modelu umí a proč zrovna ona**. Rozdíl je v operacích a v odvozených hodnotách, které doménový model nemá.
+
+Vybráno je osm tříd, na kterých stojí scénáře vybrané pro podrobnou analýzu. U každé je uvedena operace, kterou třída nese, a scénář, který si ji vyžádal. Zbývajících čtrnáct tříd je nositelem dat bez vlastního chování; jejich odpovědnost se proti doménovému modelu nemění.
+
+| Třída | Za co v konsolidovaném modelu odpovídá | Co z toho umí sama | Odkud to plyne |
+| --- | --- | --- | --- |
+| **Vozidlo** | Drží identitu (`vin {jednoznačný}`), aktuální `stav` a `typProdeje`, a umí odpovědět na dvě otázky, na kterých stojí celé zadání: **lze ho ukázat zákazníkovi** a **je na něj platný závazek**. `/pořizovacíCena` se počítá z výkupní ceny a nákladů, neukládá se. | `lzeUkázat()`, `máPlatnouRezervaci()`, `změnitStav()`, `dalšíZájemceVPořadí()` | F1, F5, F16, kap. 4.1 zadání, [UC05](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md), [stavová skica](stavova-skica.md) |
+| **Rezervace** | Jediný závazek vůči zájemci. Odpovídá za pravidlo, že platná rezervace je u vozidla **nejvýše jedna**, a od změny CR-01 i za to, že rezervace *k dořešení* blokuje stejně jako platná. Sama ví, kolik dní zbývá do třicetidenní lhůty. | `jePlatná()`, `vypršela()`, `máZaplacenouNevypořádanouZálohu()`, `prodloužit()`, `ukončit()`, `zbýváDníDoLhůty()` | F11, F12, F30, F32, F35, [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md), [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) |
+| **Záloha** | Drží přijatou platbu **a nic o ní nepřepisuje**. `/zaplacená` plyne z existence zálohové faktury s potvrzením o přijetí platby, `/vypořádaná` z existence záznamu Vypořádání zálohy. Obojí je odvozené právě proto, aby se původní údaje o úhradě nedaly ztratit. | `jeZaplacená()`, `jeNevypořádaná()`, `vypořádat()` | F33/2, F34, CR-01/4, rozdíl **D7** |
+| **Vypořádání zálohy** | Dokládá, že nevypořádaná záloha byla uzavřena — kým, kdy a jak. Je to **samostatný záznam**, ne změna zálohy: zrušení rezervace ho nespouští. | — (nositel dat, vzniká operací `Záloha.vypořádat()`) | F33/3, F33/5, CR-01/1, CR-01/2, [UC30](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) |
+| **Rozhodnutí o rezervaci** | Zaznamenává, co majitel nebo seniorní obchodník s vypršelou rezervací se zálohou udělal, kdo to byl a kdy. Existuje proto, že zákazník tohle rozhodnutí vědomě odebral obchodníkovi. | — (nositel dat) | F32/3, CR-01/1, [UC29](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) |
+| **Kontrolní seznam před předáním** | Odpovídá za to, že se vozidlo nepředá bez podkladů. V konsolidovaném modelu **nedrží data**, jen vyhodnocuje své položky. | `jeSplněn()`, `nesplněnéPoložky()` | F23/1, [UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) E23.2 |
+| **Položka kontrolního seznamu** | Jedna odškrtnutelná položka a u ní **kdo ji potvrdil a kdy**. Právě tohle pět logických hodnot u seznamu neuneslo. | — (nositel dat) | F23/3, rozdíl **D4** |
+| **Zkušební jízda** | Potomek třídy Domluva pro jediný druh domluvy, u kterého se eviduje **číslo řidičského průkazu**. Dědičnost je tu proto, aby systém ten údaj nevyžadoval u prohlídky ani u podpisu. | — (nositel dat) | F14, OT7, rozdíl **D3** |
+
+### Proč jsou operace zrovna tam, kde jsou
+
+Tři rozhodnutí, která by šla udělat i jinak:
+
+1. **`máZaplacenouNevypořádanouZálohu()` je na Rezervaci, ne na Záloze.** Ptá se na to [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) v kroku 2, a ptá se na rezervaci — záloha u ní být nemusí. Na Záloze by operace musela umět odpovědět i za neexistující zálohu.
+2. **`lzeUkázat()` je na Vozidle, ne u veřejné nabídky.** Veřejná nabídka není třída (kap. 5) a stav vozidla rozhoduje i mimo ni — například při prohlídce na ploše.
+3. **`vypořádat()` vrací Vypořádání zálohy.** Vypořádání nevzniká jako vedlejší účinek, ale jako výsledek úkonu, za který někdo odpovídá. Odpovídá to pravidlu F33/3, že zrušení rezervace vypořádání nespouští.
+
+**Operace jsou analytické, ne návrh rozhraní.** Říkají, co třída umí zodpovědět, ne jak se to naprogramuje. Žádná z nich nemá parametry, které by vyplývaly z technologie — ta zvolená není.
+
+## 7. Ověření proti klíčovým scénářům a sekvencím
+
+### 7.1 Specifikace případů užití
 
 | Scénář | Co po modelu chce | Čím to model unese |
 | --- | --- | --- |
@@ -143,7 +171,7 @@ U obou dokladů je navíc otevřené, **k čemu vlastně patří** — k vozidlu
 | [UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) krok 5 | U každé položky kdo ji potvrdil a kdy. | `Položka kontrolního seznamu` + vazba *potvrdil* (D4, D5). |
 | [UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) krok 8 | Běžící záruka a hlídaný termín přepisu. | `Kupní smlouva.zárukaDo`, `Předávací protokol./termínPřepisuDo`, `přepsánoKdy` (D6). |
 
-### 6.2 Sekvenční diagramy
+### 7.2 Sekvenční diagramy
 
 Všechny tři sekvence z #21 a #22 byly projity zprávu po zprávě. **Každý objekt v nich odpovídá třídě tohoto modelu a každá zpráva má v modelu operaci nebo vazbu**, kterou lze poslat.
 
@@ -164,9 +192,9 @@ Všechny tři sekvence z #21 a #22 byly projity zprávu po zprávě. **Každý o
 
 **Jediná zpráva, kterou model vědomě neunese**, je doručení upozornění obchodníkovi (`upozornění na vypršelou rezervaci`, `vést v přehledu k dořešení`). Sekvence UC12 si to poznamenala sama jako nález **S5**; model drží data, ze kterých se přehled i připomínka odvodí, ale ne samotné upozornění. Dokud trvá Q5, je to správně.
 
-## 7. Otevřené otázky
+## 8. Otevřené otázky
 
-### 7.1 Otázky z předchozích artefaktů, kterých se model dotýká
+### 8.1 Otázky z předchozích artefaktů, kterých se model dotýká
 
 | ID | Otázka | Jak se jí model drží |
 | --- | --- | --- |
@@ -180,7 +208,7 @@ Všechny tři sekvence z #21 a #22 byly projity zprávu po zprávě. **Každý o
 | **OT25** | Eviduje se u vypořádání důvod? | Atribut `důvod` **v modelu není**. Doplní se, až zákazník odpoví. |
 | **OT26** | Provede majitel vrácení sám, nebo ho jen schválí? | Model drží jedno autorství u Vypořádání zálohy. Pokud platí „schválí“, bude potřeba druhá vazba (schvalovatel) — to je přesně dopad této otázky na strukturu tříd. |
 
-### 7.2 Nové otevřené body, které vyplynuly z konsolidace
+### 8.2 Nové otevřené body, které vyplynuly z konsolidace
 
 Značí se **K1–K6**, aby se nepletly s OT v [katalogu](../03-pozadavky/katalog-pozadavku.md) ani s Q doménového modelu. Pokud s nimi tým souhlasí, patří K1, K2 a K3 doplnit do katalogu jako řádné otevřené otázky.
 
@@ -193,7 +221,7 @@ Značí se **K1–K6**, aby se nepletly s OT v [katalogu](../03-pozadavky/katalo
 | **K5** | Má se do slovníku doplnit pojem **Položka kontrolního seznamu**? | D4. Je to jediná třída modelu, kterou slovník nezná; vznikla jako zjemnění kvůli F23/3, ne jako nový doménový pojem. | Slovník kap. 6 a 12 |
 | **K6** | Skládá zálohu **zájemce, nebo zákazník**? | Model ji podle doménového modelu váže na třídu Zákazník, ale kritérium **F34/2** říká, že záloha je vedená „u konkrétní rezervace, vozidla a **zájemce**“, a [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) i UC30 mluví důsledně o **vrácení zájemci**. Je to další projev Q2, který se dřív neprojevil. | Vazba *složil*, Q2, F34/2 |
 
-## 8. Co se převzalo z pull requestu [#63](https://github.com/Svoby25/is_autobazar/pull/63) a co ne
+## 9. Co se převzalo z pull requestu [#63](https://github.com/Svoby25/is_autobazar/pull/63) a co ne
 
 | Převzato | Nepřevzato |
 | --- | --- |
@@ -206,7 +234,7 @@ Značí se **K1–K6**, aby se nepletly s OT v [katalogu](../03-pozadavky/katalo
 
 Co v #63 chybělo a **tento model unést musel**: **komisní prodej, komitent a protiúčet**. L4 žádá zobrazit vlastníka komisního vozidla ve veřejné nabídce a F6, F7 a F9 na těchto pojmech stojí. V modelu jsou jako třídy *Komisní prodej*, *Komitent*, *Plná moc* a *Protiúčet* s vazbami podle [UC19](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) A19.1 a A19.3.
 
-## 9. Vazby na ostatní artefakty
+## 10. Vazby na ostatní artefakty
 
 - **Diagram:** [`diagrams/trid-konsolidovany.puml`](../diagrams/trid-konsolidovany.puml), obrázek [`trid-konsolidovany.svg`](../diagrams/trid-konsolidovany.svg).
 - **Navazuje na:** [doménový model](domenovy-model.md) a [`diagrams/trid-domenovy.puml`](../diagrams/trid-domenovy.puml), které zůstávají beze změny.
