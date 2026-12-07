@@ -1,7 +1,14 @@
 @startuml
+' v0.3 | 2026-11-26 | Odpovědi zákazníka k CR-01: třída Podržení SLOUČENA do
+'        třídy Rezervace (CR-01/8 — "Podržení je jen na slovo bez zálohy").
+'        Tím je OT12 uzavřena a u příslibů nezůstává žádný tečkovaný vztah.
+' v0.2 | 2026-11-26 | Zapracována změna zadání CR-01
+'        (../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): třídy Rozhodnutí
+'        o rezervaci a Vypořádání zálohy, stav u Rezervace a Zálohy a plná
+'        asociace Záloha — Rezervace místo dřívějšího "účinek neurčen" (OT12).
 ' v0.1 | 2026-11-11 | Návrh s pomocí AI; kontrola týmem čeká.
 ' Podklady a otázky: ../05-modely/domenovy-model.md
-title Doménový model IS Autobazar\nPojmy a vztahy pro UC05, UC09, UC10, UC19 a UC23
+title Doménový model IS Autobazar\nPojmy a vztahy pro UC05, UC09, UC10, UC12, UC19 a UC23
 left to right direction
 skinparam defaultFontName Arial
 skinparam shadowing false
@@ -61,29 +68,43 @@ package "Zájemci a přísliby" {
     obsah domluvy
     sjednáno kdy
   }
-  class "Podržení" as P {
-    platnost do
-  }
   class "Rezervace" as R {
-    platnost
+    platnost do
+    stav
+  }
+  class "Rozhodnutí o rezervaci" as ROZ {
+    druh
+    rozhodnuto kdy
   }
   class "Pořadí zájemců" as PO
   class "Obchodník" as O <<role>>
-  D <|-- P
   V "1" -- "0..*" D : týká se
   Z "1" -- "0..*" D : sjednává
   O "1" -- "0..*" D : zaznamenal
+  O "1" -- "0..*" R : sjednal [CR-01/8]
   V "1" -- "0..*" R : historie rezervací
   Z "1" -- "0..*" R : rezervováno pro
+  R "1" -- "0..*" ROZ : rozhodnuto o rezervaci [CR-01]
   V "1" -- "0..1" PO : aktuální pořadí
   PO "0..*" -- "0..*" Z : čekající {ordered, unique}
-  P .. R : vztah nevyjasněn (OT12)
   note bottom of R
     F12: u jednoho vozidla nejvýše jedna
     platná rezervace v daném okamžiku.
     0..* zachovává i ukončené rezervace.
-    Podržení dědí vozidlo, zájemce a autora z Domluvy.
-    OT12: netvrdíme, že Podržení a Rezervace jsou totéž.
+    CR-01/8: podržení JE rezervace bez zaplacené
+    zálohy — není to samostatná třída (OT12 uzavřena).
+    Stav = platná / k dořešení / ukončená (F30).
+    Rezervace "k dořešení" blokuje stejně jako platná,
+    nejdéle 30 dní (F35).
+    Domluva druhu "podržení" je záznam jednání;
+    závazek z ní vzniká až v UC10.
+  end note
+  note bottom of ROZ
+    F32: o prodloužení nebo zrušení rezervace
+    se zaplacenou nevypořádanou zálohou rozhoduje
+    majitel nebo seniorní obchodník.
+    Role rozhodujícího není v modelu zachycena,
+    drží ji kap. 3 zadání.
   end note
   note bottom of PO
     Jeden zájemce může čekat u více vozidel.
@@ -116,6 +137,14 @@ package "Prodej a předání" {
   }
   class "Záloha" as ZAL {
     částka
+    uhrazeno kdy
+    způsob úhrady
+    zálohová faktura
+    stav
+  }
+  class "Vypořádání zálohy" as VYP {
+    způsob vypořádání
+    vypořádáno kdy
   }
   V "1" -- "0..*" S : prodávané vozidlo [P2]
   ZA "1" -- "0..*" S : kupující [Q2]
@@ -126,7 +155,17 @@ package "Prodej a předání" {
   V "1" -- "0..*" TP : přiložené doklady [Q4]
   ZA "1" -- "0..*" ZAL : poskytl [Q2]
   V "1" -- "0..*" ZAL : určena na vozidlo
-  ZAL .. R : účinek neurčen (OT12)
+  R "0..1" -- "0..*" ZAL : záloha k rezervaci [CR-01]
+  ZAL "1" -- "0..1" VYP : uzavřena vypořádáním [CR-01]
+  note bottom of VYP
+    F33: samostatný záznam, ne změna Zálohy.
+    Zrušení rezervace ho nevytvoří.
+    Původní údaje o úhradě zůstávají beze změny.
+    Způsob: započtení / vrácení / propadnutí (CR-01/2).
+    Vypořádává seniorní obchodník, vrací jen majitel.
+    OT23: propadnutí po 30 dnech — úkon systému, nebo osoby?
+    OT24 / L9: právní opora propadnutí neověřena.
+  end note
   Z .. ZA : návaznost identity neurčena (Q2)
   note bottom of KS
     F23: Předáno jen při splnění všech položek.
@@ -138,9 +177,12 @@ package "Prodej a předání" {
 
 legend bottom
   Pracovní doménový model — bez operací, datových typů a databázových klíčů.
-  Plné čáry: asociace s násobnostmi; trojúhelník: specializace Domluvy.
+  Plné čáry: asociace s násobnostmi.
   Tečkované vztahy označují otevřenou otázku, nikoli potvrzenou asociaci.
-  P1–P3: předpoklady modelu; Q1–Q4 a OT12 viz doprovodný dokument.
+  P1–P3: předpoklady modelu; Q1–Q4 viz doprovodný dokument.
+  OT12 uzavřena odpovědí CR-01/8: podržení je rezervace bez zálohy.
+  Vztahy a atributy označené [CR-01] pocházejí ze změny zadání,
+  o jejímž zapracování zákazník zatím nerozhodl.
   Rozsah: jádro scénářů M1; účetnictví, správa účtů a inzerce nejsou rozpracovány.
 endlegend
 @enduml

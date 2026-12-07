@@ -1,0 +1,106 @@
+@startuml
+' v0.1 | 2026-12-07 | První verze stavové skici vozidla. Stavy podle kap. 4.1
+'        zadání v1.0, přechody podle tabulky v kap. 4 specifikace UC05.
+'        Návrh s pomocí AI; kontrola dalším členem týmu čeká.
+' Specifikace: ../04-pripady-uziti/uc05-zmenit-stav-vozidla.md
+' Doprovodný dokument: ../05-modely/stavova-skica.md
+' Stavy rezervace jsou v samostatném diagramu stavy-rezervace.puml.
+title Stavy vozidla\nUC05 — kap. 4.1 zadání v1.0; F7, F12, F13, F16, F22, F23, F30, F32, F35
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #EDF4FA
+  BorderColor #35536B
+  FontName Arial
+}
+skinparam ArrowColor #35536B
+skinparam NoteBackgroundColor #FFF5D6
+hide empty description
+
+state "Evidováno" as Evidovano
+Evidovano : údaje jsou v systému, vozidlo není na ploše
+Evidovano : lze ukázat: ne
+
+state "V přípravě" as VPriprave
+VPriprave : vozidlo je na ploše
+VPriprave : lze ukázat: ne
+
+state "Připraveno k prodeji" as Pripraveno
+Pripraveno : lze ukázat a vyzkoušet
+Pripraveno : je ve veřejné nabídce (F16/1)
+
+state "Rezervováno" as Rezervovano
+Rezervovano : drží ho konkrétní zájemce (F12)
+Rezervovano : ve veřejné nabídce označeno jako rezervované (F16/2)
+
+state "Prodáno" as Prodano
+Prodano : smlouva podepsána, čeká se na předání
+Prodano : ve veřejné nabídce se nezobrazí (F16/3)
+
+state "Předáno" as Predano
+Predano : vozidlo je u zákazníka
+Predano : běží záruka, hlídá se přepis (F27/3)
+
+state "Staženo z prodeje" as Stazeno
+Stazeno : vypadlo z nabídky, např. ho stáhl komitent
+Stazeno : ve veřejné nabídce se nezobrazí (F16/4)
+
+[*] --> Evidovano : vozidlo založeno v systému\n(F1, F2)
+
+Evidovano -[#B35C00,dashed]-> VPriprave : vozidlo přivezeno na plochu\n(kap. 4.1 — nepotvrzeno, Q5.2)
+
+VPriprave --> Pripraveno : příprava dokončena\n[výkupní cena je schválena]\n(kap. 4.1, F7/4)
+
+Pripraveno --> Rezervovano : vzniklo platné podržení pro zájemce\n(F12, UC10)
+
+Rezervovano --> Pripraveno : uplynula sjednaná doba platnosti\nnebo závazek zanikl zrušením\n[u rezervace NENÍ zaplacená\nnevypořádaná záloha]\n(F13/2, F34/4)
+
+Rezervovano --> Pripraveno : majitel nebo seniorní obchodník\nzrušil rezervaci k dořešení\n(F32/3, UC12 A12.3)
+
+Rezervovano --> Pripraveno : uplynulo 30 dní bez rozhodnutí,\nzáloha propadá\n(F35/3, UC12 A12.7)
+
+Rezervovano --> Prodano : zaevidována podepsaná kupní smlouva\n(F22, UC19)
+
+Pripraveno -[#B35C00,dashed]-> Prodano : prodej bez předchozí rezervace\n(odvozeno z F16 — nepotvrzeno, Q5.2)
+
+Prodano --> Predano : všechny položky kontrolního\nseznamu jsou splněné\n(F23/1, UC23)
+
+Evidovano -[#B35C00,dashed]-> Stazeno : vozidlo se přestalo nabízet\n(kap. 4.1 — nepotvrzeno)
+VPriprave -[#B35C00,dashed]-> Stazeno : vozidlo se přestalo nabízet\n(kap. 4.1 — nepotvrzeno)
+Pripraveno -[#B35C00,dashed]-> Stazeno : vozidlo se přestalo nabízet\n(kap. 4.1 — nepotvrzeno)
+
+note right of Rezervovano
+  **Uplynutí platnosti samo nestačí.**
+  Je-li u rezervace zaplacená nevypořádaná
+  záloha, vozidlo zůstává "Rezervováno"
+  a rezervace přechází do stavu "k dořešení"
+  (F30/1, F30/2).
+  Stav "k dořešení" má rezervace, ne vozidlo —
+  nový stav vozidla se nezavádí (P12.3).
+  Viz diagram stavy-rezervace.svg.
+end note
+
+note bottom of Prodano
+  Odstoupení od smlouvy ani storno prodeje
+  zadání neřeší, přechod zpět do nabídky
+  tedy diagram nezavádí (Q5.3).
+end note
+
+note bottom of Stazeno
+  Návrat vozidla ze "Staženo z prodeje"
+  zpět do nabídky zadání neurčuje.
+  Stažení vozidla s platným závazkem (Q5.5)
+  ani s rezervací k dořešení (Q5.6)
+  zákazník neřešil.
+end note
+
+legend bottom
+  Oranžové čárkované přechody jsou **nepotvrzené** — z požadavků přímo neplynou
+  a odvodil je tým.
+  Seznam stavů zákazník potvrdil odpovědí na OT11 ("Stačí jak to je viz. F16"),
+  podmínky jednotlivých přechodů však ne (Q5.2 v UC05).
+  Je to **skica**, ne úplný stavový automat.
+  Stavy rezervace jsou samostatně v diagramu stavy-rezervace.svg.
+  Podklady: kap. 4.1 zadání v1.0, katalog požadavků, UC05, UC12.
+endlegend
+@enduml

@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Uzavřena Q9.1:** podržení je rezervace bez zaplacené zálohy a zápis domluvy sám závazek nezakládá. Upřesněny alternativy A3 a A4. Hlavní scénář se nemění. |
 | 0.1 | 12. 11. 2026 | Jan Svoboda | První verze specifikace (#11). Scénáře odvozeny z F10, F14 a odpovědí O6, O8 a OT7. Připraveno s pomocí AI, každý krok ověřen proti konkrétnímu požadavku nebo odpovědi zákazníka; co se ověřit nedalo, je vedeno jako otevřená otázka v kap. 7. |
 
 ## 1. Identifikace
@@ -24,7 +25,7 @@
 | F21 | Zaevidovaná domluva se objeví v historii zákazníka. |
 | L8 | Ukládají se jen nezbytné osobní údaje. |
 
-Tento UC řeší **záznam domluvy**. Vznik platného závazku vůči zájemci, tedy podržení a rezervaci, řeší UC10. Zápis domluvy typu *podržení* v tomto UC sám o sobě nevytváří platnou rezervaci (viz Q9.1).
+Tento UC řeší **záznam domluvy**. Vznik závazku vůči zájemci, tedy rezervaci, řeší [UC10](uc10-podrzet-vozidlo.md). Zápis domluvy typu *podržení* ani *záloha* v tomto UC sám o sobě rezervaci nevytváří (Q9.1).
 
 ## 3. Hlavní scénář
 
@@ -45,7 +46,7 @@ Tento UC řeší **záznam domluvy**. Vznik platného závazku vůči zájemci, 
 
 **A3 — Domluva typu podržení.** V kroku 6 obchodník zaznamená, že se zájemcem domluvil podržení vozidla. Vlastní vytvoření podržení s dobou platnosti probíhá v UC10, na který systém naváže. Dokud UC10 neproběhne, vozidlo není rezervované.
 
-**A4 — Domluva typu záloha.** V kroku 6 obchodník zaznamená přijetí zálohy. Evidenci samotné platby řeší UC24 (F24). Jaký účinek má záloha na vznik rezervace, zákazník neurčil ani v odpovědi na OT12 (viz Q9.1).
+**A4 — Domluva typu záloha.** V kroku 6 obchodník zaznamená přijetí zálohy. Evidenci samotné platby řeší UC24 (F24). Zápis sám rezervaci nezakládá. Pokud u rezervace později vznikne **zaplacená** záloha, tedy záloha se zálohovou fakturou a potvrzením o přijetí platby (F34, CR-01/4), změní to chování po vypršení platnosti: místo F13 platí F30–F33 a F35, viz [UC12](uc12-vyridit-vyprsele-podrzeni.md).
 
 **A5 — Jeden zájemce u více vozidel.** Zájemce může mít domluvy u několika vozidel současně. Systém mu nebrání být zároveň v pořadí u více vozidel; pořadí patří vozidlu, nikoli zájemci.
 
@@ -76,7 +77,7 @@ Tento UC **neřeší**:
 
 | ID | Otázka | Dopad |
 | --- | --- | --- |
-| Q9.1 | Jaký účinek má zaevidování domluvy typu *podržení* nebo *záloha* na vznik rezervace? Odpověď na OT12 („auta mají přiřazeného obchodního zástupce, ten to vše řeší“) určuje odpovědnou osobu, ne chování systému. | A3, A4, vazba na UC10 |
+| Q9.1 | ~~Jaký účinek má zaevidování domluvy typu *podržení* nebo *záloha* na vznik rezervace?~~ **Zodpovězeno** odpovědí CR-01/8: podržení je rezervace bez zaplacené zálohy, a závazek vzniká až v [UC10](uc10-podrzet-vozidlo.md). Zápis domluvy je záznam jednání, ne závazek. | A3, A4, vazba na UC10 |
 | Q9.2 | Které údaje jsou povinné u zájemce, který si zatím jen přišel vozidlo prohlédnout? L8 žádá minimalizaci, rozsah ale zadání neurčuje. | E1 |
 | Q9.3 | Smí se naplánovat zkušební jízda u vozidla, které ještě není připravené k prodeji? | E4 |
 | Q9.4 | Kdy se ze zájemce stává zákazník a jde o jeden záznam, nebo dva? Slovník otázku vede jako otevřenou. | Model tříd, F21 |

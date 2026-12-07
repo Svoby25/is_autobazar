@@ -1,4 +1,6 @@
 @startuml
+' v0.3 | 2026-11-26 | Podržení sloučeno do Rezervace podle odpovědi CR-01/8
+'        (../06-zmeny/odpovedi-zakaznika-k-cr-01.md). OT12 uzavřena.
 ' v0.2 | 2026-11-23 | Doplněno druhé ověření rezervace při ukládání (E1, F12/4).
 ' Scénář: ../04-pripady-uziti/uc10-podrzet-vozidlo.md — hlavní scénář a E1 (F11, F12, N5)
 title UC10: Podržet vozidlo pro zájemce
@@ -11,7 +13,7 @@ skinparam NoteBackgroundColor #FFF5D6
 actor "Obchodník" as O
 participant "Vozidlo" as V
 participant "Zájemce" as Z
-participant "Podržení" as P
+participant "Domluva" as D
 participant "Rezervace" as R
 participant "Pořadí zájemců" as PO
 
@@ -33,22 +35,22 @@ alt Stav == "Připraveno k prodeji" a bez platné rezervace (hlavní scénář)
   alt Stále bez platné rezervace
     R --> V : ne
 
-    O -> P ** : založit(druh="podržení", obsah, sjednáno kdy, platnost do)
-    note right of P
-      Podržení dědí vazbu na Vozidlo,
-      Zájemce a Obchodníka z Domluvy.
+    O -> D ** : založit(druh="podržení", obsah, sjednáno kdy)
+    note right of D
+      Domluva je záznam jednání se zájemcem.
+      Sama závazek nezakládá (UC09 A3).
     end note
-    P -> V : týká se vozidla
-    P -> Z : sjednává zájemce
 
-    O -> R ** : založit(platnost)
+    O -> R ** : založit(platnost do)
     note right of R
-      OT12: vztah Podržení a Rezervace
-      je otevřený — zde modelováno
-      jako souběžné založení.
+      CR-01/8: podržení JE rezervace bez
+      zaplacené zálohy — jedna třída, ne dvě.
+      Bez zálohy se závazku říká podržení,
+      se zaplacenou zálohou rezervace.
     end note
     R -> V : přiřadit k historii rezervací
     R -> Z : rezervováno pro zájemce
+    R -> O : sjednal obchodník (F31/1)
 
     O -> V : změnit stav na "Rezervováno"
     V --> O : podržení potvrzeno

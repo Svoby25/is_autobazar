@@ -1,7 +1,12 @@
 @startuml
+' v0.3 | 2026-11-26 | Odpovědi zákazníka k CR-01: lhůta 30 dní, týdenní
+'        připomínka a propadnutí zálohy s uvolněním vozidla (A12.7, F35).
+' v0.2 | 2026-11-26 | Větev vypršení rozdělena podle zaplacené zálohy
+'        podle změny zadání CR-01 (../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md).
 ' v0.1 | 2026-11-11 | Návrh s pomocí AI; kontrola dalším členem týmu čeká.
-' Specifikace: ../04-pripady-uziti/uc10-podrzet-vozidlo.md
-title Podržení vozidla a pořadí zájemců\nUC10 a návaznost UC12 — F10 až F13
+' Specifikace: ../04-pripady-uziti/uc10-podrzet-vozidlo.md (vznik podržení)
+'               ../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md (vypršení)
+title Podržení vozidla a pořadí zájemců\nUC10 a UC12 — F10 až F13, F30 až F35 (CR-01)
 skinparam defaultFontName Arial
 skinparam shadowing false
 skinparam activityBackgroundColor #EDF4FA
@@ -62,8 +67,48 @@ else (ne)
   if (Uplynula platnost podržení / rezervace?) then (ano)
     :Ověřit aktuální závazek\na sjednanou platnost;
     if (Závazek skutečně vypršel?) then (ano)
-      :Ukončit platnost závazku; vozidlo\njiž není rezervované (F13/2);
-      :Upozornit obchodníka, který\npodržení sjednal (F13/1, UC12);
+      :Upozornit obchodníka, který\npodržení sjednal (F13/1, F31/1);
+      if (Je k rezervaci zaplacená\nnevypořádaná záloha?) then (ano, CR-01)
+        :Rezervaci neukončit; vozidlo zůstává\nve stavu "Rezervováno" (F30/1);
+        :Nenabízet dalšímu zájemci;\npořadí zůstává zachované (F30/2);
+        :Vést případ v přehledu\nk dořešení (F31/2, F31/3);
+        :Připomínat jednou týdně;\nukazovat zbývající dny z 30 (F35/1, F35/2);
+        note right
+          CR-01: stav "k dořešení" má rezervace,
+          nikoli vozidlo. Blokuje vznik jiné
+          rezervace stejně jako platná (F30/3).
+          Zájemci v pořadí čekají beze změny
+          a neinformují se (CR-01/7).
+        end note
+        :Majitel nebo seniorní obchodník\nrozhodne (UC29, F32/1);
+        if (Rozhodnutí do 30 dní?) then (prodloužení)
+          :Uložit novou sjednanou platnost;\nrezervace je opět platná (F32/4);
+          :Zaznamenat druh rozhodnutí,\nautora a čas (F32/3);
+          :Zobrazit, komu a do kdy\nje vozidlo slíbeno;
+          stop
+        elseif (Rozhodnutí do 30 dní?) then (zrušení)
+          :Ukončit rezervaci; zaznamenat\ndruh, autora a čas (F32/3);
+          :Zálohu nevracet ani neměnit;\nzůstává nevypořádaná (F33/1, F33/2);
+          note right
+            Vypořádání zálohy je samostatný úkon
+            seniorního obchodníka (UC30, F33/3):
+            započtení, vrácení, nebo propadnutí.
+            Vrátit zálohu smí jen majitel (F33/6).
+            Vozidlo se uvolní hned po zrušení (CR-01/5).
+          end note
+        else (nikdo nerozhodl, A12.7)
+          :Po 30 dnech záloha propadá\na vozidlo se uvolní do prodeje (F35/3);
+          note right
+            OT23: zda propadnutí provede systém sám,
+            nebo ho zaznamená seniorní obchodník,
+            zákazník neurčil.
+            OT24 / L9: právní opora propadnutí
+            není ověřena.
+          end note
+        endif
+      else (ne, dosavadní postup)
+        :Ukončit platnost závazku; vozidlo\njiž není rezervované (F13/2);
+      endif
     else (ne / mezitím změněno)
       :Ponechat závazek beze změny;\nzobrazit aktuální stav;
       stop
@@ -105,6 +150,10 @@ stop
 legend bottom
   Žluté poznámky: otevřené otázky a předpoklady k potvrzení.
   N5: dostupnost a založení rezervace včetně potvrzení do 5 minut.
-  Podklady: katalog, slovník, O6/O7; doprovodná specifikace UC10.
+  Větev "zaplacená nevypořádaná záloha" pochází ze změny zadání CR-01,
+  o jejímž zapracování zákazník zatím nerozhodl.
+  Podržení = rezervace bez zaplacené zálohy (CR-01/8).
+  Podklady: katalog, slovník, O6/O7, CR-01 a odpovědi k ní;
+  specifikace UC10 a UC12.
 endlegend
 @enduml
