@@ -1,0 +1,384 @@
+@startuml
+' Konsolidovaný model tříd v plné UML notaci (#23).
+' v0.1 | 2026-12-07 | Jan Svoboda | První verze. Navazuje na doménový model
+'        (../05-modely/domenovy-model.md, ../diagrams/trid-domenovy.puml), který
+'        zůstává v repozitáři beze změny — konsolidovaný model ho nenahrazuje.
+'        Doplněny typy atributů, operace, výčtové typy, viditelnosti, názvy rolí
+'        a typy vazeb (kompozice, agregace, dědičnost).
+'        Z pull requestu #63 (Martin Špaňúr) převzat způsob zápisu násobností,
+'        pojmenovaných rolí a kompozic; pojmosloví a struktura převzaty nejsou.
+' Doprovodný dokument, obhajoba vazeb a otevřené body: ../05-modely/trid-konsolidovany.md
+title Konsolidovaný model tříd IS Autobazar\nPlná UML notace — podklad pro UC05, UC09, UC10, UC12, UC19 a UC23
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 70
+skinparam wrapWidth 260
+skinparam maxMessageSize 260
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #EDF4FA
+skinparam classBorderColor #35536B
+skinparam NoteBackgroundColor #FFF5D6
+hide circle
+
+package "Vozidlo a formy prodeje" {
+
+  class "Vozidlo" as V {
+    - vin: Text {jednoznačný}
+    - spz: Text [0..1]
+    - hrubýTechnickýStav: Text
+    - technickýStav: Text [0..1]
+    - stav: StavVozidla
+    - typProdeje: TypProdeje
+    - výkupníCena: Částka [0..1]
+    - prodejníCena: Částka [0..1]
+    - /pořizovacíCena: Částka
+    --
+    + lzeUkázat(): Ano/Ne
+    + změnitStav(cílový: StavVozidla, kdo: Obchodník): Ano/Ne
+    + máPlatnouRezervaci(): Ano/Ne
+    + dalšíZájemceVPořadí(): Zájemce [0..1]
+  }
+
+  class "Náklady" as N {
+    - druhVýdaje: DruhNákladu
+    - částka: Částka
+  }
+
+  class "Komisní prodej" as K {
+    - minimálníProdejníCena: Částka
+    - marže: Částka
+    --
+    + povolujeCenu(cena: Částka): Ano/Ne
+  }
+
+  class "Komitent" as KO {
+    - jméno: Text
+  }
+
+  class "Plná moc" as PM <<doklad>>
+
+  class "Technický průkaz" as TP <<doklad>>
+
+  class "Protiúčet" as PR {
+    - cenaProtiúčtu: Částka
+    - schváleno: Ano/Ne
+  }
+
+  note top of V
+    F1/2: VIN je jednoznačný identifikátor — druhé vozidlo
+    se stejným VIN systém odmítne. Je to omezení na atributu,
+    ne samostatná třída (nález S4 doménového modelu).
+    F6: typ prodeje je atribut, ne neměnné podtřídy —
+    vozidlo přijaté na protiúčet se může stát vlastním (P1).
+    /pořizovacíCena = výkupní cena + všechny náklady (F4).
+  end note
+
+  note bottom of K
+    F8: prodej pod minimální prodejní cenou systém nedovolí
+    (UC19 E19.4). Jednotka marže (částka, nebo procento)
+    není v zadání popsaná — otevřený bod K1.
+    Jméno komitenta je předpoklad týmu: L4 žádá zobrazit
+    vlastníka komisního vozidla ve veřejné nabídce (K3).
+  end note
+}
+
+class "Obchodník" as O <<role>> {
+  - jméno: Text
+}
+
+note right of O
+  Obchodník vystupuje v modelu jako autor záznamu (F29).
+  Role a oprávnění model nemodeluje — která role smí co,
+  drží kap. 3 zadání v1.0 a u části rolí to není potvrzené
+  (OT1). Roli na konci těchto vazeb nese název asociace,
+  protože u třídy se jich sbíhá šest.
+end note
+
+package "Zájemci a přísliby" {
+
+  class "Zájemce" as Z {
+    - jméno: Text
+    - kontakt: Text
+  }
+
+  class "Domluva" as D {
+    - druh: DruhDomluvy
+    - obsah: Text
+    - sjednánoKdy: DatumČas
+  }
+
+  class "Zkušební jízda" as ZJ {
+    - naplánovánoNa: DatumČas
+    - čísloOsobníhoDokladu: Text
+    - čísloŘidičskéhoPrůkazu: Text
+  }
+
+  class "Rezervace" as R {
+    - platnostDo: Datum
+    - stav: StavRezervace
+    - sjednánoKdy: DatumČas
+    - /lhůtaDořešeníDo: Datum
+    --
+    + jePlatná(): Ano/Ne
+    + vypršela(): Ano/Ne
+    + máZaplacenouNevypořádanouZálohu(): Ano/Ne
+    + prodloužit(nováPlatnostDo: Datum, kdo: Obchodník): Ano/Ne
+    + ukončit(kdo: Obchodník)
+    + zbýváDníDoLhůty(): Celé číslo
+  }
+
+  class "Rozhodnutí o rezervaci" as ROZ {
+    - druh: DruhRozhodnutí
+    - rozhodnutoKdy: DatumČas
+  }
+
+  class "Pořadí zájemců" as PO {
+    + prvníČekající(): Zájemce [0..1]
+    + zařadit(z: Zájemce)
+    + odebrat(z: Zájemce)
+  }
+
+  note bottom of R
+    F12: u jednoho vozidla je nejvýše jedna rezervace ve stavu
+    "platná" nebo "k dořešení"; 0..* drží i historii ukončených.
+    CR-01/8: podržení JE rezervace bez zaplacené zálohy —
+    jedna třída, ne dvě (OT12 uzavřena).
+    F30/3: stav "k dořešení" blokuje vznik jiné rezervace
+    stejně jako stav "platná".
+    F35: /lhůtaDořešeníDo = platnostDo + 30 dní;
+    zbýváDníDoLhůty() nese údaj pro týdenní připomínku (F35/2).
+  end note
+
+  note right of ZJ
+    F14, UC09 A2: zkušební jízda je druh domluvy, který navíc
+    vyžaduje datum, čas a údaje z osobního dokladu.
+    OT7: číslo řidičského průkazu se eviduje JEN u zkušebních
+    jízd — proto podtřída, a ne atributy u každé domluvy.
+    Doménový model třídu nemá; rozdíl je vysvětlen v kap. 3
+    doprovodného dokumentu (otevřený bod K4).
+  end note
+
+  note bottom of PO
+    Pořadí patří vozidlu, nikoli osobě globálně.
+    Jeden zájemce může čekat u více vozidel, proto sdílená
+    agregace. Řazení drží omezení {ordered} na vazbě,
+    pravidlo řazení zadání neurčuje (Q1).
+  end note
+}
+
+package "Prodej a předání" {
+
+  class "Zákazník" as ZA {
+    - jméno: Text
+    - adresa: Text
+    - čísloOsobníhoDokladu: Text [0..1]
+    - kontakt: Text
+    --
+    + jeIdentifikován(): Ano/Ne
+  }
+
+  class "Kupní smlouva" as S <<doklad>> {
+    - sjednanáCena: Částka
+    - podepsána: Ano/Ne
+    - podepsánaKdy: Datum [0..1]
+    - zárukaDo: Datum [0..1]
+    - /konečnáCena: Částka
+  }
+
+  class "Předávací protokol" as PP <<doklad>> {
+    - technickýStav: Text
+    - tachometr: Celé číslo
+    - odkazNaDokladSTK: Text
+    - předánoKdy: Datum
+    - /termínPřepisuDo: Datum
+    - přepsánoKdy: Datum [0..1]
+  }
+
+  class "Kontrolní seznam před předáním" as KS {
+    + jeSplněn(): Ano/Ne
+    + nesplněnéPoložky(): Položka kontrolního seznamu [0..*]
+  }
+
+  class "Položka kontrolního seznamu" as POL {
+    - druh: DruhPoložky
+    - splněno: Ano/Ne
+    - potvrzenoKdy: DatumČas [0..1]
+  }
+
+  class "Sleva" as SL {
+    - výše: Částka
+    - zadánaKdy: DatumČas
+  }
+
+  class "Záloha" as ZAL {
+    - částka: Částka
+    - uhrazenoKdy: Datum [0..1]
+    - způsobÚhrady: ZpůsobÚhrady [0..1]
+    - zálohováFaktura: Text [0..1]
+    - /zaplacená: Ano/Ne
+    - /vypořádaná: Ano/Ne
+    --
+    + jeZaplacená(): Ano/Ne
+    + jeNevypořádaná(): Ano/Ne
+    + vypořádat(způsob: ZpůsobVypořádání, kdo: Obchodník): Vypořádání zálohy
+  }
+
+  class "Vypořádání zálohy" as VYP {
+    - způsob: ZpůsobVypořádání
+    - vypořádánoKdy: DatumČas
+  }
+
+  note bottom of KS
+    F23/1: bez splněných všech položek systém zablokuje
+    přechod do stavu "Předáno" (UC23 E23.2).
+    F23/3: u každé položky je vidět, kdo ji potvrdil a kdy —
+    proto je položka samostatná třída, ne atribut seznamu.
+    Slovník pojem "Položka kontrolního seznamu" nemá,
+    jde o zjemnění modelu (otevřený bod K5).
+  end note
+
+  note bottom of VYP
+    F33: samostatný záznam, ne změna Zálohy. Zrušení rezervace
+    ho nevytvoří (UC12 E12.3). Původní údaje o úhradě
+    zůstávají beze změny (F33/2).
+    F34, CR-01/4: /zaplacená je odvozená — záloha je zaplacená,
+    je-li k ní zálohová faktura s potvrzením o přijetí platby.
+    CR-01/6: u jedné rezervace je nejvýše jedna záloha.
+    OT23: propadnutí po 30 dnech — úkon systému, nebo osoby?
+    OT24 / L9: právní opora propadnutí neověřena.
+    OT25: eviduje se důvod vypořádání?
+    OT26: majitel vrácení provede, nebo jen schválí?
+  end note
+
+  note right of PP
+    L6: bez technického stavu, tachometru a odkazu na doklad STK
+    nelze protokol vystavit (UC23 E23.1).
+    L7: /termínPřepisuDo = předánoKdy + 10 pracovních dnů;
+    systém termín pouze hlídá, přepis vyřizují zaměstnanci (O29).
+    L5 / Q19.3: délka záruční lhůty u Kupní smlouvy je otevřená.
+  end note
+}
+
+package "Výčtové typy" {
+
+  enum StavVozidla {
+    Evidováno
+    V přípravě
+    Připraveno k prodeji
+    Rezervováno
+    Prodáno
+    Předáno
+    Staženo z prodeje
+  }
+
+  enum TypProdeje {
+    vlastní
+    komisní
+    protiúčet
+  }
+
+  enum DruhNákladu {
+    oprava
+    převoz
+    příprava
+  }
+
+  enum DruhDomluvy {
+    prohlídka
+    zkušební jízda
+    podržení
+    záloha
+    podpis dokumentu
+  }
+
+  enum StavRezervace {
+    platná
+    k dořešení
+    ukončená
+  }
+
+  enum DruhRozhodnutí {
+    prodloužení
+    zrušení
+  }
+
+  enum ZpůsobÚhrady {
+    převod
+    karta
+    hotovost
+    úvěr
+  }
+
+  enum ZpůsobVypořádání {
+    započtení do kupní ceny
+    vrácení zájemci
+    propadnutí
+  }
+
+  enum DruhPoložky {
+    podepsaná smlouva
+    technický průkaz
+    plná moc u komise
+    zaplaceno
+    identifikace zákazníka
+  }
+
+  note bottom of ZpůsobÚhrady
+    F24, odpověď OT3: převod, karta, hotovost i úvěr.
+    L1: hotovostní platba nejvýše 100 000 Kč.
+    Evidenci samotné platby model nenese (UC24, F26).
+  end note
+}
+
+' ---------- Vozidlo a formy prodeje ----------
+V "1 vozidlo" *-- "0..* náklady" N : eviduje >
+V "1 vozidlo" -- "0..* komisní dohody" K : nabízeno v komisi >
+KO "1 komitent" -- "0..*" K : svěřuje k prodeji >
+K "1" o-- "0..* plné moci" PM : dokládá oprávnění >
+V "1" o-- "0..* technické průkazy" TP : přiložené doklady >
+PR "0..* protiúčty" -- "1 přijaté vozidlo" V : zakládá jako nové >
+
+' ---------- Zájemci a přísliby ----------
+V "1 vozidlo" *-- "0..* domluvy" D : týká se >
+Z "1 zájemce" -- "0..*" D : sjednává >
+O "1" -- "0..*" D : zaznamenal >
+D <|-- ZJ
+V "1 vozidlo" *-- "0..* rezervace" R : historie rezervací >
+Z "1 zájemce" -- "0..*" R : rezervováno pro >
+O "1" -- "0..*" R : sjednal >
+R "1 rezervace" *-- "0..* rozhodnutí" ROZ : rozhodnuto o rezervaci >
+O "1" -- "0..*" ROZ : rozhodl >
+V "1 vozidlo" *-- "0..1 pořadí" PO : aktuální pořadí >
+PO "0..* pořadí" o-- "0..* čekající" Z : čekající {ordered, unique}
+
+' ---------- Prodej a předání ----------
+V "1 vozidlo" -- "0..* kupní smlouvy" S : prodáno smlouvou >
+ZA "1 kupující" -- "0..*" S : kupuje >
+S "1" -- "0..* protiúčty" PR : přijímá na protiúčet >
+S "1 smlouva" *-- "0..* slevy" SL : poskytnuté slevy >
+O "1" -- "0..*" SL : zadal >
+S "1 smlouva" -- "0..1 protokol" PP : podklady předání >
+S "1 smlouva" *-- "0..1 kontrolní seznam" KS : aktuální kontrola >
+KS "1 seznam" *-- "5 položky" POL : položky >
+O "0..1" -- "0..*" POL : potvrdil >
+ZA "1 plátce" -- "0..* zálohy" ZAL : složil >
+V "1 vozidlo" -- "0..*" ZAL : určena na vozidlo >
+R "0..1 rezervace" -- "0..1 záloha" ZAL : záloha k rezervaci >
+ZAL "1 záloha" *-- "0..1 vypořádání" VYP : uzavřena vypořádáním >
+O "1" -- "0..*" VYP : vypořádal >
+Z ..> ZA : návaznost identity neurčena (Q2)
+
+legend bottom
+  Konsolidovaný model tříd — navazuje na doménový model, nenahrazuje ho.
+  Typy atributů jsou analytické (Text, Celé číslo, Částka, Datum, DatumČas, Ano/Ne),
+  nikoli implementační. Lomítko "/" značí odvozenou hodnotu.
+  Plný kosočtverec = kompozice, prázdný = sdílená agregace, trojúhelník = dědičnost.
+  Každý použitý typ vazby je obhájen v kap. 4 doprovodného dokumentu.
+  Tečkovaná vazba Zájemce — Zákazník označuje otevřenou otázku Q2, ne asociaci.
+  Model vědomě nenese: upozornění (Q5), role a oprávnění, úplnou historii změn (F29),
+  evidenci platby, inzerci a veřejnou nabídku — důvody jsou v kap. 5 dokumentu.
+  Vazby a atributy ze změny zadání CR-01 platí za předpokladu, že ji zákazník přijme.
+endlegend
+@enduml
