@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | 0.1 | 8. 10. 2026 | Jan Svoboda | První verze plánu a backlogu na celý semestr, odvozená z plánu cvičení NNPSW. Připraveno s pomocí AI, termíny ověřeny proti harmonogramu předmětu. |
 | 0.2 | 7. 12. 2026 | Jan Svoboda | Doplněna tabulka verzí — nález N11 z [kontroly před M1](kontrola-pred-m1.md) ([#58](https://github.com/Svoby25/is_autobazar/issues/58)). Obsah plánu se touto verzí nemění; skutečný postup proti plánu je v [plánu dokončení do M3](plan-do-m3.md). |
+| 0.3 | 7. 12. 2026 | Jan Svoboda | Zapsán posun termínu podle pokynu vyučujícího z 7. 12.: finální sestava se odevzdává už na cvičení 12 (10. 12.) hned po prezentaci M2, ne v týdnu 13. Doplněna kapitola *Povinný obsah finální sestavy* s odkazem na [rozcestník odevzdání](../ODEVZDANI.md) (#79). Řádky backlogu se nepřepisují — posun je popsaný pod tabulkou. |
 
 Vychází z plánu cvičení NNPSW. Termíny počítají s cvičením každý čtvrtek, týden 3 = 8. 10. 2026. Plán se může posunout asi o týden.
 
@@ -43,6 +44,24 @@ Vychází z plánu cvičení NNPSW. Termíny počítají s cvičením každý č
 | 12 | 10. 12. | Osnova závěrečné prezentace | Prezentace, M3 | Dokumentarista |
 | 13 | 17. 12. | Finální dokumentace | Prezentace, M3 | Dokumentarista |
 | 13 | 17. 12. | Závěrečná prezentace a příprava na obhajobu | Prezentace, M3 | Všichni |
+
+**Posun oproti plánu.** Podle pokynu vyučujícího ze 7. 12. 2026 proběhne na cvičení 12 (**10. 12.**) prezentace M2 a **hned po ní se odevzdává kompletní finální sestava**; obhajoba M3 navazuje týž den. Úkoly týdne 13 se tím posouvají na 10. 12. Řádky v tabulce zůstávají s původními termíny jako záznam toho, s čím tým počítal.
+
+## Povinný obsah finální sestavy
+
+Co musí odevzdání obsahovat, je daný plánem cvičení. Kde je co v tomhle repozitáři, ukazuje [rozcestník odevzdání](../ODEVZDANI.md) — jedna tabulka, řádek na každý povinný podklad:
+
+| Podklad | Stav |
+| --- | --- |
+| Výchozí zadání a rozhodnutí | odevzdáno |
+| Požadavky, akceptační kritéria a slovník | odevzdáno |
+| Use Case diagram a specifikace UC | odevzdáno |
+| Průchody a chování (activity, sekvence, stavy) | odevzdáno |
+| Analytický model tříd s popisy tříd | odevzdáno |
+| Upravitelný zdroj a čitelný export diagramů | odevzdáno |
+| Doklad návazností a změna zadání | odevzdáno |
+| Řízení práce (backlog, kanban, role, rizika, verzování) | odevzdáno |
+| Příloha cv12 — ruční odhad UCP | odevzdáno |
 
 ## Opakované úkoly (týdně)
 

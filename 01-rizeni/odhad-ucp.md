@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.3 | 7. 12. 2026 | Jan Svoboda | Doplněna kap. 7.5 — ilustrativní převod odhadu na cenu (#79). Povinný obsah finální sestavy žádá u přílohy cv12 osobohodiny i Kč. Sazbu zákazník neuvedl, přepočet proto stojí na **předpokladu týmu 1 500 Kč/h** s rozpětím 1 200–1 800 Kč a je výslovně označený jako ilustrace, ne nabídka. Otázka U1 zůstává otevřená a doplněn do ní odkaz na novou kapitolu. Vzniklo s pomocí AI, ověřeno přepočtem všech součinů v tabulce proti hodinám z kap. 7.3 a 9.1. |
 | 0.2 | 7. 12. 2026 | Jan Svoboda | Rozhodnuta otázka U3: **hlavní variantou ECF je dodavatel** (0,905), ne náš tým. Přepočítány kapitoly 6 až 9 — UCP klesá z 400,7 na **273,7** a odhad z 1 002 na **684 člověkodnů**. Volba 20 h/UCP tím přestává být sporná: pravidlo Schneidera a Winterse dává na dodavatelských hodnotách stejné pásmo jako Karner. Varianta s naším týmem zůstává jako kontrola v kap. 6.2 a v citlivosti. Dílčí odhad CR-01 klesá z 65 na 45 člověkodnů, rozchod s analýzou dopadu se zmenšil z 2,3–3,8násobku na 1,6–2,6násobek, ale nezmizel. Přibyla otevřená otázka U5 (sedm z osmi hodnot ECF jsou nedoložené předpoklady o dodavateli). Rozhodnutí je volba týmu, ne údaj ze zadání. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze odhadu podle metody Use Case Points. Vstupy převzaty z [aktérů](../04-pripady-uziti/akteri.md), [seznamu případů užití](../04-pripady-uziti/pripady-uziti.md), pěti specifikací klíčových UC a nefunkčních požadavků N1–N9 v [katalogu](../03-pozadavky/katalog-pozadavku.md). Připraveno s pomocí AI; **ověřeno tak, že každé číslo v tabulkách níže má uvedený zdroj** — u UC se skutečnou specifikací je to počet kroků hlavního scénáře, který si lze přepočítat v odkazovaném dokumentu, u ostatních UC je zařazení označeno jako **odhad**. Hodnoty faktorů prostředí (ECF) se doložit nedají a jsou vedeny jako odhad týmu. Dokument zatím nekontroloval další člen týmu. |
 
@@ -251,6 +252,23 @@ Při hodnotách dodavatele z kapitoly 6.1 je pod 3 jediný faktor — **E6 (1)**
 
 Zadání v kapitole 8 slibuje náhledovou verzi do 6 měsíců a kompletní systém do 12 měsíců. Při 250 pracovních dnech v roce odpovídá **684 člověkodnů zhruba tříčlennému týmu pracujícímu rok**, případně čtyřčlennému s rezervou. To je pro systém tohoto rozsahu věrohodné a s harmonogramem zadání to sedí.
 
+### 7.5 Ilustrativní převod na cenu
+
+**Sazbu zákazník neuvedl** — ani rozpočet, ani hodinovou sazbu (otázka **U1**, kap. 10). Čísla níže proto nejsou cena ani nabídka. Je to ukázka, co by z odhadu vyšlo při sazbě, kterou si tým **zvolil jako předpoklad**, aby bylo vidět řádovou velikost.
+
+**Předpoklad týmu:** 1 500 Kč za člověkohodinu bez DPH, rozpětí 1 200 až 1 800 Kč. Rozpětí je tu schválně — ukazuje, že volba sazby mění výsledek o miliony, a dokud ji zákazník neurčí, je každé jednotlivé číslo falešně přesné.
+
+| Varianta | Hodiny | 1 200 Kč/h | **1 500 Kč/h** | 1 800 Kč/h |
+| --- | --- | --- | --- | --- |
+| **Hlavní — dodavatel, 20 h/UCP** | 5 473 | 6 568 tis. Kč | **8 210 tis. Kč** | 9 851 tis. Kč |
+| Rezerva, 28 h/UCP | 7 663 | 9 196 tis. Kč | 11 495 tis. Kč | 13 793 tis. Kč |
+| Kontrolní varianta — náš tým (kap. 6.2) | 8 013 | 9 616 tis. Kč | 12 020 tis. Kč | 14 423 tis. Kč |
+| Samotná změna CR-01 (kap. 9.1) | 357 | 428 tis. Kč | 536 tis. Kč | 643 tis. Kč |
+
+Při hlavní variantě a 1 500 Kč/h vychází **zhruba 30 000 Kč na jeden Use Case Point**. To je jen jiné vyjádření téhož čísla, ale dá se s ním rychle počítat: každý nově přidaný střední případ užití (10 bodů UUCW) stojí po přepočtu přes TCF a ECF kolem **270 tis. Kč**.
+
+**Co z toho plyne pro zadání:** rozsah priority S (F19, F20, F28) je podle otázky U4 asi 8 % odhadu, tedy při této sazbě kolem **650 tis. Kč**. Je to první místo, kde by se při napjatém rozpočtu škrtalo — a zároveň otázka, kterou zákazník ještě nezodpověděl.
+
 ## 8. Co by s odhadem udělalo, kdyby se vstupy ukázaly jinak
 
 Řazeno podle velikosti dopadu. Všechna porovnání jsou proti hlavní variantě **273,7 UCP / 684 člověkodnů**.
@@ -328,7 +346,7 @@ Pátý důvod z verze 0.1 — že se ECF aplikuje na změnu celý včetně nepř
 
 | ID | Otázka | Stav | Dopad |
 | --- | --- | --- | --- |
-| U1 | Jakou sazbu za člověkohodinu má tým použít, aby z odhadu vznikla cena? Zákazník neuvedl ani rozpočet, ani sazbu. | otevřeno | Celá kap. 7, převod na cenu |
+| U1 | Jakou sazbu za člověkohodinu má tým použít, aby z odhadu vznikla cena? Zákazník neuvedl ani rozpočet, ani sazbu. Kap. 7.5 počítá s **předpokladem týmu 1 500 Kč/h** a rozpětím 1 200–1 800 Kč, aby byla vidět řádová velikost; dokud zákazník sazbu neurčí, zůstává otázka otevřená. | otevřeno | Kap. 7.5, celý převod na cenu |
 | U2 | Počítat do transakcí jen hlavní scénář, nebo i alternativní a chybové scénáře? Tým zvolil první variantu; metoda jednoznačná není. | otevřeno | Kap. 4, UC05 a UC12 |
 | U3 | ~~Má se ECF počítat podle našeho týmu, nebo podle hypotetického dodavatele?~~ | **rozhodnuto 7. 12. 2026** — hlavní variantou je **dodavatel** (ECF 0,905). Varianta s naším týmem zůstává jako kontrola v kap. 6.2 a 8. Je to rozhodnutí týmu, ne údaj ze zadání. | Kap. 6, 7, 8, 9 |
 | U4 | Platí odhad i pro požadavky priority S (F19, F20, F28)? Dokument je započítává, protože jsou v seznamu UC. Kdyby se podle kap. 8 zadání vypustily kvůli rozpočtu, ubude UC16, UC17 a UC26 = 25 bodů → UCP **251,4**, tedy −8 %. | otevřeno | Kap. 4, rozsah první verze |

@@ -4,6 +4,8 @@ Semestrální projekt pro předmět **NNPSW – Projektování softwarových sys
 
 Tým postupně převádí neúplné zákaznické zadání do ověřené analýzy informačního systému pro autobazar. UML diagramy používáme tam, kde pomáhají zadání zpřesnit, vysvětlit nebo ověřit.
 
+> **Hledáte odevzdanou analýzu?** Vstupním bodem je [ODEVZDANI.md](ODEVZDANI.md) — povinný obsah finální sestavy, podklady k milníkům a příklad průchodu analýzou. Tenhle soubor popisuje pravidla a workflow týmu.
+
 ## O zadání
 
 Majitel autobazaru potřebuje systém, aby věděl, **které auto může prodat a co bylo komu slíbeno**. Dnes má evidenci rozdělenou mezi tabulku, papírové složky a paměť prodejců. Systém má pokrýt evidenci vozidel (vlastních, komisních i na protiúčet), zájemce a rezervace, zkušební jízdy, skutečné náklady a slevy, inzerci a veřejnou nabídku, přípravu dokladů k prodeji a historii po prodeji.
