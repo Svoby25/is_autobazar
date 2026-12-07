@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.3 | 7. 12. 2026 | Jan Svoboda | U nálezu N7 doplněno, že karta #60 byla zrušena a nález zůstává zapsaný v kontrole před M1 (#79). Obsah podkladu se jinak nemění. |
 | 0.2 | 7. 12. 2026 | Jan Svoboda | Nesrovnalost v kap. 6, kterou tahle prezentace našla, je mezitím opravená v [katalogu](../03-pozadavky/katalog-pozadavku.md) v0.9 — odstavec to teď říká. Zbytek prezentace se nemění. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze podkladu pro obhajobu milníku M2 dne 10. 12. 2026 ([#29](https://github.com/Svoby25/is_autobazar/issues/29)). Připraveno s pomocí AI. Ověřeno tak, že každé číslo a každé ID v textu bylo dohledáno v souboru, ze kterého pochází: počty požadavků v kap. 7 [katalogu](../03-pozadavky/katalog-pozadavku.md), počty případů užití a tříd v kap. 3 a 4 [matice trasovatelnosti](../06-zmeny/matice-trasovatelnosti.md), rozsah zásahu v kap. 3 [analýzy dopadu](../06-zmeny/analyza-dopadu-cr-01.md) a stav oprav v kap. 7 [kontroly před M1](../01-rizeni/kontrola-pred-m1.md). Dvě místa, kde si zdroje odporují, jsou pojmenovaná v kap. 6, nikoli srovnaná potichu. Prezentace žádný artefakt nemění a není zdrojem pravdy. |
 
@@ -175,7 +176,7 @@ Nic z toho není skryté — všechno je zapsané v artefaktech. Jmenovitě:
 | **F24** — rozpor ve způsobech platby (OT3 proti O26). | *částečně* | katalog, kap. 2.6 a 7 |
 | **L5** — délka záruční lhůty: zákazník 2 měsíce, zákon 24, u použitého zboží lze zkrátit na 12. | *částečně* | katalog, kap. 4 a 5.9 |
 | **Nález [#73](https://github.com/Svoby25/is_autobazar/issues/73)** — třída Domluva věcně pokrývá zkušební jízdu a prohlídku, ale ve sloupci *Zdroj* má jen F10. Chybí zápis zdrojů **F14 a F17**. Je to chybějící zápis, ne chyba návrhu; oprava je na jednom řádku. | otevřeno | [matice](../06-zmeny/matice-trasovatelnosti.md), kap. 5.3 |
-| **Nález N7 ([#60](https://github.com/Svoby25/is_autobazar/issues/60))** — čtyři dokumenty (slovník, vymezení rozsahu, aktéři, přehled UC) byly sloučeny ve třech pull requestech bez schválení druhým členem týmu. Blokuje bod 6 definice „hotovo“. **Nelze opravit textem, potřebuje druhého člověka.** Je to jediný neuzavřený nález z kontroly před M1. | neuzavřeno | [kontrola před M1](../01-rizeni/kontrola-pred-m1.md), kap. 7 |
+| **Nález N7** (karta #60, zrušena 7. 12. 2026, nález zůstává v [kontrole před M1](../01-rizeni/kontrola-pred-m1.md) kap. 7) — čtyři dokumenty (slovník, vymezení rozsahu, aktéři, přehled UC) byly sloučeny ve třech pull requestech bez schválení druhým členem týmu. Blokuje bod 6 definice „hotovo“. **Nelze opravit textem, potřebuje druhého člověka.** Je to jediný neuzavřený nález z kontroly před M1. | neuzavřeno | [kontrola před M1](../01-rizeni/kontrola-pred-m1.md), kap. 7 |
 
 Zbylé nálezy z kontroly před M1 (N1–N6, N8–N12) jsou opravené ve čtyřech issue a dohledatelné v tabulkách verzí dotčených dokumentů.
 

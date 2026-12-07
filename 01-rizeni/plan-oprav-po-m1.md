@@ -22,7 +22,7 @@ Je to zapsáno tak, jak to je, včetně nepříjemné části: nedá se odlišit
 | [#56](https://github.com/Svoby25/is_autobazar/issues/56) | Zastaralá tvrzení o zodpovězených otázkách | `pripady-uziti.md`, `katalog-pozadavku.md`, `registr-rizik.md` | Analytik | **26. 11.** (týden 10) |
 | [#59](https://github.com/Svoby25/is_autobazar/issues/59) | Pojmy *klient* a *obchodní zástupce* mimo slovník | `slovnik-pojmu.md`, `zadani-v1.0.md` | Dokumentarista | 3. 12. (týden 11) |
 | [#58](https://github.com/Svoby25/is_autobazar/issues/58) | Chybějící a rozbité tabulky verzí | `vyber-klicovych-uc.md`, `plan-semestru.md`, `katalog-pozadavku.md` | Dokumentarista | 3. 12. (týden 11) |
-| [#60](https://github.com/Svoby25/is_autobazar/issues/60) | Tři artefakty neprošly kontrolou dalšího člena | `slovnik-pojmu.md`, `vymezeni-rozsahu.md`, `akteri.md`, `pripady-uziti.md` | kdokoli kromě autora | 3. 12. (týden 11) |
+| #60 | Tři artefakty neprošly kontrolou dalšího člena | `slovnik-pojmu.md`, `vymezeni-rozsahu.md`, `akteri.md`, `pripady-uziti.md` | kdokoli kromě autora | 3. 12. (týden 11) |
 
 **#57 a #56 mají přednost.** Obojí je nepravdivé tvrzení v dokumentu, na který se u M2 bude ukazovat, a obojí je práce na patnáct minut. Kdyby se mělo něco odložit, tak ne tyhle dvě.
 
