@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Přegenerovány kapitoly 3 a 4 po opravě [#73](https://github.com/Svoby25/is_autobazar/issues/73) v [doménovém modelu](../05-modely/domenovy-model.md): F14 a F17 mají nově doloženou vazbu na třídu Domluva, takže požadavků bez třídy je 22 místo 24 a v kapitole 5.3 nezůstala žádná mezera. Kapitoly 5.3, 6 a souhrn upraveny podle nového stavu; metoda ani zdroje se nemění. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze ([#28](https://github.com/Svoby25/is_autobazar/issues/28)). Trasuje všech 53 požadavků přes akceptační kritéria, případy užití, specifikace a diagramy do tříd doménového modelu, a zpětně zpět. Vazby **nejsou psané ručně** — kapitoly 3 a 4 jsou vygenerované z tabulek v [katalogu požadavků](../03-pozadavky/katalog-pozadavku.md) v0.8, [přehledu případů užití](../04-pripady-uziti/pripady-uziti.md) v0.5 a [doménovém modelu](../05-modely/domenovy-model.md), takže se nemohou rozejít s tím, co v těch dokumentech skutečně stojí. Ručně je dopsaný jen výklad v kapitolách 2, 5 a 6. Připraveno s pomocí AI; kontrola dalším členem týmu čeká. |
 
 ## 1. K čemu matice je
@@ -48,10 +49,10 @@ Všech 53 požadavků, seřazeno podle ID. Vygenerováno.
 | **F11** | M | potvrzeno | F11/1–3 | UC10 | [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md) | [seq UC10](../diagrams/seq-uc10-podrzet-vozidlo.svg), [act rezervace](../diagrams/activity-rezervace.svg) | Rezervace |
 | **F12** | M | potvrzeno | F12/1–4 | UC10 | [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md) | [seq UC10](../diagrams/seq-uc10-podrzet-vozidlo.svg), [act rezervace](../diagrams/activity-rezervace.svg) | Pořadí zájemců, Rezervace, Zájemce |
 | **F13** | M | potvrzeno | F13/1–3 | UC12, UC25 | [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) | [seq UC12](../diagrams/seq-uc12-vyridit-vyprsele-podrzeni.svg), [act rezervace](../diagrams/activity-rezervace.svg), [stavy rezervace](../diagrams/stavy-rezervace.svg) | Pořadí zájemců |
-| **F14** | M | potvrzeno | F14/1–4 | UC11, UC20 | — | — | — |
+| **F14** | M | potvrzeno | F14/1–4 | UC11, UC20 | — | — | Domluva |
 | **F15** | M | potvrzeno | F15/1–2 | UC14 | — | — | Vozidlo |
 | **F16** | M | **částečně** | F16/1–4 | UC05, UC14 | [UC05](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md) | [stavy vozidla](../diagrams/stavy-vozidla.svg) | — |
-| **F17** | M | potvrzeno | F17/1–3 | UC13, UC15 | — | — | — |
+| **F17** | M | potvrzeno | F17/1–3 | UC13, UC15 | — | — | Domluva |
 | **F18** | M | potvrzeno | F18/1–2 | UC14 | — | — | — |
 | **F19** | S | potvrzeno | — | UC16 | — | — | — |
 | **F20** | S | potvrzeno | — | UC17 | — | — | — |
@@ -87,7 +88,7 @@ Všech 53 požadavků, seřazeno podle ID. Vygenerováno.
 | **L6** | M | potvrzeno | L6/1 | UC23 | [UC19/23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) | [act prodej](../diagrams/activity-prodej.svg) | Předávací protokol, Vozidlo |
 | **L7** | M | potvrzeno | L7/1–2 | UC25 | — | — | — |
 | **L8** | M | potvrzeno | L8/1–2 | UC20 | — | — | Zákazník |
-| **L9** | M | ****otevřeno**** | — | UC10, UC30 | [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md), [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) | [seq UC10](../diagrams/seq-uc10-podrzet-vozidlo.svg), [seq UC12](../diagrams/seq-uc12-vyridit-vyprsele-podrzeni.svg), [act rezervace](../diagrams/activity-rezervace.svg) | — |
+| **L9** | M | **otevřeno** | — | UC10, UC30 | [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md), [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) | [seq UC10](../diagrams/seq-uc10-podrzet-vozidlo.svg), [seq UC12](../diagrams/seq-uc12-vyridit-vyprsele-podrzeni.svg), [act rezervace](../diagrams/activity-rezervace.svg) | — |
 
 ## 4. Zpětná trasa
 
@@ -182,7 +183,7 @@ Kapitola 5.9 [katalogu](../03-pozadavky/katalog-pozadavku.md) u každého uvád�
 | L5 (záruka) | Rozpor mezi tím, co zákazník řekl (2 měsíce), a zákonem (24 měsíců, u použitého zboží lze zkrátit na 12). Kritérium by muselo jednu lhůtu zvolit. Otevřená otázka **OT5**. |
 | L9 (propadnutí zálohy) | Stav **otevřeno**. Zákazník propadnutí po 30 dnech potvrdil (CR-01/3), ale neřekl, co ho právně opírá. Otevřená otázka **OT24**. |
 
-### 5.3 Požadavky bez třídy v modelu — 24, z toho 2 mezery
+### 5.3 Požadavky bez třídy v modelu — 22, všechny zdůvodněné
 
 Většinu vysvětluje kapitola 3 doménového modelu, která vyjmenovává, co model **záměrně** nezachycuje:
 
@@ -197,14 +198,7 @@ Většinu vysvětluje kapitola 3 doménového modelu, která vyjmenovává, co m
 | L5 (záruka) | Stav *částečně*, lhůta není rozhodnutá. Model podle nerozhodnutého požadavku atribut nezavádí. |
 | L9 | Stav *otevřeno*. Podle L9 se zatím nenavrhuje. |
 
-**Zbývají dvě mezery:**
-
-| Požadavek | Co je špatně |
-| --- | --- |
-| **F14** (zkušební jízda) | Třída **Domluva** podle kapitoly 2 modelu zaznamenává „prohlídku, zkušební jízdu, podržení, zálohu, podpis“, ale ve sloupci *Zdroj* má uvedeno jen F10. Zkušební jízda a identifikace z dokladu (UC11, UC20) tedy v modelu **doloženou vazbu nemají**, přestože je třída věcně pokrývá. |
-| **F17** (dotaz a termín prohlídky) | Totéž. Prohlídka patří k Domluvě, ve sloupci *Zdroj* uvedená není. |
-
-Není to chyba v návrhu modelu, je to **chybějící zápis zdroje**. Oprava je na jednom řádku v kap. 2 doménového modelu: doplnit F14 a F17 ke zdrojům třídy Domluva. Vedeme to jako [#73](https://github.com/Svoby25/is_autobazar/issues/73), aby se oprava nevlekla s touto maticí — matice má zůstat generovaná, ne opravovaná ručně.
+**Žádná mezera nezbývá.** Do verze 0.1 téhle matice jich tu byly dvě: **F14** (zkušební jízda) a **F17** (dotaz a termín prohlídky) neměly doloženou vazbu na žádnou třídu, přestože je třída **Domluva** věcně pokrývá — ve sloupci *Zdroj* měla uvedené jen F10. Nebyla to chyba v návrhu modelu, jen chybějící zápis zdroje. Opraveno v [doménovém modelu](../05-modely/domenovy-model.md) v0.5 jako [#73](https://github.com/Svoby25/is_autobazar/issues/73); tabulka v kapitole 3 je po opravě přegenerovaná a počet požadavků bez třídy klesl z 24 na 22.
 
 ### 5.4 Požadavky bez diagramu — 32, zdůvodněné rozsahem
 
@@ -218,7 +212,7 @@ Diagramy pokrývají jen scénáře vybrané pro podrobnou analýzu: pět klíč
 
 2. **Žádný případ užití a žádná třída nevznikly bez požadavku.** Zpětná trasa (kapitola 4) je úplná: 30 UC a 20 tříd, všechny doložené. To je přímý doklad pravidla z [README](../README.md), že výstup AI není potvrzený požadavek zákazníka.
 
-3. **Jediný skutečný nález jsou dvě chybějící vazby u třídy Domluva** (F14, F17). Je to zápis, ne návrh.
+3. **Jediný nález matice byly dvě chybějící vazby u třídy Domluva** (F14, F17) — zápis, ne návrh. Opraveno jako [#73](https://github.com/Svoby25/is_autobazar/issues/73), matice je po opravě bez mezer. Že se takový nález vůbec našel, je ukázka, k čemu matice je: v modelu samotném ani v katalogu nebylo nic vidět.
 
 4. **Jediný požadavek ve stavu *otevřeno* je L9** a jediný s nerozhodnutým rozporem je L5. Obojí visí na otázkách, které má zodpovědět zákazník — **OT24** a **OT5**. Matice ukazuje, kam až ta nejistota sahá: L9 se dotýká UC10 a UC30 a jejich diagramů, L5 se dotýká UC23 a UC25.
 
