@@ -2,7 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
-| 0.1 | 26. 11. 2026 | Jan Svoboda | První verze change requestu podle šablony [change-request.yml](../.github/ISSUE_TEMPLATE/change-request.yml). Obsah je rozborem dopisu zákazníka ze dne 26. 11. 2026; citace jsou označené. Připraveno s pomocí AI, každý odvozený požadavek ověřen proti konkrétní větě dopisu, proti [katalogu požadavků](../03-pozadavky/katalog-pozadavku.md) v0.4 a proti odpovědím O6, O7 a OT12. Co v dopise není, je vedeno jako otevřená otázka v kapitole 5. Podle [plánu semestru](../01-rizeni/plan-semestru.md) patří change request analytikovi, který ho zkontroluje. |
+| 0.1 | 26. 11. 2026 | Jan Svoboda | První verze change requestu podle šablony [change-request.yml](../.github/ISSUE_TEMPLATE/change-request.yml). Obsah je rozborem dopisu zákazníka ze dne 26. 11. 2026; citace jsou označené. Připraveno s pomocí AI, každý odvozený požadavek ověřen proti konkrétní větě dopisu, proti [katalogu požadavků](../03-pozadavky/katalog-pozadavku.md) v0.5 a proti odpovědím O6, O7 a OT12. Co v dopise není, je vedeno jako otevřená otázka v kapitole 5. Podle [plánu semestru](../01-rizeni/plan-semestru.md) patří change request analytikovi, který ho zkontroluje. |
 
 Dopad změny na dosavadní řešení, cenu a termín je v samostatném dokumentu [analyza-dopadu-cr-01.md](analyza-dopadu-cr-01.md). O zapracování změny zákazník zatím **nerozhodl** — žádá nejprve vyhodnocení.
 
@@ -124,7 +124,7 @@ OT22 je z hlediska analýzy nejcennější. Dopis sám o sobě není odpovědí 
 - **Odpověď zákazníkovi:** [odpoved-zakaznikovi-cr-01.md](odpoved-zakaznikovi-cr-01.md) — dopis s vyhodnocením a osmi otázkami.
 - **Odpovědi zákazníka:** [odpovedi-zakaznika-k-cr-01.md](odpovedi-zakaznika-k-cr-01.md) — co na těch osm otázek odpověděl 26. 11. 2026. Odpověď CR-01/8 zároveň uzavřela OT12.
 - **Zadání:** [zadani-v1.0.md](../02-zadani/zadani-v1.0.md) v1.1, kapitoly 3, 4.3 a 9.
-- **Katalog požadavků:** [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) v0.5, kapitoly 2.3, 5.3 a 6.
+- **Katalog požadavků:** [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) v0.6, kapitoly 2.3, 5.3 a 6.
 - **Slovník pojmů:** [slovnik-pojmu.md](../03-pozadavky/slovnik-pojmu.md) v0.3, kapitoly 4 a 11.
 - **Případy užití:** [pripady-uziti.md](../04-pripady-uziti/pripady-uziti.md) v0.3, [uc12-vyridit-vyprsele-podrzeni.md](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md), [uc10-podrzet-vozidlo.md](../04-pripady-uziti/uc10-podrzet-vozidlo.md) v0.2, [uc05-zmenit-stav-vozidla.md](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md) v0.2.
 - **Model:** [domenovy-model.md](../05-modely/domenovy-model.md) v0.4 a [`diagrams/trid-domenovy.puml`](../diagrams/trid-domenovy.puml).

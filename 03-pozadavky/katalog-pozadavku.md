@@ -2,13 +2,14 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
-| 0.2 | 22. 10. 2026 | Jan Svoboda | Doplněna kapitola 5 s akceptačními kritérii ke všem M požadavkům (#5). U šesti požadavků kritérium nejde napsat, dokud zákazník neodpoví — shrnuto v kap. 5.9. Připraveno s pomocí AI, odvozeno z požadavků a odpovědí zákazníka. Podle plánu úkol patří testerovi, který kritéria zkontroluje. |
 | 0.1 | 15. 10. 2026 | Jan Svoboda | První verze převzatá ze zadání v1.0. Doplněny zdroje a stav validace u každého požadavku. Připraveno s pomocí AI, zdroje ověřeny ručně proti [otázkám a odpovědím](../02-zadani/otazky-a-odpovedi.md). |
-| 0.2 | 22. 10. 2026 | Martin Špaňúr | Vyřešeny nezodpovězené otázky díky komunikaci se zákazníkem. Požadavky podle toho upraveny. |
-| 0.3 | 29. 10. 2026 | Martin Špaňúr | Dodáno navíc odpovědi na otázky přímo do souboru. |
-| 0.4 | 12. 11. 2026 | Jan Svoboda | Doplněna a opravena akceptační kritéria podle scénářů klíčových UC (#14). Kapitola 5.9 zkrácena na jediný požadavek — u F18, F24, N5, L1 a L4 šlo kritérium napsat po odpovědích zákazníka na OT3, OT4 a OT9. Zapsán nový rozpor OT14 u archivační lhůty L3. Připraveno s pomocí AI, každé kritérium odvozeno z konkrétního scénáře a ověřeno proti odpovědi zákazníka. |
-| 0.5 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): nové požadavky F30–F34 v kap. 2.3, sedmnáct nových akceptačních kritérií v kap. 5.3, zúžení F13 a osm nových otevřených otázek OT15–OT22 v kap. 6. U OT12 doplněno, co z CR-01 plyne a co dál zůstává otevřené. **Zákazník o zapracování změny zatím nerozhodl** (viz [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md)). Připraveno s pomocí AI, každý požadavek i kritérium odvozeno z konkrétní věty dopisu zákazníka. |
-| 0.6 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). Zodpovězeno OT15–OT22; **OT12 je tím uzavřena** — podržení je rezervace bez zaplacené zálohy. Přibyl požadavek F35 (lhůta 30 dní, týdenní připomínka, propadnutí) a legislativní L9 (právní opora propadnutí, stav *otevřeno*). Upřesněny F13, F33 a F34, doplněno šest akceptačních kritérií a zapsány nové otázky OT23–OT26. Připraveno s pomocí AI, každá změna odvozena z konkrétní odpovědi zákazníka. |
+| 0.2 | 22. 10. 2026 | Jan Svoboda | Doplněna kapitola 5 s akceptačními kritérii ke všem M požadavkům (#5). U šesti požadavků kritérium nejde napsat, dokud zákazník neodpoví — shrnuto v kap. 5.9. Připraveno s pomocí AI, odvozeno z požadavků a odpovědí zákazníka. Podle plánu úkol patří testerovi, který kritéria zkontroluje. |
+| 0.3 | 22. 10. 2026 | Martin Špaňúr | Vyřešeny nezodpovězené otázky díky komunikaci se zákazníkem. Požadavky podle toho upraveny. |
+| 0.4 | 29. 10. 2026 | Martin Špaňúr | Dodáno navíc odpovědi na otázky přímo do souboru. |
+| 0.5 | 12. 11. 2026 | Jan Svoboda | Doplněna a opravena akceptační kritéria podle scénářů klíčových UC (#14). Kapitola 5.9 zkrácena na jediný požadavek — u F18, F24, N5, L1 a L4 šlo kritérium napsat po odpovědích zákazníka na OT3, OT4 a OT9. Zapsán nový rozpor OT14 u archivační lhůty L3. Připraveno s pomocí AI, každé kritérium odvozeno z konkrétního scénáře a ověřeno proti odpovědi zákazníka. |
+| 0.6 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): nové požadavky F30–F34 v kap. 2.3, sedmnáct nových akceptačních kritérií v kap. 5.3, zúžení F13 a osm nových otevřených otázek OT15–OT22 v kap. 6. U OT12 doplněno, co z CR-01 plyne a co dál zůstává otevřené. **Zákazník o zapracování změny zatím nerozhodl** (viz [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md)). Připraveno s pomocí AI, každý požadavek i kritérium odvozeno z konkrétní věty dopisu zákazníka. |
+| 0.7 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). Zodpovězeno OT15–OT22; **OT12 je tím uzavřena** — podržení je rezervace bez zaplacené zálohy. Přibyl požadavek F35 (lhůta 30 dní, týdenní připomínka, propadnutí) a legislativní L9 (právní opora propadnutí, stav *otevřeno*). Upřesněny F13, F33 a F34, doplněno šest akceptačních kritérií a zapsány nové otázky OT23–OT26. Připraveno s pomocí AI, každá změna odvozena z konkrétní odpovědi zákazníka. |
+| 0.8 | 7. 12. 2026 | Jan Svoboda | Opraveny nálezy z [kontroly před M1](../01-rizeni/kontrola-pred-m1.md): přepočítána a znovu zavedena souhrnná tabulka v kap. 7 ([#57](https://github.com/Svoby25/is_autobazar/issues/57)), srovnána tabulka verzí — čísla 0.2 byla dvě ([#58](https://github.com/Svoby25/is_autobazar/issues/58)) — a srovnána zastaralá tvrzení o otevřených otázkách u OT2 a u kap. 2.2 ([#56](https://github.com/Svoby25/is_autobazar/issues/56)). Požadavky ani kritéria se nemění. |
 
 ## 1. Účel a pravidla
 
@@ -42,7 +43,7 @@ Akceptační kritéria k M požadavkům jsou v kapitole 5. Pojmy jsou ve [slovn�
 | F4 | K vozidlu se evidují náklady (opravy, převoz, příprava) a systém počítá skutečnou pořizovací cenu a marži. | M | PZ, O2 | potvrzeno | Způsob výpočtu marže u komisního prodeje zatím nepopsán. |
 | F5 | Vozidla lze vyhledávat a filtrovat podle stavu, typu prodeje, značky, ceny a doby na ploše. | M | PZ, Tým | potvrzeno | |
 
-**Stavy vozidla** (Evidováno → V přípravě → Připraveno k prodeji → Rezervováno → Prodáno → Předáno, mimo to Staženo z prodeje) jsou podle kap. 4.1 zadání v1.0. Rozlišení „na ploše / nelze ukázat / lze ukázat“ vychází z PZ. Stav *Staženo z prodeje* a přesné přechody mezi stavy navrhl tým a jsou **předpoklad** (OT11). Upřesní je activity diagramy v týdnu 6.
+**Stavy vozidla** (Evidováno → V přípravě → Připraveno k prodeji → Rezervováno → Prodáno → Předáno, mimo to Staženo z prodeje) jsou podle kap. 4.1 zadání v1.0. Rozlišení „na ploše / nelze ukázat / lze ukázat“ vychází z PZ. Stav *Staženo z prodeje* a přesné přechody mezi stavy navrhl tým. Zákazník je v odpovědi na OT11 přijal („stačí, jak to je, viz F16“), takže už nejde o nepotvrzený předpoklad. Přechody popisuje specifikace [UC05](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md) a [activity diagram rezervace](../diagrams/activity-rezervace.svg).
 
 ### 2.2 Typy prodeje
 
@@ -59,7 +60,7 @@ Akceptační kritéria k M požadavkům jsou v kapitole 5. Pojmy jsou ve [slovn�
 | --- | --- | --- | --- | --- | --- |
 | F10 | U vozidla se evidují zájemci a domluvy: prohlídka, zkušební jízda, podržení, záloha, podpis dokumentu. U každé domluvy je vidět, kdo ji sjednal a kdy. | M | PZ, O6 | potvrzeno | |
 | F11 | Podržení má individuálně sjednanou dobu platnosti. | M | O6 | potvrzeno | |
-| F12 | Vozidlo může mít více zájemců v pořadí. Platnou rezervaci má vždy jen jeden, takže dva obchodníci nemohou slíbit stejné auto. | M | PZ, O7 | potvrzeno | Vztah mezi podržením, zálohou a rezervací řeší přiřazený obchodní zástupce. |
+| F12 | Vozidlo může mít více zájemců v pořadí. Platnou rezervaci má vždy jen jeden, takže dva obchodníci nemohou slíbit stejné vozidlo. | M | PZ, O7 | potvrzeno | Vztah mezi podržením, zálohou a rezervací řeší přiřazený obchodník (zákazník mu říká obchodní zástupce, viz slovník). |
 | F13 | Po vypršení **podržení**, tedy rezervace bez zaplacené zálohy, systém upozorní obchodníka a nabídne vozidlo dalšímu zájemci v pořadí. | M | O7, CR-01, CR-01/8 | potvrzeno | Přiřazený obchodník další upozornění řeší. Zúženo změnou CR-01. Podle odpovědi CR-01/8 je *podržení* rezervace sjednaná „jen na slovo“, tedy bez zálohy; pro rezervaci se zaplacenou nevypořádanou zálohou platí F30–F33 a F35. |
 | F14 | Zkušební jízda eviduje datum, čas, vozidlo a údaje z osobního dokladu zákazníka: jméno, příjmení, číslo dokladu. Také nutno evidovat kontakt na zákazníka. Jízdy jsou vidět v kalendáři. | M | O8, O14 | potvrzeno | |
 | F30 | Vyprší-li sjednaná doba rezervace, u které je zaevidována zaplacená a dosud nevypořádaná záloha, systém rezervaci neukončí, vozidlo neuvolní a nenabídne ho dalšímu zájemci jako dostupné. Rezervace přejde do stavu *k dořešení*, vozidlo zůstává ve stavu *Rezervováno*. Zájemci v pořadí čekají beze změny a systém je o stavu k dořešení neinformuje. | M | CR-01, CR-01/7 | potvrzeno | Stav *k dořešení* je stav rezervace, ne vozidla. Nový stav vozidla se nezavádí. Doba, po kterou smí rezervace v tomto stavu zůstat, je v F35. |
@@ -156,7 +157,7 @@ Pravidla:
 - Odkazuje se na ně ve tvaru `F1/2`, tedy druhé kritérium požadavku F1.
 - Po sepsání scénářů případů užití se kritéria doplňují podle toho, co ze scénářů vyplynulo (#14).
 
-Ve verzi 0.4 přibyla tato kritéria přímo ze scénářů klíčových UC. Slouží i jako podklad pro matici trasovatelnosti (#28):
+Ve verzi 0.5 přibyla tato kritéria přímo ze scénářů klíčových UC. Slouží i jako podklad pro matici trasovatelnosti (#28):
 
 | Kritérium | Scénář, ze kterého vyplynulo |
 | --- | --- |
@@ -170,7 +171,7 @@ Ve verzi 0.4 přibyla tato kritéria přímo ze scénářů klíčových UC. Slo
 | F8/4, F9/3, F22/3 | [UC19](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) E19.2, E19.3, E19.6 |
 | F23/4 | [UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) E23.3 — nedoložená platba |
 
-Ve verzi 0.5 přibyla kritéria ke změně [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md):
+Ve verzi 0.6 přibyla kritéria ke změně [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md):
 
 | Kritérium | Scénář, ze kterého vyplynulo |
 | --- | --- |
@@ -268,7 +269,7 @@ Pravidlo u F7/2 a blokaci u F8/2 odvodil tým, zákazník je nepotvrdil. Napojen
 
 Kritéria **F30–F35** pocházejí ze změny [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md), z [odpovědí zákazníka](../06-zmeny/odpovedi-zakaznika-k-cr-01.md) a ze scénářů [UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md). Po odpovědích šlo doplnit to, co ve verzi 0.5 chybělo: způsoby vypořádání a oprávnění k nim (F33/5, F33/6), podmínku zaplacené zálohy (F34/4) a lhůtu s připomínáním (F35/1–3). Otevřené zůstává jediné: **F35/3 neurčuje, kdo propadnutí provede** — zda systém sám, nebo seniorní obchodník (OT23) — a kritérium je proto psané jako výsledný stav, ne jako akce. Prodloužení podle F32/4 nemá určenou délku, protože ji zákazník nechává na dohodě. Legislativní **L9 kritérium nemá**, viz kapitola 5.9.
 
-Odpověď na OT12 určuje, že vztah podržení, zálohy a rezervace řeší přiřazený obchodní zástupce. Je to odpověď o odpovědnosti osoby, ne o chování systému, proto kritéria F12 a F13 popisují jen to, co zákazník potvrdil, a pracují s pojmem jediného platného závazku. Kritéria F11/3, F12/4 a F13/3 vyplynula ze scénářů [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md); F12/4 pokrývá hlavní riziko dvojího příslibu. Rozsah údajů podle F14/2 upřesnila odpověď na OT7: číslo řidičského průkazu se eviduje jen u zkušebních jízd. Kalendář podle F14/3 navrhl tým.
+Odpověď na OT12 určuje, že vztah podržení, zálohy a rezervace řeší přiřazený obchodník — zákazník mu v odpovědi říká „obchodní zástupce“, kap. 3 zadání takovou roli nemá a slovník ji proto nezavádí. Je to odpověď o odpovědnosti osoby, ne o chování systému, proto kritéria F12 a F13 popisují jen to, co zákazník potvrdil, a pracují s pojmem jediného platného závazku. Kritéria F11/3, F12/4 a F13/3 vyplynula ze scénářů [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md); F12/4 pokrývá hlavní riziko dvojího příslibu. Rozsah údajů podle F14/2 upřesnila odpověď na OT7: číslo řidičského průkazu se eviduje jen u zkušebních jízd. Kalendář podle F14/3 navrhl tým.
 
 ### 5.4 Inzerce a veřejná nabídka
 
@@ -376,7 +377,7 @@ Kritérium by muselo rozhodnout něco, co zákazník nepotvrdil, nebo co si odpo
 | L5 | Délka záruční lhůty. Zákazník uvádí 2 měsíce u ojetých a v odpovědi na OT5 navíc 1 měsíc na motor a karoserii a půl roku na skryté vady. Zákon dává spotřebiteli 24 měsíců, u použitého zboží lze smluvně zkrátit nejvýše na 12. Kritérium by muselo jednu z těchto lhůt zvolit. | OT5 |
 | L9 | Na čem propadnutí zálohy po 30 dnech stojí právně. Zákazník propadnutí potvrdil (CR-01/3), ale neřekl, zda ho má zájemce předem odsouhlasené. Kritérium by muselo určit, jaký doklad systém vyžaduje. | OT24 |
 
-**Vyřešeno ve verzi 0.4.** Pět požadavků, které tu byly ve verzi 0.3, kritérium dostalo, protože zákazník mezitím odpověděl:
+**Vyřešeno ve verzi 0.5.** Pět požadavků, které tu byly ve verzi 0.4, kritérium dostalo, protože zákazník mezitím odpověděl:
 
 | ID | Co odpověď přinesla | Nová kritéria |
 | --- | --- | --- |
@@ -423,11 +424,25 @@ Otázky **OT15–OT22** otevřela změna [CR-01](../06-zmeny/cr-01-vyprseni-reze
 
 Otázky **OT23–OT26** vyplynuly z těchto odpovědí. Podstatné jsou OT23 (kdo provede propadnutí) a OT24 (právní opora propadnutí); OT25 a OT26 lze doplnit později bez zásahu do jádra. Pořadí podle naléhavosti je v [analýze dopadu](../06-zmeny/analyza-dopadu-cr-01.md), kapitola 6.
 
-## 7. ~~Souhrn~~ dávno outdated, není třeba?
+## 7. Souhrn
 
-| Typ | Počet | M | S | potvrzeno | částečně | předpoklad | otevřeno |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Funkční | 29 | 26 | 3 | 14 | 12 | 1 | 2 |
-| Nefunkční | 9 | 9 | 0 | 4 | 4 | 1 | 0 |
-| Legislativní | 8 | 8 | 0 | 0 | 2 | 3 | 3 |
-| **Celkem** | **46** | **43** | **3** | **18** | **18** | **5** | **5** |
+Stav k **7. 12. 2026**, tedy po zapracování změny zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a odpovědí k ní. Čísla jsou spočítaná z tabulek v kapitolách 2 až 4; při každé změně požadavků je nutné je přepočítat, jinak tabulka lže.
+
+| Typ | Počet | M | S | potvrzeno | částečně | otevřeno |
+| --- | --- | --- | --- | --- | --- | --- |
+| Funkční | 35 | 32 | 3 | 33 | 2 | 0 |
+| Nefunkční | 9 | 9 | 0 | 8 | 1 | 0 |
+| Legislativní | 9 | 9 | 0 | 7 | 1 | 1 |
+| **Celkem** | **53** | **50** | **3** | **48** | **4** | **1** |
+
+Sloupec *předpoklad* z dřívější verze tabulky zmizel, protože po odpovědích zákazníka žádný požadavek v tomto stavu není. Zbývající nejistota je jmenovitě tahle:
+
+| Stav | Požadavek | Co chybí |
+| --- | --- | --- |
+| částečně | F24 | Rozpor ve způsobech platby (OT3 proti O26) |
+| částečně | F33 | Zda se u vypořádání zálohy eviduje důvod (OT25) a zda majitel vrácení provede, nebo jen schválí (OT26) |
+| částečně | N5 | Hranice „do 5 minut“ je potvrzená, měřitelné kritérium pro tablet a telefon ne (OT10) |
+| částečně | L5 | Délka záruční lhůty — zákazník uvádí 2 měsíce, zákon 24, u použitého zboží lze zkrátit na 12 (OT5) |
+| **otevřeno** | **L9** | Právní opora propadnutí zálohy (OT24). Dokud se nevyjasní, podle L9 se nenavrhuje. |
+
+Jediný požadavek ve stavu *otevřeno* je tedy **L9** a jediné dvě otázky, které blokují práci, jsou **OT23** a **OT24** — obě k propadnutí zálohy. Ostatní otevřené otázky z kapitoly 6 upřesňují, nikoli blokují.

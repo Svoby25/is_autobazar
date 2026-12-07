@@ -3,9 +3,10 @@
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
 | 0.1 | 22. 10. 2026 | Dokumentarista (JanotkaSim), Koordinátor (alesmares) | První verze. Sloučeny dva nezávislé návrhy slovníku z issue #6. Zdroje sjednoceny s konvencí [katalogu požadavků](katalog-pozadavku.md), odkazy Q1–Q29 přečíslovány na O1–O29. Sloučení provedeno s pomocí AI, obsah pojmů pochází od autorů výše. |
-| 0.4 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Uzavřena OT12:** podržení je rezervace bez zaplacené zálohy, pojmy *Podržení*, *Rezervace* a *Záloha* přestávají být otevřené. Doplněny pojmy *Propadnutí zálohy* a *Zálohová faktura*, upřesněno *Vypořádání zálohy*. Kapitola 12 upravena podle sloučení tříd Podržení a Rezervace (20 tříd). |
-| 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): tři nové pojmy (*Rezervace k dořešení*, *Vypořádání zálohy*, *Rozhodnutí o rezervaci*), upřesněné definice pojmů *Záloha* a *Rezervace* a aktualizovaná kapitola 12 (21 tříd místo 19). Pojmy *Podržení*, *Rezervace* a *Záloha* zůstávají se stavem **otevřeno**, protože CR-01 uzavírá jen vazbu zálohy na rezervaci, nikoli vztah podržení a rezervace (OT22). Připraveno s pomocí AI, každá definice odvozena z konkrétní věty dopisu zákazníka. |
 | 0.2 | 12. 11. 2026 | Jan Svoboda | Slovník sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model.md) (#17): doplněna kapitola 12 se srovnáním všech 19 tříd a u pojmů, na které zákazník mezitím odpověděl (OT2, OT4, OT7), upraven stav. Žádný pojem nebyl přejmenován — model i slovník používaly shodné názvy. Připraveno s pomocí AI, každá změna stavu ověřena proti odpovědi v kap. 6 [katalogu](katalog-pozadavku.md). |
+| 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): tři nové pojmy (*Rezervace k dořešení*, *Vypořádání zálohy*, *Rozhodnutí o rezervaci*), upřesněné definice pojmů *Záloha* a *Rezervace* a aktualizovaná kapitola 12 (21 tříd místo 19). Pojmy *Podržení*, *Rezervace* a *Záloha* zůstávají se stavem **otevřeno**, protože CR-01 uzavírá jen vazbu zálohy na rezervaci, nikoli vztah podržení a rezervace (OT22). Připraveno s pomocí AI, každá definice odvozena z konkrétní věty dopisu zákazníka. |
+| 0.4 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Uzavřena OT12:** podržení je rezervace bez zaplacené zálohy, pojmy *Podržení*, *Rezervace* a *Záloha* přestávají být otevřené. Doplněny pojmy *Propadnutí zálohy* a *Zálohová faktura*, upřesněno *Vypořádání zálohy*. Kapitola 12 upravena podle sloučení tříd Podržení a Rezervace (20 tříd). |
+| 0.5 | 7. 12. 2026 | Jan Svoboda | Opraveny nálezy z [kontroly před M1](../01-rizeni/kontrola-pred-m1.md) ([#59](https://github.com/Svoby25/is_autobazar/issues/59)): doplněn pojem *Klient* a odlišen od *Zákazníka*, u *Obchodníka* zapsáno, že zákazník pro něj v odpovědích používá slovo „obchodní zástupce“. Srovnáno pořadí řádků v této tabulce ([#58](https://github.com/Svoby25/is_autobazar/issues/58)); obsah řádků se nemění. |
 
 ## 1. Účel a pravidla
 
@@ -81,6 +82,7 @@ Slovník je sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model
 
 | Pojem | Definice | Zdroj | Stav | Poznámka |
 | --- | --- | --- | --- | --- |
+| Klient | **Objednatel systému** — majitel autobazaru jako firma, pro kterou se systém dělá. Zadání a katalog ho tak označují v legislativních požadavcích („klient přijímá hotovost do 100 000 Kč“, L1, L2, L5) a u napojení na účetní systém (F26). Není to *Zákazník*, který od autobazaru kupuje vozidlo, ani *Majitel* jako role v systému. | kap. 1 zadání, L1, L2, L5, F26 | potvrzeno | Doplněno podle [#59](https://github.com/Svoby25/is_autobazar/issues/59). V textu určeném zákazníkovi se mu říká zadavatel. |
 | Plocha | Fyzické prodejní místo, kde stojí vozidla k vidění. „Na ploše“ znamená fyzicky v autobazaru. | PZ, F5 | potvrzeno | |
 | Doba na ploše | Počet dnů, po které je vozidlo v prodeji. Podle ní se hledají dlouho neprodaná vozidla. | F5, F27 | potvrzeno | |
 | Příprava vozidla | Úklid, opravy, servis a další práce, než se vozidlo může ukázat zákazníkovi. Provádí ji pracovník přípravy. | kap. 3, F4 | potvrzeno | |
@@ -106,7 +108,7 @@ Slovník je sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model
 | --- | --- | --- | --- | --- |
 | Majitel | Nejvyšší role. Rozhoduje o požadavcích, schvaluje ceny a slevy, spravuje uživatele a vidí přehledy. | kap. 3, kap. 8, kap. 9, O2, O23 | potvrzeno | |
 | Seniorní obchodník | Obchodník s rozšířenými pravomocemi: schvaluje výkupní cenu a cenu protiúčtu, poskytuje slevy. | kap. 3, F7, F9, F25, O2 | potvrzeno | OT2 zodpovězena: o přidělení role rozhoduje majitel. |
-| Obchodník | Sjednává výkupní cenu, spravuje zájemce, rezervace a zkušební jízdy. Neposkytuje slevy ani neschvaluje ceny. | kap. 3, O1, O2 | potvrzeno | |
+| Obchodník | Sjednává výkupní cenu, spravuje zájemce, rezervace a zkušební jízdy. Neposkytuje slevy ani neschvaluje ceny. | kap. 3, O1, O2 | potvrzeno | Zákazník pro tuto roli v odpovědích používá slovo **„obchodní zástupce“** („auta mají přiřazeného obchodního zástupce“, OT12). Kap. 3 zadání žádnou takovou roli nemá, jde o totéž. Závazný název je *Obchodník*; nový pojem se nezavádí ([#59](https://github.com/Svoby25/is_autobazar/issues/59)). |
 | Pracovník přípravy | Připravuje vozidla a zapisuje práce a náklady. Nevidí nákupní ceny ani marži. | kap. 3, F4 | předpoklad | Zákazník mluví o „pracovníkovi skladu a přípravy vozidel“. Potvrdit, zda jde o jednu roli, a sjednotit název. Oprávnění odvodil tým, viz OT1. |
 | Účetní | Pracuje s platbami a účetními údaji. | kap. 3, O1, O2 | předpoklad | Oprávnění odvodil tým, viz OT1. |
 

@@ -2,8 +2,9 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.4 | 7. 12. 2026 | Jan Svoboda | Opraven nález N4 z [kontroly před M1](kontrola-pred-m1.md) ([#56](https://github.com/Svoby25/is_autobazar/issues/56)): R2 tvrdilo rozpor u OT3, OT4 i OT5, přitom OT3 a OT4 jsou zodpovězené a požadavky z nich *potvrzené*. Riziko zúženo na L5 (OT5) a L9 (OT24); opatření se nemění. |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Přepočítáno po [odpovědích zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). R13 přeformulováno — blokující otázky jsou nově OT23 a OT24. Doplněno riziko R15 (propadnutí zálohy bez právní opory). |
-| 0.2 | 26. 11. 2026 | Jan Svoboda | Doplněna rizika R13 a R14 ze změny zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md). U R1 a R10 aktualizovány počty podle katalogu v0.5. Připraveno s pomocí AI; registr podle plánu vlastní vedoucí týmu, která ho zkontroluje. |
+| 0.2 | 26. 11. 2026 | Jan Svoboda | Doplněna rizika R13 a R14 ze změny zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md). U R1 a R10 aktualizovány počty podle katalogu (dnes v0.8). Připraveno s pomocí AI; registr podle plánu vlastní vedoucí týmu, která ho zkontroluje. |
 | 0.1 | 22. 10. 2026 | Jan Svoboda | První verze. Rizika odvozena ze stavu projektu k 22. 10. a z otevřených bodů zadání. Připraveno s pomocí AI. Podle plánu registr vlastní vedoucí týmu, která ho zkontroluje a doplní. |
 
 ## 1. K čemu registr slouží
@@ -35,7 +36,7 @@ Riziko se do registru zapisuje, jakmile ho někdo vidí — ne až když nastane
 | ID | Riziko | Dopad | Pravd. | Opatření | Vlastník |
 | --- | --- | --- | --- | --- | --- |
 | R1 | Zákazník nepotvrdí otevřené otázky včas. V katalogu jich je po [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a [odpovědích k ní](../06-zmeny/odpovedi-zakaznika-k-cr-01.md) dvacet šest, z toho osm zodpovězených jednou dávkou 26. 11. Blokující zůstávají OT5 (kritérium u L5), OT23 a OT24. | vysoký | vysoká | Otázky poslat zákazníkovi v jedné dávce s termínem odpovědi. Do té doby se podle dotčených požadavků nenavrhuje, pracuje se na částech, které na odpovědi nevisí. | Vedoucí |
-| R2 | Rozpory v odpovědích zákazníka se vyřeší domyšlením místo doptáním. Platby (OT3), komisní prodej (OT4) a záruka (OT5) si navzájem odporují. | vysoký | střední | Rozporné požadavky mají v katalogu stav *otevřeno* a nesmí z nich vycházet scénář ani model. Kontroluje se při review pull requestu. | Analytik |
+| R2 | Rozpory v odpovědích zákazníka se vyřeší domyšlením místo doptáním. OT3 (platby) a OT4 (komisní prodej) zákazník zodpověděl a požadavky z nich mají stav *potvrzeno*; rozpor zůstal u záruky (OT5, požadavek L5) a nově u právní opory propadnutí zálohy (OT24, požadavek L9). | vysoký | střední | Rozporné požadavky mají v katalogu stav *otevřeno* a nesmí z nich vycházet scénář ani model. Kontroluje se při review pull requestu. | Analytik |
 | R3 | Práce skončí mimo repozitář — v komentáři, v Teams nebo na disku jednotlivce. Pak chybí v odevzdání a nikdo ji nezkontroloval. | vysoký | vysoká | Návod na odevzdání přes web GitHubu je v README. Na týdenní schůzce se prochází kanban proti otevřeným pull requestům. | Koordinátor |
 | R4 | Hotové pull requesty se nesloučí a práce se vrší na nesloučené větve. Čím déle to trvá, tím hůř se to slučuje a tým nevidí v repozitáři aktuální stav. | vysoký | vysoká | Každý pull request má do dvou dnů recenzenta. Nic se nestaví na větev, která čeká na sloučení déle než týden. | Koordinátor |
 | R5 | Artefakty se rozejdou — jiný pojem ve slovníku a v modelu, jiné ID požadavku v katalogu a v případu užití. Nekonzistence je nejčastější výtka u milníku. | vysoký | střední | Slovník je závazný, nové pojmy jdou nejdřív do něj. Před každým milníkem proběhne kontrola podle definice „hotovo“ (#19) a matice trasovatelnosti (#28). | Dokumentarista |

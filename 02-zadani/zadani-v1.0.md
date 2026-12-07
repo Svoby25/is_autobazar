@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 1.3 | 7. 12. 2026 | Jan Svoboda | Opraven nález N12 z [kontroly před M1](../01-rizeni/kontrola-pred-m1.md) ([#59](https://github.com/Svoby25/is_autobazar/issues/59)): ve výčtu stavů v kap. 4.1 a v požadavku F12 se místo slova *auto* používá pojem ze slovníku *vozidlo*. V popisu problému v kap. 2 slovo *auto* zůstává — je to citace zákazníka. Žádný požadavek se věcně nemění. |
 | 1.2 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). Doplněna oprávnění k vypořádání zálohy, nový požadavek F35 (lhůta 30 dní, týdenní připomínka, propadnutí) a legislativní L9 (právní opora propadnutí, zatím nepotvrzeno). Upřesněny F13, F33 a F34. Pojmy *podržení* a *rezervace* jsou nově jedna věc, lišící se zaplacenou zálohou. |
 | 1.1 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) — vypršení rezervace se zaplacenou zálohou. Nové požadavky F30–F34, zúžení F13, nový řádek v tabulce oprávnění (kap. 3) a osm nových otevřených bodů (kap. 9). **Zákazník o zapracování změny zatím nerozhodl**, žádá nejdřív vyhodnocení dopadu — viz [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md). Připraveno s pomocí AI, každý nový požadavek odvozen z konkrétní věty dopisu zákazníka; co v dopise není, je otevřený bod, ne požadavek. |
 | 1.0 | 8. 10. 2026 | tým | První verze sestavená z původního zadání a odpovědí zákazníka. Připraveno s pomocí AI, ověřeno rozhovorem se zákazníkem; body v kapitole 9 a legislativní požadavky L1–L8 zatím zákazník nepotvrdil. |
@@ -67,13 +68,13 @@ Požadavky mají prioritu **M** (nutné pro první verzi) nebo **S** (žádoucí
 
 Vozidlo prochází těmito stavy:
 
-1. **Evidováno** – známe údaje, auto ještě není na ploše.
-2. **V přípravě** – auto je na ploše, ale nelze ho ukázat zákazníkovi.
+1. **Evidováno** – známe údaje, vozidlo ještě není na ploše.
+2. **V přípravě** – vozidlo je na ploše, ale nelze ho ukázat zákazníkovi.
 3. **Připraveno k prodeji** – lze ho ukázat a zkušebně jet.
-4. **Rezervováno** – auto drží konkrétní zájemce.
+4. **Rezervováno** – vozidlo drží konkrétní zájemce.
 5. **Prodáno** – smlouva podepsána, čeká se na předání a vyřízení dokladů.
-6. **Předáno** – auto je u zákazníka, běží záruka a hlídá se přepis.
-7. **Staženo z prodeje** – např. komitent auto stáhl.
+6. **Předáno** – vozidlo je u zákazníka, běží záruka a hlídá se přepis.
+7. **Staženo z prodeje** – např. komitent vozidlo stáhl.
 
 Systém u každého vozidla viditelně ukazuje, zda ho lze zákazníkovi ukázat.
 
@@ -92,7 +93,7 @@ Systém u každého vozidla viditelně ukazuje, zda ho lze zákazníkovi ukázat
 |---|---------------------------|------|
 | F10 | U vozidla se evidují zájemci a domluvy: prohlídka, zkušební jízda, podržení, záloha, podpis dokumentu. U každé domluvy je vidět, kdo ji sjednal a kdy. | M |
 | F11 | Podržení má individuálně sjednanou dobu platnosti. | M |
-| F12 | Vozidlo může mít více zájemců v pořadí. Platnou rezervaci má vždy jen jeden, takže dva obchodníci nemohou slíbit stejné auto. | M |
+| F12 | Vozidlo může mít více zájemců v pořadí. Platnou rezervaci má vždy jen jeden, takže dva obchodníci nemohou slíbit stejné vozidlo. | M |
 | F13 | Po vypršení **podržení**, tedy rezervace bez zaplacené zálohy, systém upozorní obchodníka a nabídne vozidlo dalšímu zájemci v pořadí. Pro rezervaci se zaplacenou nevypořádanou zálohou platí F30–F33 a F35. | M |
 | F14 | Zkušební jízda eviduje datum, čas, vozidlo a údaje z osobního dokladu zákazníka. Jízdy jsou vidět v kalendáři. | M |
 | F30 | Vyprší-li sjednaná doba rezervace, u které je zaevidována zaplacená a dosud nevypořádaná záloha, systém rezervaci neukončí, vozidlo neuvolní a nenabídne ho dalšímu zájemci jako dostupné. Rezervace přejde do stavu *k dořešení*, vozidlo zůstává ve stavu *Rezervováno*. | M |
