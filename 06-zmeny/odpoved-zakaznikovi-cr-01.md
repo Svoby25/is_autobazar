@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 1.0 | 7. 12. 2026 | Jan Svoboda | Verze odevzdaná na milník M3 ([#31](https://github.com/Svoby25/is_autobazar/issues/31)). Dopis byl odeslán a zákazník na všech osm otázek odpověděl; je to uzavřený doklad toho, co mu bylo předloženo, a jeho obsah se už nemění. Stejnou roli a stejnou verzi mají [otázky a odpovědi](../02-zadani/otazky-a-odpovedi.md) a [odpovědi zákazníka k CR-01](odpovedi-zakaznika-k-cr-01.md). Text dopisu se touto verzí nemění. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | **Odesláno a zodpovězeno.** Zákazník odpověděl na všech osm otázek týž den, odpovědi jsou v [odpovedi-zakaznika-k-cr-01.md](odpovedi-zakaznika-k-cr-01.md). Obsah dopisu se nemění, slouží jako doklad toho, co bylo zákazníkovi předloženo. |
 | 0.1 | 26. 11. 2026 | Jan Svoboda | **Návrh odpovědi, zatím neodeslaný.** Shrnuje, jak jsme změnu pochopili, jak ji navrhujeme řešit, co znamená pro cenu a termín, a obsahuje osm otázek, bez kterých nelze část změny navrhnout. Vychází z [CR-01](cr-01-vyprseni-rezervace-se-zalohou.md) a [analýzy dopadu](analyza-dopadu-cr-01.md). Připraveno s pomocí AI; každý bod odkazuje na konkrétní větu dopisu zákazníka nebo na otevřenou otázku v katalogu. Před odesláním schvaluje vedoucí týmu. |
 
