@@ -127,4 +127,4 @@ OT22 je z hlediska analýzy nejcennější. Dopis sám o sobě není odpovědí 
 - **Katalog požadavků:** [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) v0.5, kapitoly 2.3, 5.3 a 6.
 - **Slovník pojmů:** [slovnik-pojmu.md](../03-pozadavky/slovnik-pojmu.md) v0.3, kapitoly 4 a 11.
 - **Případy užití:** [pripady-uziti.md](../04-pripady-uziti/pripady-uziti.md) v0.3, [uc12-vyridit-vyprsele-podrzeni.md](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md), [uc10-podrzet-vozidlo.md](../04-pripady-uziti/uc10-podrzet-vozidlo.md) v0.2, [uc05-zmenit-stav-vozidla.md](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md) v0.2.
-- **Model:** [domenovy-model.md](../05-modely/domenovy-model.md) v0.2 a [`diagrams/trid-domenovy.puml`](../diagrams/trid-domenovy.puml).
+- **Model:** [domenovy-model.md](../05-modely/domenovy-model.md) v0.4 a [`diagrams/trid-domenovy.puml`](../diagrams/trid-domenovy.puml).

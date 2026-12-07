@@ -30,7 +30,8 @@ note over O, R
   CR-01/8: podržení je rezervace bez zaplacené zálohy —
   jedna třída, ne dvě (OT12 uzavřena).
   Mechanismus upozornění obchodníka (F13, F27, F31)
-  není v doménovém modelu zachycen.
+  není v doménovém modelu zachycen — vypořádáno
+  v kap. 8 doprovodného dokumentu modelu (#22).
 end note
 
 O -> R : ověřit vypršení(platnost do)

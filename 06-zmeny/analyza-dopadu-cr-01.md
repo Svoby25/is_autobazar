@@ -47,7 +47,7 @@ Seznam vznikl vyhledáním všech výskytů pojmů *rezervace*, *podržení* a *
 | [uc05-zmenit-stav-vozidla.md](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md) | **malý** | Podmínka přechodu *Rezervováno → Připraveno k prodeji*, alternativa A2. Verze 0.1 → 0.2. |
 | [akteri.md](../04-pripady-uziti/akteri.md) | **malý** | Cíl seniorního obchodníka a nejistý aktér UC30. Verze 0.1 → 0.2. |
 | [vyber-klicovych-uc.md](../04-pripady-uziti/vyber-klicovych-uc.md) | **malý** | UC12 už není bez specifikace. |
-| [domenovy-model.md](../05-modely/domenovy-model.md) | **střední** | Dvě nové třídy, atributy Rezervace a Zálohy, uzavření jedné vazby u OT12. Verze 0.1 → 0.2. |
+| [domenovy-model.md](../05-modely/domenovy-model.md) | **střední** | Dvě nové třídy, atributy Rezervace a Zálohy, uzavření jedné vazby u OT12. Verze 0.2 → 0.4 (verze 0.2 patří vypořádání nálezů ze sekvencí podle #22, se kterým je změna sloučená). |
 | [`diagrams/uc-diagram.puml`](../diagrams/uc-diagram.puml) | **malý** | Dva nové případy užití a jejich vazby. |
 | [`diagrams/activity-rezervace.puml`](../diagrams/activity-rezervace.puml) | **střední** | Větev vypršení se dělí podle zálohy. |
 | [`diagrams/seq-uc12-vyridit-vyprsele-podrzeni.puml`](../diagrams/seq-uc12-vyridit-vyprsele-podrzeni.puml) | **střední** | Nová větev se zálohou, rozhodnutím a vypořádáním. |
