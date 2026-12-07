@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Opraven odkaz na stavovou skicu: soubor se jmenuje [stavova-skica.md](../05-modely/stavova-skica.md), ne `stavy-vozidla.md`, a pokrývá stavy vozidla i rezervace (pull request #68). Skica i [odhad UCP](../01-rizeni/odhad-ucp.md) (#70) jsou hotové, takže se z nepovinných doplňků staly řádné položky — skica v části 4, odhad UCP v části 8 a v části 7 jako podklad k tomu, že výši rozpočtu zákazník neuvedl. Názvy souborů ověřeny proti větvím obou pull requestů. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze (#30). Sestaveno ze stavu repozitáře k 7. 12., z [plánu dokončení do M3](../01-rizeni/plan-do-m3.md), z akceptačních kritérií issues #30 a #32 a z tabulky týmu v [README](../README.md). Připraveno s pomocí AI; každý odkaz na artefakt ověřen proti souborům v repozitáři, otevřené body převzaty z kap. 6 [katalogu požadavků](../03-pozadavky/katalog-pozadavku.md), ne z paměti. Podle [plánu semestru](../01-rizeni/plan-semestru.md) patří úkol dokumentaristovi — **rozdělení částí na role níže je návrh ke schválení**, konkrétní jména přiděluje koordinátor. |
 
 ## 1. K čemu tahle osnova je
@@ -50,8 +51,8 @@ Osnova vzniká dřív než část artefaktů, na které ukazuje. V době psaní 
 | --- | --- |
 | [matice-trasovatelnosti.md](../06-zmeny/matice-trasovatelnosti.md) | #28, vzniká souběžně |
 | [trid-konsolidovany.md](../05-modely/trid-konsolidovany.md) | #23, vzniká souběžně |
-| [stavy-vozidla.md](../05-modely/stavy-vozidla.md) | stavová skica, vzniká souběžně |
-| [odhad-ucp.md](../01-rizeni/odhad-ucp.md) | ruční odhad nákladů přes UCP, vzniká souběžně |
+| [stavova-skica.md](../05-modely/stavova-skica.md) + [stavy-vozidla.svg](../diagrams/stavy-vozidla.svg), [stavy-rezervace.svg](../diagrams/stavy-rezervace.svg) | pull request #68, hotovo, čeká na sloučení |
+| [odhad-ucp.md](../01-rizeni/odhad-ucp.md) | pull request #70, hotovo, čeká na sloučení |
 | [m2-zmena-a-konzistence.md](m2-zmena-a-konzistence.md) | #29 prezentace M2 |
 | [finalni-dokumentace.md](finalni-dokumentace.md) | #31 finální dokumentace |
 | [plan-do-m3.md](../01-rizeni/plan-do-m3.md) | větev `30-plan-do-m3`, čeká na sloučení |
@@ -128,8 +129,11 @@ Před odevzdáním je potřeba **odkazy projít znovu** — je to položka harmo
 | [domenovy-model.md](../05-modely/domenovy-model.md) | Odpovědnosti tříd a jejich zdůvodnění. |
 | [trid-konsolidovany.md](../05-modely/trid-konsolidovany.md) *(vzniká souběžně)* | Jeden sjednocený model tříd; viz část 7, bod B. |
 | [trid-domenovy.svg](../diagrams/trid-domenovy.svg) | Diagram tříd. |
+| [stavova-skica.md](../05-modely/stavova-skica.md) *(pull request #68)* | Stavová skica: přechody **vozidla** i **rezervace** ve dvou diagramech a zdůvodnění, proč jsou dva. |
+| [stavy-vozidla.svg](../diagrams/stavy-vozidla.svg) | Stavy vozidla podle kap. 4.1 zadání v1.0; přechody jsou částečně předpoklad (OT11). |
+| [stavy-rezervace.svg](../diagrams/stavy-rezervace.svg) | Stav *k dořešení* — přesně to, co přidala změna CR-01. Stav rezervace, ne vozidla. |
 
-**Doplňky, které se ukáží, jen pokud budou hotové:** [stavová skica vozidla](../05-modely/stavy-vozidla.md) a [ruční odhad nákladů přes UCP](../01-rizeni/odhad-ucp.md). Obojí je v [plánu dokončení](../01-rizeni/plan-do-m3.md) jako samostatný balík a v době psaní osnovy neexistuje. Pokud hotové nebudou, nezmiňují se jako hotové — patří pak do části 7.
+**Dobrý konkrétní příklad na ukázku:** dvojice stavových diagramů. Že *rezervace k dořešení* je stav rezervace a **ne** nový stav vozidla, je rozhodnutí, které se ze samotného textu CR-01 nepozná — teprve skica ho ukáže na jednom obrázku.
 
 **Kdyby byl čas kratší:** ze sekvencí nechat jen UC10 a UC12.
 
@@ -198,6 +202,7 @@ Zdroj: [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) kap. 6.
 | **Připomínky z M1** | Prezentace M1 proběhla 19. 11., ale **nejsou zapsané žádné připomínky**. Nedá se odlišit, jestli žádné nepadly, nebo jestli padly a nikdo si je nezapsal. Viz [plan-oprav-po-m1.md](../01-rizeni/plan-oprav-po-m1.md) kap. 1. |
 | **Dvě verze modelu tříd** | CRC model z pull requestu #63 a [doménový model](../05-modely/domenovy-model.md) vznikaly vedle sebe s různými pojmy. Sjednocení běží jako samostatný úkol (#23, #24) a výsledkem má být [trid-konsolidovany.md](../05-modely/trid-konsolidovany.md). |
 | **Předpoklady místo odpovědí** | Oprávnění pracovníka přípravy a účetní (OT1), stavy vozidla a přechody (OT11), doba uchování údajů u nekupujících (OT8), rozsah údajů z dokladu (OT7). Všude je ve slovníku i v katalogu stav *předpoklad* nebo *částečně*. |
+| **Rozpočet a pracnost** | Zákazník uvádí jako prioritu dodržení rozpočtu, ale **jeho výši neuvedl** — je to nezaškrtnutý otevřený bod v kap. 9 zadání. [Odhad UCP](../01-rizeni/odhad-ucp.md) proto nejde s ničím porovnat. Jeho dílčí odhad CR-01 se navíc rozchází s [analýzou dopadu](../06-zmeny/analyza-dopadu-cr-01.md) 1,6–2,6násobně a rozchod nezmizel. |
 | **Rizika** | Co tým ví, že mu může ublížit, je v [registru rizik](../01-rizeni/registr-rizik.md) — mimo jiné R5 (artefakty se rozejdou) a R10 (rozsah se rozroste). |
 
 **Kdyby byl čas kratší:** tato část se **nekrátí**. Krátí se části 1, 3 a 6.
@@ -211,6 +216,7 @@ Zdroj: [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md) kap. 6.
 | [README](../README.md) | Pravidla týmu, workflow přes větve a pull requesty, definice „hotovo“. |
 | [plan-semestru.md](../01-rizeni/plan-semestru.md) | Původní plán po týdnech. |
 | [plan-do-m3.md](../01-rizeni/plan-do-m3.md) | Jak se plán musel přepsat, když M2 i M3 padly na jeden čtvrtek. |
+| [odhad-ucp.md](../01-rizeni/odhad-ucp.md) *(pull request #70)* | Ruční odhad pracnosti přes Use Case Points: jak se z počtu a složitosti UC dostal řádový rozsah práce. Je to **odhad týmu, ne nabídka zákazníkovi** — viz část 7, řádek *Rozpočet a pracnost*. |
 
 **Co u toho říct nahlas:** AI se používala jako pomocný nástroj — na formulaci otázek, návrh struktury a hledání rozporů. U rozhodnutí, na kterých se podílela, je to uvedeno v tabulce verzí daného dokumentu spolu s tím, jak se ověřovalo. Výstup AI nikde nefiguruje jako potvrzený požadavek zákazníka.
 
@@ -250,4 +256,4 @@ Kritéria #32 nejsou o přednesu, ale o otázkách. Každý člen musí nezávis
 - **Délku slotu.** Rozpočet 30 minut je předpoklad týmu, viz kap. 1.2.
 - **Konkrétní řešitele.** Role jsou z [README](../README.md) a z [plánu semestru](../01-rizeni/plan-semestru.md), jména přiděluje koordinátor.
 - **Zkoušku na čas.** Patří do #32; dokud neproběhne, jsou minuty odhad.
-- **Artefakty, které v době psaní neexistují.** Matice trasovatelnosti, konsolidovaný model tříd, stavová skica, odhad UCP a prezentace M2 jsou v osnově zařazené podle [plánu dokončení](../01-rizeni/plan-do-m3.md). Pokud některý nevznikne, patří do části 7, ne do částí 4 a 6.
+- **Artefakty, které ještě nejsou v `main`.** Jejich seznam je v kap. 2.1. Stavová skica a odhad UCP jsou hotové a čekají v pull requestech #68 a #70; matice trasovatelnosti, konsolidovaný model tříd a prezentace M2 jsou zařazené podle [plánu dokončení](../01-rizeni/plan-do-m3.md). Pokud některý z nich nevznikne, patří do části 7, ne do částí 4, 6 a 8.
