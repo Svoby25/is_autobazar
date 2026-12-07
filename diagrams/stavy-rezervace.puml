@@ -1,0 +1,87 @@
+@startuml
+' v0.1 | 2026-12-07 | První verze stavové skici rezervace. Stavy "platná",
+'        "k dořešení" a "ukončená" pocházejí ze změny zadání CR-01
+'        (../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a z F30, F32, F35.
+'        Návrh s pomocí AI; kontrola dalším členem týmu čeká.
+' Specifikace: ../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md
+' Doprovodný dokument: ../05-modely/stavova-skica.md
+' Stavy vozidla jsou v samostatném diagramu stavy-vozidla.puml.
+title Stavy rezervace\nUC12, UC29 — F11, F13, F30 až F35 (CR-01)
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #EDF4FA
+  BorderColor #35536B
+  FontName Arial
+}
+skinparam ArrowColor #35536B
+skinparam NoteBackgroundColor #FFF5D6
+hide empty description
+
+state "platná" as Platna
+Platna : má individuálně sjednanou dobu platnosti (F11)
+Platna : vozidlo je ve stavu "Rezervováno" (F12)
+Platna : bez zaplacené zálohy se jí říká podržení (CR-01/8)
+
+state "k dořešení" as KDoreseni
+KDoreseni : platnost uplynula, záloha je zaplacená a nevypořádaná
+KDoreseni : vozidlo zůstává "Rezervováno" (F30/2)
+KDoreseni : brání vzniku jiné rezervace téhož vozidla (F30/3)
+KDoreseni : vedena v přehledu případů k dořešení (F31/2)
+KDoreseni : připomíná se jednou týdně, ukazuje zbývající dny z 30 (F35/1, F35/2)
+
+state "ukončená" as Ukoncena
+Ukoncena : vozidlo už není rezervované
+Ukoncena : záloha se vypořádá samostatným úkonem (F33/3, UC30)
+
+[*] --> Platna : obchodník sjednal podržení\na zadal dobu platnosti\n(F10, F11, UC10)
+
+Platna --> Ukoncena : uplynula sjednaná doba platnosti\n[u rezervace NENÍ zaplacená\nnevypořádaná záloha]\n→ vozidlo se uvolní a nabídne\ndalšímu v pořadí (F13/1, F13/2)
+
+Platna --> KDoreseni : uplynula sjednaná doba platnosti\n[u rezervace JE zaplacená\nnevypořádaná záloha]\n→ systém upozorní obchodníka,\nvozidlo se neuvolní (F30/1, F31/1, F34/3)
+
+Platna -[#B35C00,dashed]-> Ukoncena : závazek zrušen zájemcem\nnebo obchodníkem\n(UC05 kap. 4 — nepotvrzeno, P2)
+
+KDoreseni --> Platna : majitel nebo seniorní obchodník\nrozhodl o prodloužení a zadal\nnovou dobu platnosti\n(F32/1, F32/4, UC29)
+
+KDoreseni --> Ukoncena : majitel nebo seniorní obchodník\nrozhodl o zrušení; záloha se nevrací\nani nemění (F32/3, F33/1, UC29)
+
+KDoreseni --> Ukoncena : uplynulo 30 dní bez rozhodnutí,\nzáloha propadá a vozidlo\nse uvolní do prodeje\n(F35/3, UC12 A12.7)
+
+Ukoncena --> [*]
+
+note right of KDoreseni
+  **Stav rezervace, ne vozidla** (P12.3).
+  Zákazník žádný nový stav vozidla nežádá;
+  vozidlo zůstává "Rezervováno"
+  (viz stavy-vozidla.svg).
+end note
+
+note bottom of Ukoncena
+  Zrušení rezervace vypořádání zálohy
+  nespouští (F33/3). Záloha zůstává
+  nevypořádaná, dokud ji oprávněná osoba
+  nezapočte, nevrátí, nebo neoznačí
+  za propadlou (UC30, F33/5, F33/6).
+end note
+
+note left of Platna
+  OT23: zda propadnutí zálohy po 30 dnech
+  provede systém sám, nebo ho zaznamená
+  seniorní obchodník, zákazník neurčil —
+  diagram proto popisuje jen výsledný stav.
+  OT24 / L9: právní opora propadnutí
+  není ověřena.
+end note
+
+legend bottom
+  Oranžový čárkovaný přechod je **nepotvrzený** — z požadavků přímo neplyne
+  a odvodil ho tým.
+  Stavy "platná", "k dořešení" a "ukončená" zavádí změna zadání CR-01;
+  zákazník o jejím zapracování zatím nerozhodl.
+  Je to **skica**, ne úplný stavový automat.
+  Co se s rezervací stane v okamžiku prodeje vozidla, zadání neurčuje —
+  diagram takový přechod nezavádí.
+  Podklady: katalog požadavků F30 až F35, slovník pojmů, UC12 a UC29.
+endlegend
+@enduml
