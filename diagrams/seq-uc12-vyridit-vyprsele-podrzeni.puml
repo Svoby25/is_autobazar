@@ -1,4 +1,6 @@
 @startuml
+' v0.4 | 2026-12-07 | Zachovány opravy S1 a S2 z #22: nové podržení vede
+'        přes UC10 a zánik závazku mění stav vozidla hned.
 ' v0.3 | 2026-11-26 | Odpovědi zákazníka k CR-01: lhůta 30 dní s týdenní
 '        připomínkou a propadnutím (A12.7, F35), tři způsoby vypořádání
 '        a role u nich. Podržení sloučeno do Rezervace (CR-01/8).
@@ -46,6 +48,13 @@ alt Bez zaplacené nevypořádané zálohy (dosavadní postup, F13)
     v historii rezervací vozidla (0..*).
   end note
 
+  O -> V : změnit stav na "Připraveno k prodeji"
+  note right of V
+    UC05: zánikem závazku vozidlo přestává být
+    rezervované (F13/2). Nová rezervace vzniká
+    až novým podržením, ne tímto krokem.
+  end note
+
   O -> V : zjistit dalšího zájemce()
   V -> PO : získat prvního čekajícího()
 
@@ -58,11 +67,12 @@ alt Bez zaplacené nevypořádané zálohy (dosavadní postup, F13)
     alt Zájemce má zájem
       Z --> O : potvrzení zájmu
       O -> PO : odebrat čekajícího(Z)
-      O -> R : založit novou Rezervaci(V, Z, platnost do)
-      note right of V
-        Vozidlo zůstává ve stavu "Rezervováno".
-        Nová rezervace nevzniká automaticky —
-        prochází znovu UC10 (F13/3).
+      ref over O, R : UC10 Podržet vozidlo pro zájemce
+      note right of R
+        F13/3: nová rezervace nevzniká automaticky.
+        Nové podržení prochází celým UC10 včetně
+        ověření konfliktu při ukládání (F12/4),
+        proto se tu nezakládá přímo.
       end note
     else Zájemce odmítl (nešťastný průběh)
       Z --> O : odmítnutí
@@ -75,9 +85,7 @@ alt Bez zaplacené nevypořádané zálohy (dosavadní postup, F13)
 
   else Pořadí zájemců je prázdné (alternativní scénář)
     PO --> V : nikdo nečeká
-    V --> O : pořadník je prázdný
-    O -> V : změnit stav na "Připraveno k prodeji"
-    V --> O : vozidlo uvolněno k prodeji
+    V --> O : pořadník je prázdný, vozidlo zůstává k prodeji
   end
 
 else Se zaplacenou nevypořádanou zálohou (CR-01 — A12.1, F30)

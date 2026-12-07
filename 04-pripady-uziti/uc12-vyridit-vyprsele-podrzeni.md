@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.3 | 7. 12. 2026 | Jan Svoboda | Sladěno s opravami S1 a S2 z [#22](https://github.com/Svoby25/is_autobazar/pull/65): nové podržení pro dalšího zájemce prochází celým UC10 (F13/3) a zánik závazku mění stav vozidla hned v kroku 3, ne až u prázdného pořadí. Dosavadní text si v tomto bodě odporoval s krokem 7. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): lhůta 30 dní s týdenní připomínkou a propadnutím (nová alternativa A12.7, F35), tři způsoby vypořádání a role u nich (UC30), potvrzený předpoklad P12.2 a dořešená terminologie — podržení je rezervace bez zaplacené zálohy. Šest otázek z kapitoly 8 je zodpovězeno, přibyly čtyři nové (OT23–OT26). |
 | 0.1 | 26. 11. 2026 | Jan Svoboda | První verze specifikace. Vznikla kvůli změně zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md), která vypršení rezervace dělí na dvě větve podle zaplacené zálohy; do té doby stačil UC12 jako návaznost UC10. Obsahuje i návazné UC29 a UC30, které CR-01 nově vyžaduje. Scénáře odvozeny z F12, F13, F27, F29 a z nových F30–F34; každý krok ověřen proti konkrétní větě dopisu zákazníka nebo proti požadavku. Připraveno s pomocí AI; co se ověřit nedalo, je vedeno jako předpoklad nebo otevřená otázka v kapitole 8. **Zákazník o zapracování CR-01 zatím nerozhodl.** |
 
@@ -41,11 +42,11 @@ Jde o dosavadní postup podle F13, který zákazník v CR-01 výslovně ponechá
 
 1. Uplyne sjednaná doba platnosti rezervace u vozidla.
 2. Systém zjistí, že k rezervaci **není** zaevidována zaplacená a dosud nevypořádaná záloha (F34).
-3. Systém ukončí platnost rezervace; vozidlo přestává být rezervované (F13/2).
+3. Systém ukončí platnost rezervace a převede vozidlo do stavu *Připraveno k prodeji* — vozidlo přestává být rezervované ([UC05](uc05-zmenit-stav-vozidla.md), F13/2). Nový závazek stav vrátí zpět, ale až průchodem UC10.
 4. Systém upozorní obchodníka, který rezervaci sjednal (F13/1).
 5. Systém zjistí, zda u vozidla čeká další zájemce v pořadí.
 6. Čeká-li, systém vozidlo nabídne dalšímu zájemci v pořadí. **Nová rezervace nevzniká automaticky** — nové podržení prochází znovu [UC10](uc10-podrzet-vozidlo.md) (F13/3).
-7. Nečeká-li nikdo, systém převede vozidlo do stavu *Připraveno k prodeji* ([UC05](uc05-zmenit-stav-vozidla.md)).
+7. Nečeká-li nikdo, vozidlo zůstává ve stavu *Připraveno k prodeji* podle kroku 3 a je dál ve veřejné nabídce.
 8. Systém zobrazí aktuální stav vozidla a pořadí zájemců.
 
 Kontakt na dalšího zájemce řeší přiřazený obchodník; podle odpovědi na OT13 může v minimální verzi probíhat mimo systém.
@@ -68,7 +69,7 @@ Po celou dobu platí F12: rezervace ve stavu *k dořešení* brání vzniku jin�
 
 **A12.3 — Rozhodnuto o zrušení.** Majitel nebo seniorní obchodník v UC29 zvolí zrušení. Systém rezervaci ukončí a zaznamená rozhodnutí s druhem, autorem a časem (F32/3). **Záloha se nevrací ani nemění; její stav zůstává *nevypořádaná*** (F33/1) a údaje o původní úhradě zůstávají beze změny (F33/2). Vozidlo se uvolní a scénář pokračuje krokem 5 hlavního scénáře, tedy nabídnutím dalšímu zájemci v pořadí (P12.2, potvrzeno odpovědí CR-01/5). Vypořádání zálohy probíhá samostatně podle [UC30](#uc30-vypořádat-zálohu).
 
-**A12.4 — Pořadí zájemců je prázdné.** V kroku 5 hlavního scénáře u vozidla nečeká žádný další zájemce. Systém vozidlo uvolní podle kroku 7. Je-li u vozidla nevypořádaná záloha po zrušené rezervaci, zůstává vedená u zálohy, nikoli u vozidla — uvolnění vozidla ji neruší.
+**A12.4 — Pořadí zájemců je prázdné.** V kroku 5 hlavního scénáře u vozidla nečeká žádný další zájemce. Vozidlo je už uvolněné podle kroku 3 a zůstává ve stavu *Připraveno k prodeji* (krok 7). Je-li u vozidla nevypořádaná záloha po zrušené rezervaci, zůstává vedená u zálohy, nikoli u vozidla — uvolnění vozidla ji neruší.
 
 **A12.5 — Další zájemce nabídku odmítne.** Zájemce, kterému bylo vozidlo nabídnuto, o ně už nemá zájem. Obchodník ho z pořadí odebere a postup opakuje pro dalšího v pořadí, nebo vozidlo uvolní podle A12.4. Nová rezervace nevzniká automaticky.
 
