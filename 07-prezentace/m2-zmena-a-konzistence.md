@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 7. 12. 2026 | Jan Svoboda | Nesrovnalost v kap. 6, kterou tahle prezentace našla, je mezitím opravená v [katalogu](../03-pozadavky/katalog-pozadavku.md) v0.9 — odstavec to teď říká. Zbytek prezentace se nemění. |
 | 0.1 | 7. 12. 2026 | Jan Svoboda | První verze podkladu pro obhajobu milníku M2 dne 10. 12. 2026 ([#29](https://github.com/Svoby25/is_autobazar/issues/29)). Připraveno s pomocí AI. Ověřeno tak, že každé číslo a každé ID v textu bylo dohledáno v souboru, ze kterého pochází: počty požadavků v kap. 7 [katalogu](../03-pozadavky/katalog-pozadavku.md), počty případů užití a tříd v kap. 3 a 4 [matice trasovatelnosti](../06-zmeny/matice-trasovatelnosti.md), rozsah zásahu v kap. 3 [analýzy dopadu](../06-zmeny/analyza-dopadu-cr-01.md) a stav oprav v kap. 7 [kontroly před M1](../01-rizeni/kontrola-pred-m1.md). Dvě místa, kde si zdroje odporují, jsou pojmenovaná v kap. 6, nikoli srovnaná potichu. Prezentace žádný artefakt nemění a není zdrojem pravdy. |
 
 Tento dokument není sada slajdů. Je to podklad, podle kterého se u milníku mluví a ukazuje **přímo do souborů v repozitáři**. Každá kapitola končí řádkem *Ukázat*, který říká, co otevřít na plátně.
@@ -182,7 +183,7 @@ Zbylé nálezy z kontroly před M1 (N1–N6, N8–N12) jsou opravené ve čtyře
 
 Souhrnná tabulka v kap. 7 katalogu dává správné **počty** (2 funkční, 1 nefunkční a 1 legislativní požadavek ve stavu *částečně*), ale navazující seznam je **jmenuje jinak** než sloupec *Stav* v kap. 2 až 4 téhož dokumentu: uvádí F33 a N5, zatímco sloupec *Stav* má jako *částečně* označené **F16 a N9**. Matice, která se z těch sloupců generuje, ukazuje F16, F24, N9 a L5.
 
-Tahle prezentace se drží sloupce *Stav*, protože ten je zdrojem i pro matici. Srovnání jmen v kap. 7 katalogu patří do oprav před M3; tato prezentace žádný artefakt nemění.
+**Mezitím opraveno.** Katalog je ve verzi 0.9: jmenný seznam nově uvádí F16 a N9 a je ověřený skriptem proti sloupci *Stav*, stejně jako počty. Prezentace se drží sloupce *Stav*, protože ten je zdrojem i pro matici — teď už se obojí shoduje. Za zmínku to stojí i tak: je to přesně ta třída chyby, kvůli které se matice generuje a nepíše ručně, a našla se při přípravě tohoto milníku.
 
 **Ukázat:** [katalog-pozadavku.md](../03-pozadavky/katalog-pozadavku.md), kap. 7 (souhrn) a kap. 6 (otevřené otázky OT23–OT26); pak [kontrola-pred-m1.md](../01-rizeni/kontrola-pred-m1.md), kap. 7.
 
