@@ -1,13 +1,18 @@
 @startuml uc-diagram
-' Use Case diagram IS autobazar, verze 0.1 (#9)
+' Use Case diagram IS autobazar, verze 0.2 (#9, CR-01)
 ' Případy užití a jejich trasování na požadavky: 04-pripady-uziti/pripady-uziti.md
+' v0.3 | 2026-11-26 | Odpovědi zákazníka k CR-01: aktérem UC30 je seniorní
+'        obchodník (CR-01/1), vrácení zálohy smí jen majitel (CR-01/2).
+'        Nepotvrzený aktér "Oprávněná osoba" odstraněn.
+' v0.2 | 2026-11-26 | Doplněny UC29 a UC30 ze změny zadání CR-01
+'        (../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md).
 
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam actorStyle awesome
 
-title IS autobazar – diagram případů užití (v0.1)
+title IS autobazar – diagram případů užití (v0.3)
 
 actor "Obchodník" as Obch
 actor "Seniorní\nobchodník" as Sen
@@ -43,6 +48,8 @@ rectangle "IS autobazar" {
     usecase "Podržet vozidlo\npro zájemce" as UC10
     usecase "Naplánovat\nzkušební jízdu" as UC11
     usecase "Vyřídit vypršelé\npodržení" as UC12
+    usecase "Rozhodnout o vypršelé\nrezervaci se zálohou" as UC29
+    usecase "Vypořádat zálohu" as UC30
     usecase "Potvrdit termín\nprohlídky" as UC13
   }
 
@@ -96,6 +103,8 @@ Obch -- UC25
 ' --- Seniorní obchodník (navíc oproti obchodníkovi)
 Sen -- UC08
 Sen -- UC21
+Sen -- UC29
+Sen -- UC30
 
 ' --- Majitel (navíc oproti seniornímu obchodníkovi)
 Maj -- UC24
@@ -122,5 +131,17 @@ UC19 ..> UC20 : <<include>>
 UC02 ..> UC01 : <<extend>>\n[komisní prodej]
 UC21 ..> UC19 : <<extend>>\n[zákazník žádá slevu]
 UC22 ..> UC19 : <<extend>>\n[zákazník nabízí\nvozidlo na protiúčet]
+UC29 ..> UC12 : <<extend>>\n[rezervace má zaplacenou\nnevypořádanou zálohu]
+
+note bottom of UC30
+  Samostatný úkon (F33).
+  Nevzniká automaticky zrušením
+  rezervace v UC29.
+  Vypořádává seniorní obchodník;
+  vrátit zálohu smí jen majitel (CR-01/2).
+  OT23: po marném uplynutí 30 dní záloha
+  propadá — zda úkon provede systém sám,
+  není určeno.
+end note
 
 @enduml

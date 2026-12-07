@@ -76,7 +76,7 @@ Následujících 23 UC zůstává v celkovém diagramu a seznamu. Odkaz z vybran
 | UC04 Zapsat náklad na vozidlo, UC06 Vyhledat vozidlo | Důležité podpůrné funkce, ale neřeší přímo vznik a splnění příslibu. Jejich požadavky a otevřená oprávnění zůstávají v katalogu. |
 | UC07 Sjednat výkupní cenu, UC08 Schválit výkupní cenu nebo cenu protiúčtu | Podpůrná cenová agenda. Vazby na dostupnost a protiúčet se zohlední v UC05 a UC19, bez samostatné specifikace schvalovacího procesu. |
 | UC11 Naplánovat zkušební jízdu | Specifický druh domluvy. UC09 zachytí evidenci domluvy, nikoli celý kalendář a plánování jízdy. Rozsah osobních údajů zůstává otevřený. |
-| UC12 Vyřídit vypršelé podržení | Navazuje na UC10 a patří do activity diagramu rezervace. Pro M1 se nevypracuje samostatná podrobná specifikace; odpovědnost za kontakt a pravidla po vypršení zůstávají v OT12. |
+| UC12 Vyřídit vypršelé podržení | **Platilo pro M1.** Pro M1 se samostatná podrobná specifikace nevypracovala; UC navazoval na UC10 a patřil do activity diagramu rezervace. Změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) z něj udělala místo, kde se průběh dělí podle zaplacené zálohy, proto vlastní specifikaci dostal — viz poznámka pod tabulkou. |
 | UC13 Potvrdit termín prohlídky, UC14 Prohlížet veřejnou nabídku, UC15 Poslat dotaz nebo domluvit prohlídku | Veřejný vstup do agendy. Výběr upřednostňuje interní koordinaci a dokončení závazku. Veřejná nabídka nadále musí respektovat F16 a otevřené F18/L4. |
 | UC16 Evidovat inzerci vozidla, UC17 Přiřadit e-mail k zákazníkovi a vozidlu, UC26 Zobrazit přehledy prodejů a marží | Navazují na požadavky priority S (F19, F20, F28). Pro M1 mají přednost základní procesy. |
 | UC18 Zobrazit historii zákazníka, UC27 Zobrazit historii změn vozidla | Jde o zpřístupnění evidovaných informací. Vybrané procesy musí zachovat dohledatelnost podle svých požadavků, ale samostatné zobrazovací scénáře se nerozpracují. |
@@ -84,4 +84,12 @@ Následujících 23 UC zůstává v celkovém diagramu a seznamu. Odkaz z vybran
 | UC24 Zaevidovat platbu | Samostatná agenda s otevřenými způsoby plateb, oprávněními a účetní integrací (OT1, OT3, OT6). UC19/UC23 zachytí hranici a potřebnou návaznost bez domýšlení platebního procesu. |
 | UC25 Zobrazit upozornění | Podpůrný přehled. Návaznosti na vypršení podržení a neúplné předání se zaznamenají u příslušných procesů, bez detailního scénáře přehledu. |
 | UC28 Spravovat uživatele a role | Provozní správa mimo hlavní obchodní průběh, navíc s nevalidovanými oprávněními (OT1). Oprávnění zůstávají podmínkou vybraných UC. |
+
+## 5. Změna výběru po CR-01 (26. 11. 2026)
+
+Výběr pěti klíčových UC byl rozhodnutím pro **M1** a nemění se zpětně. Změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) však přesunula těžiště jednoho rizika: co se stane po vypršení podržení, přestalo být jednou větou v F13 a stalo se rozhodovacím místem se dvěma větvemi, dvěma dalšími rolemi a nakládáním s cizími penězi.
+
+Proto k pěti specifikacím pro M1 přibývá šestá, [UC12](uc12-vyridit-vyprsele-podrzeni.md), a v témže dokumentu i dva nové případy užití **UC29 Rozhodnout o vypršelé rezervaci se zálohou** a **UC30 Vypořádat zálohu**. Ostatní položky tabulky v kapitole 4 platí beze změny.
+
+Důvod je stejný jako u původního výběru: podrobně se specifikuje tam, kde nesprávná analýza vede ke dvojímu příslibu nebo ke sporu se zákazníkem. CR-01 je přesně o tom.
 

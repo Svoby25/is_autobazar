@@ -2,6 +2,8 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Třída Podržení se slučuje do třídy Rezervace** — zákazník potvrdil, že podržení je rezervace bez zaplacené zálohy (CR-01/8). Tím je **OT12 uzavřena** a z modelu mizí poslední tečkovaný vztah u příslibů. Doplněny atributy podle odpovědí (zálohová faktura u Zálohy, propadnutí u Vypořádání). Připraveno s pomocí AI, sloučení odvozeno z jediné věty zákazníka a je nejvýraznější strukturální změnou modelu — patří proto do kontroly jako první. |
+| 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): dvě nové třídy (Vypořádání zálohy, Rozhodnutí o rezervaci), stav u Rezervace a Zálohy a **plná asociace Záloha — Rezervace** místo dosavadního tečkovaného vztahu „účinek neurčen“. Tím se uzavírá jedna ze dvou vazeb otevřené otázky OT12; vztah Podržení — Rezervace zůstává tečkovaný (OT22). Připraveno s pomocí AI, každá nová odpovědnost ověřena proti konkrétní větě dopisu zákazníka. **Zákazník o zapracování CR-01 zatím nerozhodl.** |
 | 0.1 | 12. 11. 2026 | Jan Svoboda | První verze (#16). Doprovodný text k [doménovému diagramu tříd](../diagrams/trid-domenovy.svg), na který diagram odkazuje: odpovědnosti tříd, zdroje atributů, omezení modelu a vysvětlení poznámek P1–P3 a Q1–Q4 z diagramu. Připraveno s pomocí AI, každá odpovědnost ověřena proti konkrétnímu požadavku, scénáři nebo odpovědi zákazníka; co se ověřit nedalo, je vedeno jako otevřená otázka v kap. 5. |
 
 ## 1. K čemu model slouží
@@ -35,10 +37,10 @@ Každá třída má jednu až dvě věty o tom, za co v systému odpovídá, a z
 | --- | --- | --- |
 | **Zájemce** | Zastupuje člověka, který projevil zájem o konkrétní vozidlo, ale zatím nekoupil. Umožňuje dohledat, komu se co slíbilo, i když obchodník chybí. | F10, F12, O6, O7 |
 | **Domluva** | Zaznamenává jednotlivou dohodu se zájemcem — prohlídku, zkušební jízdu, podržení, zálohu, podpis — včetně toho, kdo ji sjednal a kdy. Je to paměť firmy místo paměti obchodníka. | F10, O6, [UC09](../04-pripady-uziti/uc09-zaevidovat-zajemce-a-domluvu.md) |
-| **Podržení** | Zvláštní druh domluvy, který nese **sjednanou dobu platnosti**. Od ostatních domluv se liší tím, že vytváří závazek vůči zájemci. | F11, O6, [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md) |
-| **Rezervace** | Drží informaci, že vozidlo je v daném okamžiku slíbeno jednomu zájemci. Zodpovídá za pravidlo, že platná rezervace je u vozidla nejvýše jedna. | F12, O7 |
+| **Rezervace** | Jediný závazek vůči zájemci: že vozidlo je drženo právě pro něj po **individuálně sjednanou dobu**, a v jakém je ten závazek stavu — *platná*, *k dořešení*, *ukončená*. Zodpovídá za pravidlo, že platná rezervace je u vozidla nejvýše jedna; rezervace *k dořešení* blokuje stejně jako platná. Bez zaplacené zálohy se jí v provozu říká **podržení**. | F11, F12, F30, O6, O7, CR-01, CR-01/8, [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md) |
+| **Rozhodnutí o rezervaci** | Zaznamenává, že majitel nebo seniorní obchodník rozhodl o prodloužení nebo zrušení vypršelé rezervace se zaplacenou zálohou — co rozhodl, kdo a kdy. Existuje proto, že zákazník takové rozhodnutí vědomě odebral obchodníkovi. | F32, CR-01, [UC29](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) |
 | **Pořadí zájemců** | Udržuje frontu dalších zájemců u jednoho vozidla, aby po zániku závazku bylo komu vozidlo nabídnout. Pořadí patří vozidlu, ne zájemci. | F12, F13, O7 |
-| **Obchodník** | V modelu vystupuje jako autor záznamu — u koho je vidět, kdo domluvu sjednal a kdo změnu provedl. Role a oprávnění model nemodeluje. | F10/3, F29 |
+| **Obchodník** | V modelu vystupuje jako autor záznamu — u koho je vidět, kdo domluvu a kdo rezervaci sjednal a kdo změnu provedl. Role a oprávnění model nemodeluje. | F10/3, F29, F31/1 |
 
 ### 2.3 Prodej a předání
 
@@ -50,7 +52,8 @@ Každá třída má jednu až dvě věty o tom, za co v systému odpovídá, a z
 | **Kontrolní seznam před předáním** | Odpovídá za to, že se vozidlo nepředá bez potřebných podkladů. Dokud není splněný, systém blokuje přechod do stavu *Předáno*. | F23, [UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) E23.2 |
 | **Technický průkaz** | Doklad o vozidle, který je nutný k prodeji a předání a je položkou kontrolního seznamu. | F3, F23 |
 | **Sleva** | Zaznamenává snížení prodejní ceny včetně toho, kdo ji zadal, kdy a v jaké výši. Existuje proto, aby slevy nebyly mimo kontrolu. | F25, O2, O16 |
-| **Záloha** | Zaznamenává platbu přijatou předem v souvislosti s prodejem vozidla. | F10, F24, O6 |
+| **Záloha** | Zaznamenává platbu přijatou předem v souvislosti s prodejem vozidla a drží její stav: *zaplacená* a zda už byla *vypořádaná*. Podle tohoto stavu se po vypršení rezervace rozhoduje, co se s vozidlem stane. | F10, F24, F34, O6, CR-01 |
+| **Vypořádání zálohy** | Dokládá, že nevypořádaná záloha byla uzavřena — kým, kdy a jakým způsobem: započtením do kupní ceny, vrácením zájemci, nebo propadnutím. Je to **samostatný záznam**, ne změna zálohy: původní údaje o úhradě zůstávají nedotčené, protože zákazník nechce „automatické vracení peněz ani ztrátu původních údajů o úhradě“. | F33, F35, CR-01, CR-01/1, CR-01/2, [UC30](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) |
 
 ## 3. Co model záměrně nezachycuje
 
@@ -78,13 +81,20 @@ Atributy jsou jen ty, které vyplývají ze zadání nebo ze scénářů.
 | Komisní prodej | minimální prodejní cena, marže | F8, O3, O5 |
 | Protiúčet | cena protiúčtu | F9 |
 | Domluva | druh domluvy, obsah domluvy, sjednáno kdy | F10, O6 |
-| Podržení | platnost do | F11, O6 |
-| Rezervace | platnost | F12 |
+| Rezervace | platnost do | F11, F12, O6 — po sloučení s Podržením (CR-01/8) |
 | Kupní smlouva | podepsána | F22, O12 |
 | Předávací protokol | technický stav, tachometr, odkaz na doklad STK | L6 |
 | Kontrolní seznam | podepsaná smlouva, technický průkaz, plná moc u komise, zaplaceno, identifikace zákazníka | F23 |
 | Sleva | výše, zadána kdy | F25 |
 | Záloha | částka | F24 |
+| Záloha | uhrazeno kdy, způsob úhrady | F33/2 — údaje, které musí po zrušení rezervace zůstat beze změny |
+| Záloha | stav (zaplacená / vypořádaná) | F34, CR-01 |
+| Záloha | zálohová faktura | F34, CR-01/4 — doklad, bez kterého záloha není zaplacená |
+| Rezervace | stav (platná / k dořešení / ukončená) | F30, F35, CR-01 |
+| Rozhodnutí o rezervaci | druh (prodloužení / zrušení), rozhodnuto kdy | F32, CR-01 |
+| Vypořádání zálohy | způsob vypořádání, vypořádáno kdy | F33, CR-01 |
+
+Po [odpovědích zákazníka](../06-zmeny/odpovedi-zakaznika-k-cr-01.md) mají atributy ze změny CR-01 i své hodnoty: způsob vypořádání je **započtení do kupní ceny, vrácení zájemci, nebo propadnutí** (CR-01/2), stav zálohy se opírá o **zálohovou fakturu s potvrzením o přijetí platby** (CR-01/4). Model hodnoty vyjmenovává v poznámkách, ne jako výčtové typy — na doménové úrovni to stačí a konsolidovaný model (#23) je převede do plné UML notace.
 
 **Pořizovací cena** je jediný odvozený atribut (značený `/`). Způsob výpočtu marže u komisního prodeje zadání nepopisuje, proto marže u Komisního prodeje odvozená není — je to zadaná hodnota.
 
@@ -109,17 +119,27 @@ Atributy jsou jen ty, které vyplývají ze zadání nebo ze scénářů.
 | **Q3** | Kdy se vozidlo přijaté na protiúčet stává majetkem autobazaru, jak se počítá doplatek a co se stane s novým záznamem, když se prodej zruší? | `Protiúčet -- Vozidlo`, `Kupní smlouva -- Protiúčet` | Model zakládá přijaté vozidlo jako nové, ale okamžik převodu vlastnictví neurčuje. |
 | **Q4** | Patří doklad (plná moc, technický průkaz, předávací protokol) k vozidlu, ke smlouvě, nebo ke komisní dohodě? Zadání dokládá jen to, že existovat musí. | `Komisní prodej -- Plná moc`, `Vozidlo -- Technický průkaz`, `Kupní smlouva -- Předávací protokol` | Vazby dokladů jsou v modelu vedeny tak, jak je vyžadují scénáře, ne jako potvrzené pravidlo. |
 
-### 5.3 OT12 — podržení, rezervace a záloha
+### 5.3 OT12 — podržení, rezervace a záloha (uzavřeno)
 
 Diagram vede mezi **Podržením a Rezervací** tečkovaný vztah s popiskem „vztah nevyjasněn“ a mezi **Zálohou a Rezervací** vztah „účinek neurčen“. Je to nejdůležitější otevřené místo celého modelu.
 
-Zákazník na OT12 odpověděl: *„Auta mají přiřazeného obchodního zástupce, ten to vše řeší.“* Odpověď určuje **odpovědnou osobu, nikoli chování systému** — neříká, zda je podržení a rezervace totéž, ani zda přijetí zálohy zakládá rezervaci. Model proto:
+První odpověď na OT12 zněla: *„Auta mají přiřazeného obchodního zástupce, ten to vše řeší.“* Určovala **odpovědnou osobu, nikoli chování systému**, a model proto musel od týdne 4 nechávat vztah Podržení — Rezervace tečkovaný a netvrdit, že jde o totéž.
 
-- vede Podržení jako **specializaci Domluvy**, protože to z F10 a F11 plyne jednoznačně,
-- vede Rezervaci jako **samostatnou třídu**, protože F12 mluví o stavu vozidla vůči jedinému zájemci,
-- **netvrdí, že jde o totéž**, a oba vztahy nechává tečkované.
+**Doplňující otázka k CR-01 to uzavřela.** Zákazník odpověděl: *„Podržení je jen na slovo bez zálohy“* (CR-01/8). Z toho plyne, že nejde o dva pojmy, ale o jeden závazek se dvěma provozními názvy. Model se podle toho mění:
 
-Dokud zákazník neodpoví konkrétněji, nelze model v tomto místě uzavřít. Totéž platí pro otázku Q9.1 ve specifikaci [UC09](../04-pripady-uziti/uc09-zaevidovat-zajemce-a-domluvu.md) a P6 ve specifikaci [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md).
+- **Podržení přestává být samostatnou třídou** a slučuje se do třídy Rezervace. Atribut *platnost do* přechází na Rezervaci.
+- **Rezervace je jediný závazek** vůči zájemci. Podržení je její podoba bez zaplacené zálohy; rozlišuje se tím, zda u ní visí Záloha.
+- **Oba tečkované vztahy u příslibů mizí.** Vztah *Podržení .. Rezervace* zaniká spolu s třídou, vztah *Záloha .. Rezervace* se stal plnou asociací už ve verzi 0.2.
+- Záznam o tom, co bylo se zájemcem sjednáno, zůstává u **Domluvy** druhu *podržení* nebo *záloha* (F10). Domluva je jednání, Rezervace je závazek, který z něj vznikne přes [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md).
+
+Sloučení tříd je **nejvýraznější strukturální změna modelu** a opírá se o jedinou větu zákazníka. Při kontrole je na ni proto potřeba se podívat jako na první.
+
+**Co na tom změnila CR-01 (26. 11. 2026).** Zákazník poprvé mluví o záloze, která je „k rezervaci zaevidována“, a odvozuje od jejího stavu chování systému. Z toho plyne:
+
+- vazba **Záloha — Rezervace** přestává být nevyjasněná. V diagramu je nově plná asociace `Rezervace "0..1" -- "0..*" Záloha` a popisek „účinek neurčen“ zmizel;
+- vazba **Podržení — Rezervace** zůstává tečkovaná. Dopis obě slova používá zaměnitelně a rozlišuje případy jen podle zálohy, což je silný náznak, že jde o jeden pojem — ale náznak není odpověď. Je zapsán jako otevřená otázka **OT22**.
+
+Uzavírají se tím i navazující otázky: **Q9.1** ve specifikaci [UC09](../04-pripady-uziti/uc09-zaevidovat-zajemce-a-domluvu.md) a **P6** ve specifikaci [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md). Otevřené u příslibů zůstává jediné, a to mimo strukturu modelu: kdo provede propadnutí zálohy po 30 dnech (OT23) a o co se propadnutí opírá právně (OT24, L9).
 
 ## 6. Ověření proti scénářům
 
@@ -134,6 +154,13 @@ Model unese situace, kvůli kterým vznikl:
 | Protiúčet i u komisního vozidla ([UC19](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) A19.3) | Protiúčet visí na Kupní smlouvě, ne na typu prodávaného vozidla |
 | Blokace předání bez podkladů ([UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md) E23.2) | Kontrolní seznam s pěti položkami navázaný na Kupní smlouvu |
 | Dohledatelnost autora a času (F10/3, F29) | `Obchodník 1 -- 0..* Domluva : zaznamenal` |
+| Upozornění obchodníkovi, který rezervaci sjednal (F13/1, F31/1) | `Obchodník 1 -- 0..* Rezervace : sjednal` — vazba, kterou dřív Podržení dědilo z Domluvy |
+| Vypršelá rezervace se zálohou se neuvolní ([UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) A12.1, F30) | `Rezervace.stav` rozlišuje *platná* a *k dořešení*; stav vozidla se nemění |
+| Rozlišení podržení a rezervace se zálohou (F13, F30, CR-01/8) | Jedna třída Rezervace; rozhoduje, zda u ní visí Záloha ve stavu *zaplacená, nevypořádaná* |
+| Propadnutí zálohy po 30 dnech ([UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) A12.7, F35) | Vypořádání zálohy se způsobem *propadnutí*; záloha i po něm drží původní údaje o úhradě |
+| Rozhodnutí jiné role než autora rezervace ([UC29](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md), F32) | `Rezervace 1 -- 0..* Rozhodnutí o rezervaci`; roli rozhodujícího model nemodeluje, drží ji kap. 3 zadání |
+| Zrušení rezervace nemění zálohu ([UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) A12.3, F33) | Vypořádání zálohy je **samostatná třída**, ne atribut Zálohy; zrušení rezervace se jí nedotkne |
+| Záloha zůstane otevřená i po uvolnění vozidla ([UC12](../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md) A12.4) | Záloha visí na Rezervaci a Zákazníkovi, ne na aktuálním stavu Vozidla |
 
 Situace, které model **neunese a ani nemá**: evidence platby, správa uživatelů a inzerce. Patří do navazujících UC mimo výběr pro M1.
 
@@ -143,3 +170,4 @@ Situace, které model **neunese a ani nemá**: evidence platby, správa uživate
 - **Slovník:** [slovnik-pojmu.md](../03-pozadavky/slovnik-pojmu.md), kapitola 12 obsahuje srovnání názvů tříd s pojmy.
 - **Scénáře:** specifikace [UC05](../04-pripady-uziti/uc05-zmenit-stav-vozidla.md), [UC09](../04-pripady-uziti/uc09-zaevidovat-zajemce-a-domluvu.md), [UC10](../04-pripady-uziti/uc10-podrzet-vozidlo.md), [UC19 a UC23](../04-pripady-uziti/uc19-uc23-prodej-a-predani.md).
 - **Navazuje:** sekvenční diagramy (#21), konsolidovaný model tříd v plné UML notaci (#23).
+- **Změna, která model rozšířila:** [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a její [analýza dopadu](../06-zmeny/analyza-dopadu-cr-01.md).

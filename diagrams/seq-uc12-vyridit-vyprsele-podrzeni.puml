@@ -1,8 +1,14 @@
 @startuml
+' v0.3 | 2026-11-26 | Odpovědi zákazníka k CR-01: lhůta 30 dní s týdenní
+'        připomínkou a propadnutím (A12.7, F35), tři způsoby vypořádání
+'        a role u nich. Podržení sloučeno do Rezervace (CR-01/8).
+' v0.2 | 2026-11-26 | Doplněna větev se zaplacenou nevypořádanou zálohou
+'        podle změny zadání CR-01 (../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md):
+'        rozhodnutí majitele / seniorního obchodníka (UC29) a samostatné
+'        vypořádání zálohy (UC30). UC12 má nově vlastní specifikaci.
 ' v0.1 | 2026-11-19 | Návrh s pomocí AI; kontrola týmem čeká.
-' Scénář: ../04-pripady-uziti/uc10-podrzet-vozidlo.md — alternativa A6 a kap. 6 (F13)
-' Pozn.: UC12 nemá vlastní specifikaci, navazuje na UC10.
-title UC12: Vyřídit vypršelé podržení
+' Scénář: ../04-pripady-uziti/uc12-vyridit-vyprsele-podrzeni.md
+title UC12: Vyřídit vypršelé podržení\nvčetně UC29 a UC30 (CR-01)
 skinparam defaultFontName Arial
 skinparam shadowing false
 skinparam sequenceParticipantBackgroundColor #EDF4FA
@@ -10,57 +16,157 @@ skinparam sequenceParticipantBorderColor #35536B
 skinparam NoteBackgroundColor #FFF5D6
 
 actor "Obchodník" as O
-participant "Podržení" as P
+actor "Majitel /\nseniorní obchodník" as S
 participant "Rezervace" as R
+participant "Záloha" as ZAL
 participant "Vozidlo" as V
 participant "Pořadí zájemců" as PO
-participant "Zájemce" as Z
+actor "Zájemce" as Z
 
-note over O, P
-  Předpoklad: u Podržení uplynula "platnost do".
-  Mechanismus upozornění obchodníka (F13, F27)
+note over O, R
+  Předpoklad: u Rezervace uplynula "platnost do".
+  CR-01/8: podržení je rezervace bez zaplacené zálohy —
+  jedna třída, ne dvě (OT12 uzavřena).
+  Mechanismus upozornění obchodníka (F13, F27, F31)
   není v doménovém modelu zachycen.
 end note
 
-O -> P : ověřit vypršení(platnost do)
-P --> O : podržení vypršelo
+O -> R : ověřit vypršení(platnost do)
+R --> O : platnost rezervace uplynula
 
-O -> R : ukončit platnost rezervace()
-note right of R
-  Ukončená rezervace zůstává
-  v historii rezervací vozidla (0..*).
-end note
+O -> R : zjistit stav zálohy u rezervace()
+R -> ZAL : je zaplacená a dosud nevypořádaná? (F34)
+ZAL --> R : stav zálohy
 
-O -> V : zjistit dalšího zájemce()
-V -> PO : získat prvního čekajícího()
+alt Bez zaplacené nevypořádané zálohy (dosavadní postup, F13)
 
-alt V pořadí čeká další zájemce (hlavní scénář)
-  PO --> V : další Zájemce
-  V --> O : kontakt na dalšího zájemce
+  O -> R : ukončit platnost rezervace()
+  note right of R
+    Ukončená rezervace zůstává
+    v historii rezervací vozidla (0..*).
+  end note
 
-  O -> Z : nabídnout vozidlo (kontakt mimo systém)
+  O -> V : zjistit dalšího zájemce()
+  V -> PO : získat prvního čekajícího()
 
-  alt Zájemce má zájem
-    Z --> O : potvrzení zájmu
-    O -> PO : odebrat čekajícího(Z)
-    O -> P : založit nové Podržení(V, Z, platnost do)
-    O -> R : založit novou Rezervace(V, Z, platnost)
-    note right of V
-      Vozidlo zůstává ve stavu "Rezervováno".
-    end note
-  else Zájemce odmítl (nešťastný průběh)
-    Z --> O : odmítnutí
-    O -> PO : odebrat čekajícího(Z)
-    note right of PO
-      Obchodník může postup opakovat
-      pro dalšího v pořadí, nebo vozidlo uvolnit.
-    end note
+  alt V pořadí čeká další zájemce (hlavní scénář)
+    PO --> V : další Zájemce
+    V --> O : kontakt na dalšího zájemce
+
+    O -> Z : nabídnout vozidlo (kontakt mimo systém)
+
+    alt Zájemce má zájem
+      Z --> O : potvrzení zájmu
+      O -> PO : odebrat čekajícího(Z)
+      O -> R : založit novou Rezervaci(V, Z, platnost do)
+      note right of V
+        Vozidlo zůstává ve stavu "Rezervováno".
+        Nová rezervace nevzniká automaticky —
+        prochází znovu UC10 (F13/3).
+      end note
+    else Zájemce odmítl (nešťastný průběh)
+      Z --> O : odmítnutí
+      O -> PO : odebrat čekajícího(Z)
+      note right of PO
+        Obchodník může postup opakovat
+        pro dalšího v pořadí, nebo vozidlo uvolnit.
+      end note
+    end
+
+  else Pořadí zájemců je prázdné (alternativní scénář)
+    PO --> V : nikdo nečeká
+    V --> O : pořadník je prázdný
+    O -> V : změnit stav na "Připraveno k prodeji"
+    V --> O : vozidlo uvolněno k prodeji
   end
 
-else Pořadí zájemců je prázdné (alternativní scénář)
-  PO --> V : nikdo nečeká
-  V --> O : pořadník je prázdný
-  O -> V : změnit stav na "Připraveno k prodeji"
-  V --> O : vozidlo uvolněno k prodeji
+else Se zaplacenou nevypořádanou zálohou (CR-01 — A12.1, F30)
+
+  R -> R : stav := "k dořešení"
+  R --> O : upozornění na vypršelou rezervaci (F31/1)
+  note right of R
+    F30: rezervace se neukončí,
+    vozidlo zůstává "Rezervováno"
+    a nenabízí se dalšímu zájemci.
+    Pořadí zájemců zůstává zachované.
+    Blokuje vznik jiné rezervace
+    stejně jako platná (F30/3).
+  end note
+
+  O -> R : vést v přehledu k dořešení (F31/2)
+  R --> O : připomínka jednou týdně (F35/1)
+  note right of O
+    CR-01/3: lhůta 30 dní. U případu je vidět,
+    kolik dní zbývá (F35/2).
+  end note
+
+  == Rozhodnutí: UC29 (F32) ==
+
+  S -> R : otevřít případ k dořešení
+  R --> S : vozidlo, zájemce, datum vypršení,\nčástka zálohy, pořadí zájemců
+
+  alt Prodloužení (A12.2)
+    S -> R : prodloužit(nová platnost do)
+    R -> R : stav := "platná"
+    R --> S : rezervace prodloužena (F32/4)
+    note right of R
+      Záloha se nemění.
+      Vozidlo zůstává "Rezervováno".
+    end note
+
+  else Nikdo nerozhodne do 30 dní (A12.7, F35/3)
+    R -> R : stav := "ukončená"
+    R -> ZAL : propadnutí
+    ZAL --> R : záloha propadla
+    note right of ZAL
+      OT23: zda propadnutí provede systém sám,
+      nebo ho zaznamená seniorní obchodník,
+      zákazník neurčil. Diagram proto ukazuje
+      výsledný stav, ne odpovědnou osobu.
+      OT24 / L9: právní opora propadnutí neověřena.
+    end note
+    R -> V : uvolnit vozidlo do prodeje
+
+  else Zrušení (A12.3)
+    S -> R : zrušit rezervaci()
+    R -> R : stav := "ukončená"
+    R --> S : rozhodnutí uloženo (druh, autor, čas — F32/3)
+
+    R -> ZAL : ponechat beze změny
+    note right of ZAL
+      F33/1, F33/2: záloha se nevrací
+      ani nemění, zůstává nevypořádaná.
+      Částka, datum a způsob úhrady
+      zůstávají zachovány.
+    end note
+
+    S -> V : uvolnit vozidlo a pokračovat\npodle dosavadního postupu
+    note right of V
+      P12.2 / OT17: tým předpokládá uvolnění
+      hned po zrušení, zákazník to neurčil.
+    end note
+
+    == Vypořádání zálohy: UC30 (F33) ==
+
+    S -> ZAL : vypořádat(způsob, kdy)
+    ZAL --> S : záloha vypořádána (F33/4)
+    note right of ZAL
+      Samostatný úkon, nespouští ho zrušení
+      rezervace (F33/3, chybový scénář E12.3).
+      Způsob: započtení / vrácení / propadnutí (F33/5).
+      Vypořádává seniorní obchodník;
+      vrátit zálohu smí jen majitel (F33/6).
+      OT25: eviduje se důvod? OT26: majitel
+      vrácení provede, nebo jen schválí?
+    end note
+  end
 end
+
+legend bottom
+  Žluté poznámky: otevřené otázky a předpoklady k potvrzení.
+  Větev se zálohou pochází ze změny zadání CR-01,
+  o jejímž zapracování zákazník zatím nerozhodl.
+  Lhůta 30 dní, týdenní připomínka a propadnutí: odpověď CR-01/3.
+  Scénáře: UC12 (hlavní scénář, A12.1 až A12.3, A12.7), UC29 a UC30.
+endlegend
 @enduml

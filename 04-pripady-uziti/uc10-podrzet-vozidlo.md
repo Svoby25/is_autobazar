@@ -2,6 +2,8 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Uzavřeny P3 i P6** — podržení je rezervace bez zaplacené zálohy (CR-01/8) a záloha se při zrušení vypořádává samostatně (CR-01/1, CR-01/2). Doplněna lhůta 30 dní v alternativě A6. Vznik podržení se nemění. |
+| 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): alternativa A6 se dělí podle zaplacené zálohy, předpoklad P3 je částečně zodpovězen a doplněny odkazy na novou specifikaci [UC12](uc12-vyridit-vyprsele-podrzeni.md). Vznik podržení se nemění. Připraveno s pomocí AI, každá úprava ověřena proti konkrétní větě dopisu zákazníka. |
 | 0.1 | 12. 11. 2026 | Jan Svoboda | První verze specifikace (#11). Doprovodný text k [activity diagramu rezervace](../diagrams/activity-rezervace.svg), na který diagram odkazuje. Scénáře odvozeny z F10–F13, N5 a odpovědí O6, O7, OT12 a OT13. Připraveno s pomocí AI, každý krok ověřen proti konkrétnímu požadavku nebo odpovědi zákazníka; co se ověřit nedalo, je vedeno jako otevřená otázka v kap. 8. |
 
 Tento UC je jádro hlavního problému ze zadání: **neslíbit stejné vozidlo dvěma zájemcům**. Proto je popsaný podrobněji než ostatní a má vlastní activity diagram.
@@ -51,11 +53,16 @@ Krok 6 je vědomě oddělený od kroku 3. Mezi zobrazením stavu a uložením m�
 
 **A3 — Prodloužení nebo změna doby platnosti.** Obchodník se se zájemcem domluví na jiné době platnosti stávajícího podržení. Systém uloží novou platnost a zaznamená autora a čas změny (F29). Zda smí platnost měnit i jiný obchodník než ten, který podržení sjednal, zadání neurčuje (P4).
 
-**A4 — Zrušení podržení zájemcem.** Zájemce o vozidlo přestal mít zájem. Obchodník ověří zájemce a dotčený platný závazek, zapíše zrušení včetně autora a času a ukončí platnost závazku. Vozidlo přestává být rezervované. Pokud u vozidla čeká další zájemce, pokračuje se podle A5. Vrácení případné zálohy tento UC neřeší (P3).
+**A4 — Zrušení podržení zájemcem.** Zájemce o vozidlo přestal mít zájem. Obchodník ověří zájemce a dotčený platný závazek, zapíše zrušení včetně autora a času a ukončí platnost závazku. Vozidlo přestává být rezervované. Pokud u vozidla čeká další zájemce, pokračuje se podle A5. Vrácení případné zálohy tento UC neřeší (P3); podle F33 se záloha nevrací automaticky a vypořádává se samostatně (UC30).
 
 **A5 — Vozidlo se nabízí dalšímu zájemci v pořadí.** Po zániku závazku systém nabídne vozidlo dalšímu zájemci v pořadí (F13/2). **Nová rezervace nevzniká automaticky** — nové podržení prochází znovu tímto UC. Kontakt na dalšího zájemce řeší přiřazený obchodník; podle odpovědi na OT13 může v minimální verzi komunikace probíhat mimo systém.
 
-**A6 — Vypršení platnosti.** Uplynula sjednaná doba podržení. Systém upozorní obchodníka, který podržení sjednal (F13/1), a ukončí platnost závazku. Celý tento průběh je samostatný případ užití UC12; zde je uveden kvůli návaznosti.
+**A6 — Vypršení platnosti.** Uplynula sjednaná doba podržení. Systém upozorní obchodníka, který podržení sjednal (F13/1). Co se stane dál, závisí podle [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) na tom, zda je k rezervaci zaevidována zaplacená a dosud nevypořádaná záloha:
+
+- **bez zaplacené zálohy** systém platnost závazku ukončí a vozidlo nabídne dalšímu zájemci v pořadí (F13, dosavadní postup);
+- **se zaplacenou nevypořádanou zálohou** systém závazek neukončí, vozidlo neuvolní a rezervaci vede ve stavu *k dořešení*, dokud o ní nerozhodne majitel nebo seniorní obchodník — nejdéle 30 dní, pak záloha propadá a vozidlo se uvolní (F30–F32, F35).
+
+Celý průběh je samostatný případ užití [UC12](uc12-vyridit-vyprsele-podrzeni.md); zde je uveden kvůli návaznosti.
 
 ## 5. Chybové scénáře
 
@@ -74,7 +81,7 @@ Krok 6 je vědomě oddělený od kroku 3. Mezi zobrazením stavu a uložením m�
 ## 6. Co tento UC vědomě neřeší
 
 - **Platby a zálohy.** Přijetí ani vrácení zálohy není součástí tohoto UC (UC24, F24).
-- **Vlastní vypršení podržení.** Patří do UC12, zde jen jako návaznost (A6).
+- **Vlastní vypršení podržení.** Patří do [UC12](uc12-vyridit-vyprsele-podrzeni.md), zde jen jako návaznost (A6). Totéž platí pro rozhodnutí o vypršelé rezervaci se zálohou (UC29) a vypořádání zálohy (UC30).
 - **Kontaktování dalšího zájemce.** Podle odpovědi na OT13 je na přiřazeném obchodníkovi a v minimální verzi může probíhat mimo systém.
 - **Prodej.** Podržení je příslib, ne prodej. Prodej řeší UC19.
 
@@ -90,20 +97,22 @@ Krok 6 je vědomě oddělený od kroku 3. Mezi zobrazením stavu a uložením m�
 | P2 (ukončení a uvolnění po zrušení) | P5 | Návrh týmu, zákazník nepotvrdil. |
 | OT12 | P6 | Vztah podržení, rezervace a zálohy. |
 
+Diagram má po [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) ve větvi vypršení dvě další žluté poznámky (stav *k dořešení* a vypořádání zálohy, OT15–OT18). Ty patří k [UC12](uc12-vyridit-vyprsele-podrzeni.md), ne k této specifikaci — jejich vysvětlení je v kapitolách 7 a 8 UC12.
+
 ## 8. Otevřené otázky a předpoklady
 
 | ID | Co je nejisté | Stav | Dopad |
 | --- | --- | --- | --- |
 | P1 | Systém odmítne neúplné údaje a platnost v minulosti. | předpoklad týmu | E2, E3 |
 | P2 | Podle jakého pravidla se řadí pořadí zájemců a lze s ním hýbat? Odpověď O7 říká jen, že pořadí existuje. | otevřeno | A1 |
-| P3 | Co se stane se zálohou při zrušení podržení? | otevřeno | A4 |
+| P3 | Co se stane se zálohou při zrušení podržení? | **zodpovězeno** — záloha se nevrací ani nemění automaticky; vypořádá ji samostatně seniorní obchodník započtením, vrácením (jen majitel), nebo propadnutím (F33, CR-01/1, CR-01/2). | A4, A6 |
 | P4 | Smí podržení změnit nebo zrušit i jiný obchodník než ten, který ho sjednal? | otevřeno | A3, A4 |
 | P5 | Po zrušení se závazek ukončí a vozidlo se uvolní. | předpoklad týmu | A4 |
-| P6 | Jak spolu souvisí podržení, rezervace a záloha? Odpověď na OT12 určuje odpovědnou osobu („přiřazený obchodní zástupce to řeší“), ne chování systému. Tato specifikace proto s podržením a rezervací pracuje jako s jedním platným závazkem a netvrdí, že jde o totéž. | otevřeno | Celý UC, model tříd |
+| P6 | Jak spolu souvisí podržení, rezervace a záloha? | **zodpovězeno** — „Podržení je jen na slovo bez zálohy“ (CR-01/8). Je to jeden závazek; podržení je jeho podoba bez zaplacené zálohy. Tato specifikace s nimi jako s jedním závazkem pracovala od začátku, takže se v ní nic měnit nemuselo. V [modelu tříd](../05-modely/domenovy-model.md) se třída Podržení slučuje do Rezervace. | Celý UC, model tříd |
 
 ## 9. Vazby na ostatní artefakty
 
 - **Předchozí UC:** UC09 (evidence zájemce a domluvy).
-- **Navazující UC:** UC12 (vypršelé podržení), UC05 (změna stavu), UC19 (prodej), UC24 (záloha).
+- **Navazující UC:** [UC12](uc12-vyridit-vyprsele-podrzeni.md) (vypršelé podržení, včetně UC29 a UC30), [UC05](uc05-zmenit-stav-vozidla.md) (změna stavu), [UC19](uc19-uc23-prodej-a-predani.md) (prodej), UC24 (záloha).
 - **Diagram:** [`diagrams/activity-rezervace.puml`](../diagrams/activity-rezervace.puml).
 - **Model tříd:** třídy Podržení, Rezervace, Pořadí zájemců v [doménovém modelu](../05-modely/domenovy-model.md).

@@ -2,6 +2,8 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): rozsah o F35, kontroly o týdenní připomínku a lhůtu 30 dní. Otázky 13–15 zodpovězeny, na jejich místo nastoupily dvě nové. |
+| 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): rozsah oblasti „Zájemci a rezervace“ se rozšiřuje o F30–F34 a přibyly tři otevřené otázky k vypořádání zálohy. Hranice systému se nemění — peníze systém eviduje, nevyplácí. Připraveno s pomocí AI. |
 | 0.1 | 22. 10. 2026 | Vedoucí (rentkova) | První verze. Převzato z přílohy v issue #7 beze změny obsahu, doplněna tabulka verzí a odkazy na navazující dokumenty. |
 
 Navazuje na [zadání v1.0](../02-zadani/zadani-v1.0.md) a [katalog požadavků](katalog-pozadavku.md). Pojmy jsou ve [slovníku](slovnik-pojmu.md). Dokument je podkladem pro hranici systému v Use Case diagramu (#9).
@@ -14,14 +16,14 @@ Systém představuje webovou aplikaci s interní částí pro zaměstnance a ve�
 |---|---|---|
 | Evidence vozidel | VIN, SPZ, stav, fotografie, doklady, náklady, marže, vyhledávání a životní cyklus | F1–F5 (M) |
 | Typy prodeje | Vlastní, komisní a protiúčtový prodej; schvalování cen | F6–F9 (M) |
-| Zájemci a rezervace | Evidence domluv, rezervací, pořadí zájemců, zkušebních jízd a kalendáře | F10–F14 (M) |
+| Zájemci a rezervace | Evidence domluv, rezervací, pořadí zájemců, zkušebních jízd a kalendáře; vyřízení vypršelé rezervace včetně rozhodnutí o rezervaci se zaplacenou zálohou a samostatného vypořádání zálohy | F10–F14, F30–F35 (M) |
 | Veřejná nabídka | Nabídka vozidel, dostupnost, dotazy a žádosti o prohlídku | F15–F18 (M) |
 | Externí inzerce | Evidence inzertních míst a upozornění na stažení | F19 (S) |
 | Komunikace | Firemní e-maily přiřazené k zákazníkům a vozidlům | F20 (S) |
 | Historie zákazníků | Zájem, domluvy, nákupy, doklady, poprodejní kontakty | F21 (M) |
 | Prodej | Smlouvy, předávací protokoly, kontrolní seznam, evidence plateb a slev | F22–F25 (M) |
 | Účetnictví | Napojení na existující účetní systém | F26 (M) |
-| Kontroly | Upozornění na rezervace, doklady, přepis a dlouho neprodaná vozidla | F27 (M) |
+| Kontroly | Upozornění na rezervace, doklady, přepis a dlouho neprodaná vozidla; týdenní připomínka případů k dořešení a lhůta 30 dní | F27, F31, F35 (M) |
 | Statistiky | Přehled prodejů, marží a výkonu obchodníků | F28 (S) |
 | Audit | Historie změn vozidel včetně uživatele a času | F29 (M) |
 
@@ -64,7 +66,7 @@ Jeden zaměstnanec může mít více rolí. Některá oprávnění účetní, pr
 | Firemní e-mailová služba | Načítání zpráv (F20) | Požadováno jako S; technické řešení neznámé |
 | Externí inzertní portály | Bez automatické integrace; pouze ruční evidence inzerce | Navržená hranice, potvrdit |
 | Registr silničních vozidel | Bez přímého napojení; pouze evidence a hlídání termínu | Přepis zajišťují zaměstnanci |
-| Banky / platební služby | Evidence plateb, nikoli potvrzené API | Přímé propojení není specifikováno |
+| Banky / platební služby | Evidence plateb, nikoli potvrzené API | Přímé propojení není specifikováno. Platí i pro vypořádání zálohy podle F33: systém eviduje, kdo ji vypořádal, kdy a jak, ale peníze nepřevádí. |
 | Původní tabulky | Zdroj pro ruční přepis dat | Potvrzeno zákazníkem |
 
 Do UC diagramu patří jako externí systémový aktér jen ten systém, který **přímo komunikuje** s navrhovanou aplikací. Samotná existence okolní služby nestačí.
@@ -83,6 +85,10 @@ Do UC diagramu patří jako externí systémový aktér jen ten systém, který 
 10. Kdo bude systém po předání spravovat a jaká podpora je požadována?
 11. Které funkce priority S budou schváleny v rámci rozpočtu?
 12. Potvrzuje zákazník, že se nebude vyvíjet vlastní účetní systém?
+13. ☑ Zálohu vypořádává seniorní obchodník, vrací ji jen majitel (OT15, OT16).
+14. ☑ Případ k dořešení má lhůtu 30 dní, poté záloha propadá a vozidlo se uvolní (OT18).
+15. Je propadnutí zálohy po 30 dnech úkon systému, nebo seniorního obchodníka (OT23)?
+16. Na čem propadnutí zálohy stojí právně a má ho zájemce předem odsouhlasené (OT24, L9)?
 
 ## 5. Pravidla pro UC diagram (týden 5)
 

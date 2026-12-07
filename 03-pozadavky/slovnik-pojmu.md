@@ -3,6 +3,8 @@
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
 | 0.1 | 22. 10. 2026 | Dokumentarista (JanotkaSim), Koordinátor (alesmares) | První verze. Sloučeny dva nezávislé návrhy slovníku z issue #6. Zdroje sjednoceny s konvencí [katalogu požadavků](katalog-pozadavku.md), odkazy Q1–Q29 přečíslovány na O1–O29. Sloučení provedeno s pomocí AI, obsah pojmů pochází od autorů výše. |
+| 0.4 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Uzavřena OT12:** podržení je rezervace bez zaplacené zálohy, pojmy *Podržení*, *Rezervace* a *Záloha* přestávají být otevřené. Doplněny pojmy *Propadnutí zálohy* a *Zálohová faktura*, upřesněno *Vypořádání zálohy*. Kapitola 12 upravena podle sloučení tříd Podržení a Rezervace (20 tříd). |
+| 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): tři nové pojmy (*Rezervace k dořešení*, *Vypořádání zálohy*, *Rozhodnutí o rezervaci*), upřesněné definice pojmů *Záloha* a *Rezervace* a aktualizovaná kapitola 12 (21 tříd místo 19). Pojmy *Podržení*, *Rezervace* a *Záloha* zůstávají se stavem **otevřeno**, protože CR-01 uzavírá jen vazbu zálohy na rezervaci, nikoli vztah podržení a rezervace (OT22). Připraveno s pomocí AI, každá definice odvozena z konkrétní věty dopisu zákazníka. |
 | 0.2 | 12. 11. 2026 | Jan Svoboda | Slovník sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model.md) (#17): doplněna kapitola 12 se srovnáním všech 19 tříd a u pojmů, na které zákazník mezitím odpověděl (OT2, OT4, OT7), upraven stav. Žádný pojem nebyl přejmenován — model i slovník používaly shodné názvy. Připraveno s pomocí AI, každá změna stavu ověřena proti odpovědi v kap. 6 [katalogu](katalog-pozadavku.md). |
 
 ## 1. Účel a pravidla
@@ -15,6 +17,8 @@ Sloupce mají stejný význam jako v [katalogu požadavků](katalog-pozadavku.md
   - *PZ* = [původní zadání](../02-zadani/zadani-puvodni.md),
   - *O1–O29* = odpověď zákazníka se stejným číslem v [otázkách a odpovědích](../02-zadani/otazky-a-odpovedi.md),
   - *F/N/L* = požadavek v [katalogu](katalog-pozadavku.md),
+  - *CR-01* = změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md),
+  - *CR-01/1–CR-01/8* = [odpověď zákazníka](../06-zmeny/odpovedi-zakaznika-k-cr-01.md) na doplňující otázky k CR-01,
   - *kap.* = kapitola [zadání v1.0](../02-zadani/zadani-v1.0.md),
   - *Tým* = doplnil tým.
 - **Stav** říká, nakolik je pojem ověřený:
@@ -61,10 +65,16 @@ Slovník je sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model
 | Zájemce | Osoba, která projevila zájem o konkrétní vozidlo, ale zatím nekoupila. | PZ, F10, F12, O6, O7 | potvrzeno | Není určeno, kdy se zájemce stává zákazníkem. |
 | Zákazník | Osoba, se kterou autobazar jedná o prohlídce, zkušební jízdě nebo prodeji. | kap. 2, F17, F21, O8, O14 | otevřeno | Není určeno, zda pojem zahrnuje každého zájemce. Nutno používat jednotně a odlišit od zájemce. |
 | Domluva | Jakákoli dohoda se zájemcem: prohlídka, zkušební jízda, podržení, záloha, podpis. Eviduje se, kdo ji sjednal a kdy. | PZ, F10, O6 | potvrzeno | |
-| Podržení | Slib, že vozidlo je drženo pro konkrétního zájemce po individuálně sjednanou dobu. Po jejím uplynutí systém upozorní a nabídne vozidlo dalšímu v pořadí. | PZ, F10, F11, F13, O6 | otevřeno | Vztah k rezervaci a záloze není vyjasněn. Viz OT12. |
-| Rezervace | Stav, kdy je vozidlo rezervováno pro jednoho zájemce. Platnou rezervaci má vždy nejvýše jeden zájemce, ostatní čekají v pořadí. | PZ, F12, F16, O7 | otevřeno | Pravděpodobně jde o stav odpovídající podržení (akce vs. stav). Viz OT12. |
+| Podržení | **Rezervace sjednaná „jen na slovo“, tedy bez zaplacené zálohy.** Po uplynutí sjednané doby systém upozorní obchodníka a nabídne vozidlo dalšímu v pořadí. | PZ, F10, F11, F13, O6, CR-01/8 | potvrzeno | Není to samostatný pojem vedle rezervace. OT12 a OT22 uzavřeny odpovědí „Podržení je jen na slovo bez zálohy“. V modelu tříd proto Podržení není samostatná třída. |
+| Rezervace | Závazek, že vozidlo je drženo pro jednoho zájemce po individuálně sjednanou dobu. Nejvýše jeden zájemce má rezervaci v daném okamžiku, ostatní čekají v pořadí. Rezervace je *platná*, *k dořešení*, nebo *ukončená*. Bez zaplacené zálohy se jí říká **podržení**. | PZ, F12, F16, F30, O7, CR-01, CR-01/8 | potvrzeno | OT12 uzavřena. Rozdíl mezi podržením a rezervací je jen v tom, zda je u ní zaplacená záloha. |
+| Rezervace k dořešení | Rezervace, jejíž sjednaná doba uplynula, ale u které je zaplacená a dosud nevypořádaná záloha. Systém ji sám neukončí, vozidlo zůstává rezervované a případ čeká na rozhodnutí majitele nebo seniorního obchodníka. | F30, F31, CR-01 | potvrzeno | Je to stav **rezervace**, nikoli vozidla. Nový stav vozidla se nezavádí. |
+| Rozhodnutí o rezervaci | Záznam o tom, že majitel nebo seniorní obchodník rozhodl o prodloužení nebo zrušení rezervace k dořešení. Eviduje se druh rozhodnutí, autor a čas. | F32, CR-01 | potvrzeno | Obchodník, který rezervaci sjednal, o ní sám rozhodnout nemůže. |
 | Pořadí zájemců | Fronta dalších zájemců o vozidlo, které je už rezervované. | PZ, F12, F13, O7 | potvrzeno | |
-| Záloha | Platba přijatá předem v souvislosti s prodejem vozidla. | F10, F24, O6, O13 | otevřeno | Není určeno, zda její přijetí automaticky zakládá rezervaci. Viz OT12. |
+| Záloha | Platba přijatá předem v souvislosti s prodejem vozidla. Eviduje se u konkrétní rezervace a má stav: *zaplacená* a zda už byla *vypořádaná*. Za zaplacenou se považuje záloha, ke které je zálohová faktura s potvrzením o přijetí platby. U jedné rezervace je nejvýše jedna. | F10, F24, F34, O6, O13, CR-01, CR-01/4, CR-01/6 | potvrzeno | Zaplacená záloha je to, co odlišuje rezervaci od podržení. |
+| Nevypořádaná záloha | Zaplacená záloha, o jejímž osudu ještě nebylo rozhodnuto. Dokud je u rezervace nevypořádaná záloha, nelze vozidlo po vypršení automaticky uvolnit. | F30, F34, CR-01 | potvrzeno | |
+| Vypořádání zálohy | Samostatný úkon seniorního obchodníka, kterým se nevypořádaná záloha uzavře — započtením do kupní ceny, vrácením zájemci, nebo propadnutím. Vrátit zálohu smí jen majitel. Eviduje se, kdo ho provedl, kdy a jakým způsobem; původní údaje o úhradě zůstávají beze změny. | F33, CR-01, CR-01/1, CR-01/2 | částečně | Zrušení rezervace vypořádání nespouští. Zda se eviduje důvod (OT25) a zda majitel vrácení provede, nebo jen schválí (OT26), zákazník neuvedl. |
+| Propadnutí zálohy | Vypořádání zálohy, při kterém záloha zůstává autobazaru. Nastává, není-li rezervace k dořešení vyřešena do 30 dní od uplynutí platnosti; vozidlo se pak uvolní do prodeje. | F35, L9, CR-01/3 | částečně | Zda propadnutí provede systém sám, nebo ho zaznamená seniorní obchodník, není určeno (OT23). Právní opora propadnutí není ověřena (OT24, L9). |
+| Zálohová faktura | Účetní doklad k přijaté záloze. Teprve s ní a s potvrzením o přijetí platby se záloha považuje za zaplacenou. | F34, F26, CR-01/4 | potvrzeno | Navazuje na účetní systém Pohoda (F26). |
 | Zkušební jízda | Jízda zájemce s vozidlem. Eviduje se datum, čas, vozidlo a údaje z osobního dokladu. Jízdy jsou vidět v kalendáři. | F14, O8, O14 | částečně | Kalendář navrhl tým. Rozsah údajů z dokladu viz OT7. |
 
 ## 5. Provoz autobazaru
@@ -139,17 +149,24 @@ Podle kapitoly 4.1 zadání v1.0. Stav *Staženo z prodeje* a přesné přechody
 
 ## 11. Pojmy k ověření se zákazníkem
 
-Sedm pojmů má stav **otevřeno**. Dokud se nevyjasní, nesmí se podle nich navrhovat.
+Čtyři pojmy mají stav **otevřeno**. Dokud se nevyjasní, nesmí se podle nich navrhovat.
 
 | Pojem | Co je potřeba rozhodnout | Otevřená otázka |
 | --- | --- | --- |
 | Nákupní cena vs. Výkupní cena | Je to jeden pojem? Pokud ano, jeden z nich zrušit. | — |
 | Zákazník vs. Zájemce | Zahrnuje pojem zákazník každého zájemce? | — |
-| Podržení, Rezervace, Záloha | Jak spolu tyto tři pojmy souvisejí? Zakládá záloha rezervaci? | OT12 |
 | Technický průkaz | Malý, nebo velký technický průkaz? | — |
 | Záruka | Jakou záruku zákazník poskytuje a jak ji sladit se zákonem? | OT5 |
 
 Tři z nich (Nákupní cena, Zákazník, Technický průkaz) nemají v katalogu vlastní otevřenou otázku. Patří tam doplnit.
+
+**Uzavřeno ve verzi 0.4** — zákazník odpověděl na doplňující otázky k [CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md):
+
+| Pojem | Odpověď | Otázka |
+| --- | --- | --- |
+| Podržení, Rezervace | „Podržení je jen na slovo bez zálohy.“ Je to jedna věc, lišící se zaplacenou zálohou. | OT22, **uzavírá OT12** |
+| Záloha | Za zaplacenou se považuje záloha se zálohovou fakturou a potvrzením o přijetí platby; u rezervace je nejvýše jedna. | OT19, OT20 |
+| Vypořádání zálohy | Vypořádává seniorní obchodník; vrátit může jen majitel. Zůstává *částečně* kvůli OT25 a OT26. | OT15, OT16 |
 
 **Uzavřeno ve verzi 0.2** — zákazník odpověděl a stav pojmu se změnil na *potvrzeno*:
 
@@ -159,11 +176,11 @@ Tři z nich (Nákupní cena, Zákazník, Technický průkaz) nemají v katalogu 
 | Údaje z osobního dokladu | Číslo řidičského průkazu jen u zkušebních jízd. | OT7 |
 | Seniorní obchodník | O přidělení role rozhoduje majitel. | OT2 |
 
-Odpověď na **OT12** („auta mají přiřazeného obchodního zástupce, ten to vše řeší“) určuje odpovědnou osobu, ne chování systému. Pojmy Podržení, Rezervace a Záloha proto zůstávají otevřené — viz kapitola 5.3 [doménového modelu](../05-modely/domenovy-model.md).
+**OT12 je uzavřená.** První odpověď („auta mají přiřazeného obchodního zástupce, ten to vše řeší“) určovala odpovědnou osobu, ne chování systému, a pojmy Podržení, Rezervace a Záloha proto zůstávaly otevřené od týdne 4. Doplňující otázka k CR-01 to vyřešila: *„Podržení je jen na slovo bez zálohy“* (CR-01/8). Podržení a rezervace jsou jedna věc a liší se zaplacenou zálohou. Promítlo se to do definic výše, do kapitoly 12 a do [doménového modelu](../05-modely/domenovy-model.md), kde Podržení přestává být samostatnou třídou.
 
 ## 12. Srovnání s modelem tříd
 
-Sjednoceno podle #17. Každá z 19 tříd [doménového modelu](../05-modely/domenovy-model.md) má ve slovníku pojem **stejného názvu**; žádný pojem nebylo nutné přejmenovat ani zavádět synonymum.
+Sjednoceno podle #17, doplněno po [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) a po [odpovědích zákazníka](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). Každá z 20 tříd [doménového modelu](../05-modely/domenovy-model.md) má ve slovníku pojem **stejného názvu**; žádný pojem nebylo nutné přejmenovat ani zavádět synonymum.
 
 | Třída v modelu | Pojem ve slovníku | Kapitola | Stav pojmu |
 | --- | --- | --- | --- |
@@ -176,10 +193,11 @@ Sjednoceno podle #17. Každá z 19 tříd [doménového modelu](../05-modely/dom
 | Zájemce | Zájemce | 4 | potvrzeno |
 | Zákazník | Zákazník | 4 | otevřeno |
 | Domluva | Domluva | 4 | potvrzeno |
-| Podržení | Podržení | 4 | otevřeno |
-| Rezervace | Rezervace | 4 | otevřeno |
+| Rezervace | Rezervace | 4 | potvrzeno |
 | Pořadí zájemců | Pořadí zájemců | 4 | potvrzeno |
-| Záloha | Záloha | 4 | otevřeno |
+| Záloha | Záloha | 4 | potvrzeno |
+| Vypořádání zálohy | Vypořádání zálohy | 4 | částečně |
+| Rozhodnutí o rezervaci | Rozhodnutí o rezervaci | 4 | potvrzeno |
 | Obchodník | Obchodník | 7 | potvrzeno |
 | Kupní smlouva | Kupní smlouva | 6 | částečně |
 | Předávací protokol | Předávací protokol | 6 | potvrzeno |
@@ -187,6 +205,8 @@ Sjednoceno podle #17. Každá z 19 tříd [doménového modelu](../05-modely/dom
 | Technický průkaz | Technický průkaz | 6 | otevřeno |
 | Sleva | Sleva | 3 | potvrzeno |
 
-Čtyři třídy stojí na pojmu se stavem **otevřeno** (Zákazník, Podržení, Rezervace, Záloha) a jedna na pojmu *částečně* s otevřenou otázkou (Protiúčet). Model je proto v těchto místech vede jako tečkované vztahy a netvrdí nic, co zákazník nepotvrdil.
+Dvě třídy stojí na pojmu se stavem **otevřeno** (Zákazník, Technický průkaz) a dvě na pojmu *částečně* s otevřenou otázkou (Protiúčet, Vypořádání zálohy). Model je proto v těchto místech vede jako tečkované vztahy a netvrdí nic, co zákazník nepotvrdil.
+
+**Podržení už není samostatná třída.** Po odpovědi CR-01/8 je to rezervace bez zaplacené zálohy, takže se sloučilo do třídy Rezervace. Pojem ve slovníku zůstává, protože ho zákazník běžně používá. Ani *Rezervace k dořešení* a *Propadnutí zálohy* nejsou samostatné třídy — jsou to hodnoty atributu `stav` u Rezervace, respektive způsob u Vypořádání zálohy.
 
 Pojmy ze slovníku, které **v modelu nejsou**: atributy vozidla (VIN, SPZ, technický stav, tachometr, ceny, marže), provozní pojmy (Plocha, Doba na ploše, Příprava vozidla, Lze ukázat, Veřejná nabídka, Inzerát, Štítek za sklo), role kromě Obchodníka, Zkušební jízda, Úvěr a legislativní zkratky. Důvody jsou v kapitole 3 doménového modelu; nejde o opomenutí.

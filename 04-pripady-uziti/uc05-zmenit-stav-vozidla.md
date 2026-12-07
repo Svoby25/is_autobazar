@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): podmínka přechodu *Rezervováno → Připraveno k prodeji* nově rozlišuje, zda je u rezervace zaplacená nevypořádaná záloha, a alternativa A2 na to odkazuje. Seznam stavů vozidla se nemění — nový stav se nezavádí. Připraveno s pomocí AI, úprava ověřena proti větě zákazníka o tom, že vozidlo se nesmí automaticky uvolnit. |
 | 0.1 | 12. 11. 2026 | Jan Svoboda | První verze specifikace (#11). Scénáře odvozeny z [katalogu požadavků](../03-pozadavky/katalog-pozadavku.md) v0.3, kap. 4.1 [zadání v1.0](../02-zadani/zadani-v1.0.md) a odpovědi na OT11. Připraveno s pomocí AI, každý krok ověřen proti konkrétnímu požadavku nebo odpovědi zákazníka; co se ověřit nedalo, je vedeno jako otevřená otázka v kap. 7. |
 
 ## 1. Identifikace
@@ -44,7 +45,7 @@ Stavy pocházejí z kap. 4.1 zadání v1.0 a zákazník je v odpovědi na OT11 p
 | Evidováno | V přípravě | Vozidlo je fyzicky na ploše. | kap. 4.1 |
 | V přípravě | Připraveno k prodeji | Vozidlo lze ukázat a vyzkoušet; výkupní cena je schválena (F7). | kap. 4.1, F7 |
 | Připraveno k prodeji | Rezervováno | Vzniklo platné podržení pro zájemce (UC10, F12). | F12 |
-| Rezervováno | Připraveno k prodeji | Platný závazek zanikl vypršením nebo zrušením a žádný jiný platný závazek neexistuje (UC12, F13). | F13 |
+| Rezervováno | Připraveno k prodeji | Platný závazek zanikl vypršením nebo zrušením a žádný jiný platný závazek neexistuje (UC12, F13). **Uplynutí doby platnosti samo nestačí**, je-li u rezervace zaplacená nevypořádaná záloha — pak vozidlo zůstává *Rezervováno*, dokud o rezervaci nerozhodne majitel nebo seniorní obchodník (F30, F32). | F13, F30 |
 | Rezervováno | Prodáno | Byla zaevidována podepsaná kupní smlouva (UC19, F22). | F22 |
 | Připraveno k prodeji | Prodáno | Totéž bez předchozí rezervace — zákazník koupil bez podržení. | odvozeno z F16 |
 | Prodáno | Předáno | Všechny položky kontrolního seznamu jsou splněné (UC23, F23). | F23 |
@@ -60,7 +61,9 @@ Přechody, které tým vědomě **nepovoluje**, protože by obešly kontrolu:
 
 **A1 — Vozidlo se zakládá rovnou na ploše.** V kroku 3 obchodník zvolí přechod *Evidováno → V přípravě* bezprostředně po založení vozidla. Scénář pokračuje krokem 4 beze změny.
 
-**A2 — Vozidlo se vrací do nabídky po zániku závazku.** Přechod *Rezervováno → Připraveno k prodeji* spustí UC12 (vyřízení vypršelého podržení), nikoli tento UC. Tato specifikace pak popisuje jen vlastní změnu stavu a její zaznamenání. Pokud u vozidla čeká další zájemce v pořadí, nové podržení **nevzniká automaticky** — prochází znovu UC10 (F13, odpověď na OT13).
+**A2 — Vozidlo se vrací do nabídky po zániku závazku.** Přechod *Rezervováno → Připraveno k prodeji* spustí [UC12](uc12-vyridit-vyprsele-podrzeni.md) (vyřízení vypršelého podržení), nikoli tento UC. Tato specifikace pak popisuje jen vlastní změnu stavu a její zaznamenání. Pokud u vozidla čeká další zájemce v pořadí, nové podržení **nevzniká automaticky** — prochází znovu [UC10](uc10-podrzet-vozidlo.md) (F13, odpověď na OT13).
+
+Je-li u rezervace zaplacená nevypořádaná záloha, tento přechod po uplynutí doby platnosti **nenastane**. Rezervace přejde do stavu *k dořešení* a vozidlo zůstává *Rezervováno*, dokud majitel nebo seniorní obchodník nerozhodne o prodloužení nebo zrušení ([UC12](uc12-vyridit-vyprsele-podrzeni.md) A12.1, F30) — nejdéle však 30 dní. Po marném uplynutí lhůty záloha propadá a vozidlo se uvolní do prodeje ([UC12](uc12-vyridit-vyprsele-podrzeni.md) A12.7, F35). Stav *k dořešení* je stav rezervace, ne vozidla — nový stav vozidla se nezavádí.
 
 **A3 — Vozidlo stahuje komitent.** V kroku 3 obchodník zvolí *Staženo z prodeje*. Systém si vyžádá důvod stažení. Zda se důvod eviduje jako volný text, nebo z číselníku, zadání neurčuje (Q5.4).
 
@@ -85,9 +88,10 @@ Přechody, které tým vědomě **nepovoluje**, protože by obešly kontrolu:
 | Q5.3 | Co se stane se stavem vozidla při odstoupení od smlouvy nebo stornu prodeje? | Přechody z *Prodáno* |
 | Q5.4 | Eviduje se důvod stažení z prodeje, a pokud ano, jak? | A3 |
 | Q5.5 | Jak se stahuje z prodeje vozidlo, které má platný závazek vůči zájemci? | E3 |
+| Q5.6 | Smí se vozidlo stáhnout z prodeje, je-li jeho rezervace ve stavu *k dořešení* se zaplacenou nevypořádanou zálohou? [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md) mluví o prodloužení a zrušení, o stažení vozidla ne. | E3, kap. 4 |
 
 ## 8. Vazby na ostatní artefakty
 
-- **Navazující UC:** UC10 (vznik rezervace), UC12 (vypršení podržení), UC19 (prodej), UC23 (předání), UC08 (schválení výkupní ceny).
+- **Navazující UC:** [UC10](uc10-podrzet-vozidlo.md) (vznik rezervace), [UC12](uc12-vyridit-vyprsele-podrzeni.md) (vypršení podržení), [UC19](uc19-uc23-prodej-a-predani.md) (prodej), [UC23](uc19-uc23-prodej-a-predani.md) (předání), UC08 (schválení výkupní ceny).
 - **Diagramy:** stavy vozidla se promítají do [activity diagramu rezervace](../diagrams/activity-rezervace.svg) a [activity diagramu prodeje](../diagrams/activity-prodej.svg).
 - **Model tříd:** atribut `stav` třídy Vozidlo v [doménovém modelu](../05-modely/domenovy-model.md).
