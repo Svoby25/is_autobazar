@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.4 | 9. 12. 2026 | Martin Špaňúr | Systém pohoda je známý. |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): „oprávněnou osobou“ u vypořádání zálohy je seniorní obchodník, vrácení zálohy si vyhradil majitel. Nepotvrzený aktér *oprávněná osoba* z modelu mizí. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): seniornímu obchodníkovi přibyl cíl rozhodovat o vypršelé rezervaci se zálohou (UC29) a přibyl nepotvrzený aktér *oprávněná osoba* u vypořádání zálohy (UC30, OT15). Připraveno s pomocí AI. |
 | 0.1 | 15. 10. 2026 | Jan Svoboda | Pracovní návrh jako podklad pro UC diagram (#9). Analytik ho ověří a dokončí v rámci #8. Připraveno s pomocí AI, ověřeno proti rolím v kap. 3 [zadání v1.0](../02-zadani/zadani-v1.0.md). |
@@ -27,7 +28,7 @@ Systém je využívá nebo jim předává data, sami případ užití nespoušt�
 
 | Aktér | Role vůči systému | Zdroj | Stav |
 | --- | --- | --- | --- |
-| Účetní systém | Přijímá údaje o prodejích a platbách (F26). | O13 | potvrzeno, konkrétní systém neznámý (OT6) |
+| Účetní systém | Přijímá údaje o prodejích a platbách (F26). | O13 | potvrzeno, systém Pohoda (OT6) |
 | Firemní e-mailová schránka | Zdroj e-mailů, které se přiřazují k zákazníkovi a vozidlu (F20). | O11 | potvrzeno |
 
 ## Kdo aktérem není
