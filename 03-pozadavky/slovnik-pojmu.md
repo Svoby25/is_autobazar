@@ -8,6 +8,7 @@
 | 0.4 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md). **Uzavřena OT12:** podržení je rezervace bez zaplacené zálohy, pojmy *Podržení*, *Rezervace* a *Záloha* přestávají být otevřené. Doplněny pojmy *Propadnutí zálohy* a *Zálohová faktura*, upřesněno *Vypořádání zálohy*. Kapitola 12 upravena podle sloučení tříd Podržení a Rezervace (20 tříd). |
 | 0.5 | 7. 12. 2026 | Jan Svoboda | Opraveny nálezy z [kontroly před M1](../01-rizeni/kontrola-pred-m1.md) ([#59](https://github.com/Svoby25/is_autobazar/issues/59)): doplněn pojem *Klient* a odlišen od *Zákazníka*, u *Obchodníka* zapsáno, že zákazník pro něj v odpovědích používá slovo „obchodní zástupce“. Srovnáno pořadí řádků v této tabulce ([#58](https://github.com/Svoby25/is_autobazar/issues/58)); obsah řádků se nemění. |
 | 0.6 | 7. 12. 2026 | Jan Svoboda | Sjednocení pojmů po konsolidovaném modelu tříd ([#24](https://github.com/Svoby25/is_autobazar/issues/24), [#23](https://github.com/Svoby25/is_autobazar/issues/23)). Doplněny dva pojmy, které artefakty už používají, ale slovník je neměl: **Položka kontrolního seznamu** (nová třída v konsolidovaném modelu, rozdíl D4) a **Uživatel** (používá ho kap. 3 zadání, N6, N8 a UC28). Kapitola 12 přepsána na obě verze modelu — doménový má 20 tříd, konsolidovaný 22. Připraveno s pomocí AI; shoda názvů ověřena skriptem proti `diagrams/trid-domenovy.puml` a `diagrams/trid-konsolidovany.puml`, ne přepsáním z dokumentů. |
+| 0.7 | 9. 12. 2026 | Martin Špaňúr | Oprava definice VIN. |
 
 ## 1. Účel a pravidla
 
@@ -36,7 +37,7 @@ Slovník je sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model
 | Pojem | Definice | Zdroj | Stav | Poznámka |
 | --- | --- | --- | --- | --- |
 | Vozidlo | Automobil evidovaný v systému. Záznam lze založit ještě před fyzickým přivezením. | PZ, F1–F3, O3, O4 | potvrzeno | |
-| VIN | Jedinečné sedmnáctimístné identifikační číslo vozidla. Hlavní identifikátor vozidla v systému. | F1 | potvrzeno | |
+| VIN | Jedinečný sedmnáctiznakový identifikátor vozidla tvořený písmeny a číslicemi. Hlavní identifikátor vozidla v systému. | F1 | potvrzeno | |
 | SPZ | Státní poznávací (registrační) značka. Vozidlo ji nemusí mít, například při dovozu ze zahraničí. | F1 | potvrzeno | |
 | Hrubý technický stav | Stručné orientační zhodnocení stavu vozidla při jeho založení. | PZ, F1 | potvrzeno | Liší se od podrobného technického stavu v nabídce a předávacím protokolu. |
 | Technický stav | Popis stavu vozidla ve veřejné nabídce. Při předání se dokládá předávacím protokolem a odkazem na doklad STK. | F1, F15, L6, O3, O4, O28 | částečně | Požadovaná podrobnost evidence není potvrzená. |
