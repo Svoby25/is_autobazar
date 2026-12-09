@@ -36,7 +36,7 @@ Slovník je sjednocen s [doménovým modelem tříd](../05-modely/domenovy-model
 | Pojem | Definice | Zdroj | Stav | Poznámka |
 | --- | --- | --- | --- | --- |
 | Vozidlo | Automobil evidovaný v systému. Záznam lze založit ještě před fyzickým přivezením. | PZ, F1–F3, O3, O4 | potvrzeno | |
-| VIN | Jedinečné sedmnáctimístné identifikační číslo vozidla. Hlavní identifikátor vozidla v systému. | F1 | potvrzeno | |
+| VIN | Jedinečný sedmnáctiznakový identifikátor vozidla tvořený písmeny a číslicemi. Hlavní identifikátor vozidla v systému. | F1 | potvrzeno | |
 | SPZ | Státní poznávací (registrační) značka. Vozidlo ji nemusí mít, například při dovozu ze zahraničí. | F1 | potvrzeno | |
 | Hrubý technický stav | Stručné orientační zhodnocení stavu vozidla při jeho založení. | PZ, F1 | potvrzeno | Liší se od podrobného technického stavu v nabídce a předávacím protokolu. |
 | Technický stav | Popis stavu vozidla ve veřejné nabídce. Při předání se dokládá předávacím protokolem a odkazem na doklad STK. | F1, F15, L6, O3, O4, O28 | částečně | Požadovaná podrobnost evidence není potvrzená. |
