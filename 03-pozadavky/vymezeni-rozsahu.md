@@ -2,7 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
-| 0.3 | 9. 12. 2026 | Martin Špaňúr | Pohoda je známý systém. |
+| 0.4 | 9. 12. 2026 | Martin Špaňúr | Pohoda je známý systém. |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): rozsah o F35, kontroly o týdenní připomínku a lhůtu 30 dní. Otázky 13–15 zodpovězeny, na jejich místo nastoupily dvě nové. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): rozsah oblasti „Zájemci a rezervace“ se rozšiřuje o F30–F34 a přibyly tři otevřené otázky k vypořádání zálohy. Hranice systému se nemění — peníze systém eviduje, nevyplácí. Připraveno s pomocí AI. |
 | 0.1 | 22. 10. 2026 | Vedoucí (rentkova) | První verze. Převzato z přílohy v issue #7 beze změny obsahu, doplněna tabulka verzí a odkazy na navazující dokumenty. |
