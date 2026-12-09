@@ -2,7 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
-| 0.4 | 9. 12. 2026 | Martin Špaňúr | Potvrzení věcí mimo rozsah. |
+| 0.4 | 9. 12. 2026 | Martin Špaňúr | Položky O1, O2 a O5 mimo rozsah potvrzeny kapitolou 7 zadání v1.0 ([#83](https://github.com/Svoby25/is_autobazar/issues/83)); stejně srovnán řádek inzertních portálů v kap. 3.2 a otázky 1, 2 a 12 v kap. 4. |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): rozsah o F35, kontroly o týdenní připomínku a lhůtu 30 dní. Otázky 13–15 zodpovězeny, na jejich místo nastoupily dvě nové. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): rozsah oblasti „Zájemci a rezervace“ se rozšiřuje o F30–F34 a přibyly tři otevřené otázky k vypořádání zálohy. Hranice systému se nemění — peníze systém eviduje, nevyplácí. Připraveno s pomocí AI. |
 | 0.1 | 22. 10. 2026 | Vedoucí (rentkova) | První verze. Převzato z přílohy v issue #7 beze změny obsahu, doplněna tabulka verzí a odkazy na navazující dokumenty. |
@@ -36,11 +36,11 @@ Navazuje na kapitolu **7. Mimo rozsah projektu** v zadání v1.0. U položek bez
 
 | ID | Mimo rozsah | Důvod a co systém dělá místo toho | Původ rozhodnutí |
 |---|---|---|---|
-| O1 | Automatické publikování a stahování inzerátů z externích portálů, novin a plakátů | Systém pouze eviduje inzertní místa a upozorňuje na stažení (F19). | **Potvrzeno - zadání kap. 7.** |
-| O2 | Online platby a zálohy přes veřejný web | Systém platby eviduje (F24), ale neobsahuje veřejnou platební bránu. | **Potvrzeno - zadání kap. 7.** |
+| O1 | Automatické publikování a stahování inzerátů z externích portálů, novin a plakátů | Systém pouze eviduje inzertní místa a upozorňuje na stažení (F19). | **Potvrzeno – zadání kap. 7** |
+| O2 | Online platby a zálohy přes veřejný web | Systém platby eviduje (F24), ale neobsahuje veřejnou platební bránu. | **Potvrzeno – zadání kap. 7** |
 | O3 | Automatický import ze stávajících tabulek | Data ručně přepíší zaměstnanci; zákazník tento postup uvedl v rozhovoru. | **Potvrzeno zákazníkem** |
 | O4 | Samotné vyřízení přepisu v registru vozidel | Přepis provádějí zaměstnanci; systém pouze sleduje termín a upozorňuje. | **Potvrzeno zákazníkem** |
-| O5 | Vývoj vlastního účetního systému | Požadováno je napojení na stávající účetnictví (F26), nikoli jeho náhrada. | **Potvrzeno - zadání kap. 7.** |
+| O5 | Vývoj vlastního účetního systému | Požadováno je napojení na stávající účetnictví (F26), nikoli jeho náhrada. | **Potvrzeno – zadání kap. 7** |
 
 **Další hranice odpovědnosti:** Fyzické opravy a příprava aut, provedení zkušební jízdy, podpis a předání vozidla, uskutečnění bankovní transakce a právní posouzení dokumentů probíhají mimo software. Aplikace může tyto úkony evidovat nebo kontrolovat, nikoli sama fyzicky provést.
 
@@ -65,7 +65,7 @@ Jeden zaměstnanec může mít více rolí. Některá oprávnění účetní, pr
 |---|---|---|
 | Stávající účetní systém | Přenos účetních údajů (F26) | Integrace požadována; název, verze a rozhraní neznámé |
 | Firemní e-mailová služba | Načítání zpráv (F20) | Požadováno jako S; technické řešení neznámé |
-| Externí inzertní portály | Bez automatické integrace; pouze ruční evidence inzerce | Navržená hranice, potvrdit |
+| Externí inzertní portály | Bez automatické integrace; pouze ruční evidence inzerce | Potvrzeno – zadání kap. 7 (O1) |
 | Registr silničních vozidel | Bez přímého napojení; pouze evidence a hlídání termínu | Přepis zajišťují zaměstnanci |
 | Banky / platební služby | Evidence plateb, nikoli potvrzené API | Přímé propojení není specifikováno. Platí i pro vypořádání zálohy podle F33: systém eviduje, kdo ji vypořádal, kdy a jak, ale peníze nepřevádí. |
 | Původní tabulky | Zdroj pro ruční přepis dat | Potvrzeno zákazníkem |
@@ -74,8 +74,8 @@ Do UC diagramu patří jako externí systémový aktér jen ten systém, který 
 
 ## 4. Otevřené otázky
 
-1. Potvrzuje zákazník vyloučení automatického publikování a stahování inzerátů?
-2. Potvrzuje zákazník, že nebude možné zaplatit nebo složit zálohu přes veřejný web?
+1. ☑ Automatické publikování a stahování inzerátů je mimo rozsah (zadání kap. 7, O1).
+2. ☑ Platba ani záloha přes veřejný web nebude (zadání kap. 7, O2).
 3. Jaký účetní systém klient používá a jaké poskytuje integrační rozhraní?
 4. Jaká firemní e-mailová služba se používá a jak bude probíhat načítání zpráv?
 5. Jaká jsou přesná oprávnění účetní, pracovníka přípravy a správce uživatelů?
@@ -85,7 +85,7 @@ Do UC diagramu patří jako externí systémový aktér jen ten systém, který 
 9. Kdy je potřeba číslo řidičského průkazu a jak dlouho se uchovává?
 10. Kdo bude systém po předání spravovat a jaká podpora je požadována?
 11. Které funkce priority S budou schváleny v rámci rozpočtu?
-12. Potvrzuje zákazník, že se nebude vyvíjet vlastní účetní systém?
+12. ☑ Vlastní účetní systém se nevyvíjí (zadání kap. 7, O5).
 13. ☑ Zálohu vypořádává seniorní obchodník, vrací ji jen majitel (OT15, OT16).
 14. ☑ Případ k dořešení má lhůtu 30 dní, poté záloha propadá a vozidlo se uvolní (OT18).
 15. Je propadnutí zálohy po 30 dnech úkon systému, nebo seniorního obchodníka (OT23)?
