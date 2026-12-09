@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.7 | 9. 12. 2026 | Martin Špaňúr | Účetní systém je Pohoda (OT6, [#84](https://github.com/Svoby25/is_autobazar/issues/84)). |
 | 0.6 | 9. 12. 2026 | Martin Špaňúr | Je známo, jak seniorní obchodník dostává roli. |
 | 0.5 | 9. 12. 2026 | Martin Špaňúr | U majitele potvrzena správa uživatelů (OT1, [#86](https://github.com/Svoby25/is_autobazar/issues/86)). |
 | 0.4 | 9. 12. 2026 | Martin Špaňúr | U účetní potvrzena existence role a přístup k nákupním cenám (O1, O2, [#89](https://github.com/Svoby25/is_autobazar/issues/89)); ostatní oprávnění zůstávají předpokladem. |
@@ -30,7 +31,7 @@ Systém je využívá nebo jim předává data, sami případ užití nespoušt�
 
 | Aktér | Role vůči systému | Zdroj | Stav |
 | --- | --- | --- | --- |
-| Účetní systém | Přijímá údaje o prodejích a platbách (F26). | O13 | potvrzeno, konkrétní systém neznámý (OT6) |
+| Účetní systém | Přijímá údaje o prodejích a platbách (F26). | O13 | potvrzeno, systém Pohoda (OT6) |
 | Firemní e-mailová schránka | Zdroj e-mailů, které se přiřazují k zákazníkovi a vozidlu (F20). | O11 | potvrzeno |
 
 ## Kdo aktérem není

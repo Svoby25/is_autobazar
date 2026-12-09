@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.5 | 9. 12. 2026 | Martin Špaňúr | Účetní systém je Pohoda (OT6, [#84](https://github.com/Svoby25/is_autobazar/issues/84)): upraven řádek v kap. 3.2 a otázka 3 v kap. 4 — otevřené zůstává jen integrační rozhraní. |
 | 0.4 | 9. 12. 2026 | Martin Špaňúr | Otázka 6 v kap. 4 zodpovězena: o seniorním obchodníkovi rozhoduje majitel (OT2, [#88](https://github.com/Svoby25/is_autobazar/issues/88)). |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): rozsah o F35, kontroly o týdenní připomínku a lhůtu 30 dní. Otázky 13–15 zodpovězeny, na jejich místo nastoupily dvě nové. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): rozsah oblasti „Zájemci a rezervace“ se rozšiřuje o F30–F34 a přibyly tři otevřené otázky k vypořádání zálohy. Hranice systému se nemění — peníze systém eviduje, nevyplácí. Připraveno s pomocí AI. |
@@ -63,7 +64,7 @@ Jeden zaměstnanec může mít více rolí. Některá oprávnění účetní, pr
 
 | Systém | Vazba | Stav |
 |---|---|---|
-| Stávající účetní systém | Přenos účetních údajů (F26) | Integrace požadována; název, verze a rozhraní neznámé |
+| Stávající účetní systém | Přenos účetních údajů (F26) | Integrace požadována; systém Pohoda, předávají se všechny faktury (OT6). Integrační rozhraní neznámé. |
 | Firemní e-mailová služba | Načítání zpráv (F20) | Požadováno jako S; technické řešení neznámé |
 | Externí inzertní portály | Bez automatické integrace; pouze ruční evidence inzerce | Navržená hranice, potvrdit |
 | Registr silničních vozidel | Bez přímého napojení; pouze evidence a hlídání termínu | Přepis zajišťují zaměstnanci |
@@ -76,7 +77,7 @@ Do UC diagramu patří jako externí systémový aktér jen ten systém, který 
 
 1. Potvrzuje zákazník vyloučení automatického publikování a stahování inzerátů?
 2. Potvrzuje zákazník, že nebude možné zaplatit nebo složit zálohu přes veřejný web?
-3. Jaký účetní systém klient používá a jaké poskytuje integrační rozhraní?
+3. Jaké integrační rozhraní poskytuje účetní systém Pohoda (OT6)? Samotný systém je známý.
 4. Jaká firemní e-mailová služba se používá a jak bude probíhat načítání zpráv?
 5. Jaká jsou přesná oprávnění účetní, pracovníka přípravy a správce uživatelů?
 6. ☑ O seniorním obchodníkovi rozhoduje majitel (OT2).
