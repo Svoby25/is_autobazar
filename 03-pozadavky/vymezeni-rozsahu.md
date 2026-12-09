@@ -2,6 +2,7 @@
 
 | Verze | Datum | Autor | Změna |
 | --- | --- | --- | --- |
+| 0.4 | 9. 12. 2026 | Martin Špaňúr | Potvrzení věcí mimo rozsah. |
 | 0.3 | 26. 11. 2026 | Jan Svoboda | Zapracovány [odpovědi zákazníka k CR-01](../06-zmeny/odpovedi-zakaznika-k-cr-01.md): rozsah o F35, kontroly o týdenní připomínku a lhůtu 30 dní. Otázky 13–15 zodpovězeny, na jejich místo nastoupily dvě nové. |
 | 0.2 | 26. 11. 2026 | Jan Svoboda | Zapracována změna zadání [CR-01](../06-zmeny/cr-01-vyprseni-rezervace-se-zalohou.md): rozsah oblasti „Zájemci a rezervace“ se rozšiřuje o F30–F34 a přibyly tři otevřené otázky k vypořádání zálohy. Hranice systému se nemění — peníze systém eviduje, nevyplácí. Připraveno s pomocí AI. |
 | 0.1 | 22. 10. 2026 | Vedoucí (rentkova) | První verze. Převzato z přílohy v issue #7 beze změny obsahu, doplněna tabulka verzí a odkazy na navazující dokumenty. |
@@ -35,11 +36,11 @@ Navazuje na kapitolu **7. Mimo rozsah projektu** v zadání v1.0. U položek bez
 
 | ID | Mimo rozsah | Důvod a co systém dělá místo toho | Původ rozhodnutí |
 |---|---|---|---|
-| O1 | Automatické publikování a stahování inzerátů z externích portálů, novin a plakátů | Systém pouze eviduje inzertní místa a upozorňuje na stažení (F19). | **Návrh týmu – potvrdit** |
-| O2 | Online platby a zálohy přes veřejný web | Systém platby eviduje (F24), ale neobsahuje veřejnou platební bránu. | **Návrh týmu – potvrdit** |
+| O1 | Automatické publikování a stahování inzerátů z externích portálů, novin a plakátů | Systém pouze eviduje inzertní místa a upozorňuje na stažení (F19). | **Potvrzeno - zadání kap. 7.** |
+| O2 | Online platby a zálohy přes veřejný web | Systém platby eviduje (F24), ale neobsahuje veřejnou platební bránu. | **Potvrzeno - zadání kap. 7.** |
 | O3 | Automatický import ze stávajících tabulek | Data ručně přepíší zaměstnanci; zákazník tento postup uvedl v rozhovoru. | **Potvrzeno zákazníkem** |
 | O4 | Samotné vyřízení přepisu v registru vozidel | Přepis provádějí zaměstnanci; systém pouze sleduje termín a upozorňuje. | **Potvrzeno zákazníkem** |
-| O5 | Vývoj vlastního účetního systému | Požadováno je napojení na stávající účetnictví (F26), nikoli jeho náhrada. | **Návrh týmu – potvrdit** |
+| O5 | Vývoj vlastního účetního systému | Požadováno je napojení na stávající účetnictví (F26), nikoli jeho náhrada. | **Potvrzeno - zadání kap. 7.** |
 
 **Další hranice odpovědnosti:** Fyzické opravy a příprava aut, provedení zkušební jízdy, podpis a předání vozidla, uskutečnění bankovní transakce a právní posouzení dokumentů probíhají mimo software. Aplikace může tyto úkony evidovat nebo kontrolovat, nikoli sama fyzicky provést.
 
